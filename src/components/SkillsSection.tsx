@@ -20,20 +20,19 @@ export const SkillsSection: React.FC = () => {
       : SKILLS_CATEGORIES.filter((c) => c.categoryKey === activeTab);
 
   return (
-    <section id="skills" className="py-24 px-6 relative z-10">
+    <section id="skills" className="py-24 px-6 lg:px-12 relative z-10 border-t border-white/[0.05]">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-indigo-400 uppercase mb-3">
-              <span className="w-6 h-[1px] bg-indigo-500/60" />
-              <span>03. TECHNICAL CAPABILITIES</span>
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-2">
+              <span>03. Skills</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white font-display">
-              SKILLS & TOOLS
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-display">
+              Technical Skills & Tools
             </h2>
-            <p className="text-base text-slate-300 mt-2 max-w-xl">
-              Categorized honestly by practical experience without arbitrary percentages.
+            <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-xl">
+              Organized by practical familiarity and project usage rather than arbitrary percentages.
             </p>
           </div>
 

@@ -3,13 +3,15 @@ export interface Project {
   name: string;
   shortDescription: string;
   fullDescription: string;
+  problemAddressed: string;
+  myContribution: string;
   techTags: string[];
-  status: 'COMPLETED' | 'IN PROGRESS' | 'PROTOTYPE' | 'EXPERIMENTAL' | 'CONCEPT';
-  githubRepo?: string; // repo name under kavinash008
+  status: 'Completed' | 'In Development' | 'Prototype';
+  githubRepo?: string;
   githubUrl: string;
-  liveDemoUrl?: string; // Only provided when real deployment exists
+  liveDemoUrl?: string;
   featured?: boolean;
-  category: 'web' | 'ai' | 'iot' | 'mobile';
+  category: 'Web Application' | 'AI / Civic System' | 'IoT & Embedded';
   highlights: string[];
   architecture?: string[];
   systemFlow?: string[];
@@ -38,22 +40,25 @@ export interface JourneyMilestone {
 
 export const PERSONAL_INFO = {
   name: 'KAVINASH K',
+  identityLine: 'Computer Science Engineering Student | Developer | Technology Enthusiast',
   role: 'Computer Science Engineering Student & Developer',
-  headline: 'I BUILD DIGITAL SOLUTIONS FOR REAL-WORLD PROBLEMS.',
-  subheading:
-    'Computer Science Engineering student building and exploring web applications, AI-powered solutions, IoT systems and digital products.',
-  about: `I'm Kavinash, a Computer Science Engineering student interested in building practical digital solutions.
-
-I enjoy exploring web development, AI, IoT and modern development tools while turning ideas into working projects.
-
-Most of my learning happens by building — experimenting with interfaces, solving problems, understanding how systems work and continuously improving my technical skills.`,
+  headline: 'Building Practical Solutions Through Technology.',
+  description:
+    "I'm a Computer Science Engineering student interested in software development and emerging technologies. I enjoy developing practical applications, exploring new tools and turning ideas into working projects.",
+  supportingText:
+    'Currently exploring web development, automation and AI-assisted application development.',
+  about: [
+    "I'm Kavinash, a Computer Science Engineering student who enjoys learning through building.",
+    'My interests include software development, web technologies and intelligent applications. I enjoy experimenting with new tools, understanding how systems work and developing projects that solve practical problems.',
+    "I'm continuously working to improve my technical abilities through hands-on projects and collaboration.",
+  ],
   email: 'kavinashk008@gmail.com',
   githubUrl: 'https://github.com/kavinash008',
   linkedinUrl: 'https://www.linkedin.com/in/kavinash-k-859574380',
   instagramUrl: 'https://www.instagram.com/_kavin_201',
   location: 'Tamil Nadu, India',
   education: 'B.E. Computer Science and Engineering',
-  footerQuote: 'Built with curiosity, code and a lot of experimentation.',
+  footerQuote: 'Built with curiosity, code and practical experimentation.',
 };
 
 export const PROJECTS_DATA: Project[] = [
@@ -61,27 +66,32 @@ export const PROJECTS_DATA: Project[] = [
     id: 'civicai',
     name: 'CIVICAI',
     shortDescription:
-      'AI-Powered Intelligent Government Grievance Prioritization & Resource Allocation System prototype.',
+      'Prototype grievance classification and prioritization workflow designed to sort municipal complaints by urgency and department.',
     fullDescription:
-      'A civic intelligence framework engineered to solve the bottleneck in civic grievance management. When citizens report urgent municipal issues, standard portals treat them as flat tickets. CIVICAI leverages natural language processing to extract urgency vectors, detect critical department categories (water supply, road hazards, structural risks), calculate an objective severity and risk-escalation score, and route directly to the responsible municipal engineer with estimated SLAs.',
-    techTags: ['Python', 'AI/NLP', 'React', 'FastAPI', 'Data Analytics', 'Civic Tech'],
-    status: 'PROTOTYPE',
+      'CIVICAI is an application prototype that analyzes text-based citizen complaints, identifies the relevant municipal department, estimates urgency based on safety indicators, and assigns a priority score for routing.',
+    problemAddressed:
+      'Standard complaint portals often process submissions in chronological order, which can delay urgent safety hazards such as water main breaks or electrical faults behind routine maintenance requests.',
+    myContribution:
+      'Designed the 7-step triage workflow, implemented the classification rules and priority scoring logic, and built the interactive web interface to test different complaint scenarios.',
+    techTags: ['Python', 'React', 'TypeScript', 'NLP Prompting', 'REST API'],
+    status: 'Prototype',
     githubUrl: 'https://github.com/kavinash008',
     featured: true,
-    category: 'ai',
-    statusNote: 'Interactive architecture prototype simulating algorithmic civic dispatch. Not integrated with real municipal databases.',
+    category: 'AI / Civic System',
+    statusNote:
+      'In development as an architectural prototype and interactive demonstration. Not connected to live municipal infrastructure.',
     highlights: [
-      'Multi-factor grievance scoring based on safety risk, population density, and public disruption',
-      'Automated semantic category extraction for 14+ municipal departments',
-      'Urgency-based SLA calculation preventing high-danger issues from languishing in queue',
-      'Transparent audit log showing algorithmic decision factors'
+      'Automated categorization across municipal departments (water, roads, electrical, sanitation)',
+      'Rule-and-keyword assisted severity scoring from 0 to 100',
+      'Estimated response time assignment based on hazard level',
+      'Interactive testing interface for evaluating custom complaint inputs',
     ],
     architecture: [
-      'Natural Language Input Ingestion & Sanitization',
-      'Severity & Entity Extraction (Gemini / Transformer NLP)',
-      'Department Classification Matrix',
-      'Priority Scoring Engine (Impact × Urgency ÷ Available Units)',
-      'Automated Dispatch & Escalation Workflow'
+      'Complaint text input and preprocessing',
+      'Category and hazard keyword extraction',
+      'Department mapping module',
+      'Priority score calculation (Urgency × Impact)',
+      'Routing summary and escalation timeline view',
     ],
     systemFlow: [
       'Citizen Complaint',
@@ -90,288 +100,316 @@ export const PROJECTS_DATA: Project[] = [
       'Severity Assessment',
       'Priority Score',
       'Department Routing',
-      'Action / Escalation'
-    ]
+      'Action / Escalation',
+    ],
   },
   {
     id: 'campus-one-ai',
     name: 'Campus-one-ai',
     shortDescription:
-      'Integrated college portal for students, faculty, and administration with dedicated sustainability tracking.',
+      'Multi-role college web portal for students, faculty, and administrators with a module for campus sustainability tracking.',
     fullDescription:
-      'A comprehensive institutional portal platform unifying student resource hubs, faculty grading and announcement channels, and administrative workflows. Includes an integrated sustainability module for tracking campus energy consumption, waste audits, and green initiative participation.',
-    techTags: ['React', 'Node.js', 'Express', 'MongoDB', 'REST API', 'Tailwind CSS'],
-    status: 'IN PROGRESS',
+      'A web portal that provides separate dashboard views for students, faculty members, and college administrators. It centralizes academic notices, resource access, and basic campus sustainability reporting.',
+    problemAddressed:
+      'Campus announcements, student requests, and resource tracking are often split across disconnected spreadsheets and notice boards, making coordination difficult for staff and students.',
+    myContribution:
+      'Built the frontend dashboard interfaces in React, structured the role-based navigation flows for student, faculty, and admin users, and connected the Express/MongoDB backend routes.',
+    techTags: ['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS'],
+    status: 'In Development',
     githubRepo: 'Campus-one-ai',
     githubUrl: 'https://github.com/kavinash008/Campus-one-ai',
     featured: true,
-    category: 'web',
-    statusNote: 'Active ongoing repository under active development on GitHub.',
+    category: 'Web Application',
+    statusNote: 'In active development. Core role dashboards and repository structure are available on GitHub.',
     highlights: [
-      'Role-based permissions for students, instructors, and campus administrators',
-      'Sustainability and resource efficiency reporting dashboard',
-      'Centralized circulars and academic event calendars'
+      'Separate views for student, faculty, and administrator roles',
+      'Campus sustainability and resource usage tracking views',
+      'Centralized academic announcements and schedule sections',
     ],
     architecture: [
-      'Client-side Single Page Application with React',
-      'Modular RESTful API endpoints for multi-role user groups',
-      'Document database with normalized student records',
-      'JWT-authenticated session governance'
-    ]
+      'React frontend with role-based component routing',
+      'Node.js and Express REST API endpoints',
+      'MongoDB document collections for user and notice records',
+    ],
   },
   {
     id: 'college-portal',
     name: 'College-portal',
     shortDescription:
-      'Campus service hub enabling students to access departmental services and raise tracked complaints.',
+      'Campus service and complaint management web application where students can request services and track issue resolution.',
     fullDescription:
-      'A dedicated service and complaint redressal system designed to eliminate bureaucratic delays in college campus administration. Students can file grievances regarding hostel amenities, laboratory equipment, or library access and track resolution status in real-time.',
+      'A web-based service desk for college students and staff to submit campus maintenance or administrative complaints and monitor their status from submission to closure.',
+    problemAddressed:
+      'Students lacked a transparent way to report hostel, laboratory, or classroom maintenance issues and check whether their complaint had been reviewed by staff.',
+    myContribution:
+      'Developed the complaint submission forms, status tracking tables, and backend route handlers for creating and updating service requests.',
     techTags: ['JavaScript', 'HTML5', 'CSS3', 'Node.js', 'Express', 'SQL'],
-    status: 'COMPLETED',
+    status: 'Completed',
     githubRepo: 'College-portal',
     githubUrl: 'https://github.com/kavinash008/College-portal',
     featured: false,
-    category: 'web',
-    statusNote: 'Completed campus utility prototype with functional grievance lifecycle tracking.',
+    category: 'Web Application',
+    statusNote: 'Completed academic project with full source code available on GitHub.',
     highlights: [
-      'Structured ticketing workflow with status checkpoints',
-      'Departmental routing for lab, infrastructure, and academic complaints',
-      'Admin resolution feedback and closure confirmation'
-    ]
+      'Structured ticket creation with department selection',
+      'Status tracking (Pending, In Review, Resolved)',
+      'Admin view for updating complaint status and adding remarks',
+    ],
   },
   {
     id: 'pesticide-rover',
     name: 'Intelligent Pesticide Sprinkler Rover',
     shortDescription:
-      'IoT agricultural rover prototype with sensor array and targeted precision pesticide dispersion.',
+      'ESP32-based agricultural rover prototype designed for remote navigation and controlled pesticide spraying.',
     fullDescription:
-      'An embedded hardware and robotics project aimed at reducing chemical runoff and labor exposure in agricultural fields. Built around an ESP32 microcontroller with motor drivers, obstacle detection sensors, and a controlled liquid pumping mechanism that activates only over identified crop clusters rather than blanket spraying.',
-    techTags: ['ESP32', 'C++', 'IoT Sensors', 'Motor Drivers', 'Embedded C', 'Robotics'],
-    status: 'PROTOTYPE',
+      'A hardware rover prototype built around an ESP32 microcontroller, DC gear motors, ultrasonic sensors, and a relay-controlled pump to demonstrate targeted liquid spraying in agricultural test setups.',
+    problemAddressed:
+      'Manual backpack spraying exposes farm workers to chemical fumes and often results in uneven or excessive pesticide application.',
+    myContribution:
+      'Wrote the embedded C/C++ control firmware for the ESP32, wired the motor driver and ultrasonic sensor modules, and configured the relay trigger for the spray pump.',
+    techTags: ['ESP32', 'C++', 'Ultrasonic Sensors', 'L298N Motor Driver', 'Relay Module'],
+    status: 'Prototype',
     githubUrl: 'https://github.com/kavinash008',
     featured: true,
-    category: 'iot',
-    statusNote: 'Physical hardware prototype built and tested in laboratory agricultural testbeds.',
+    category: 'IoT & Embedded',
+    statusNote: 'Completed hardware prototype tested in college laboratory demonstrations.',
     highlights: [
-      'ESP32 microcontroller with Wi-Fi telemetry for remote override',
-      'Precision solenoid nozzle control saving pesticide liquid volume',
-      'Ultrasonic obstacle avoidance for uneven field navigation',
-      'Low-power battery management circuit'
+      'ESP32 Wi-Fi control interface for directional movement',
+      'Ultrasonic distance sensing for basic obstacle detection',
+      'Relay-actuated micro-pump for on-demand spraying',
     ],
     architecture: [
-      'ESP32 Core Microcontroller running FreeRTOS tasks',
-      'Dual H-Bridge DC Motor Driver subsystem',
-      'Ultrasonic distance & infrared target sensors',
-      'High-pressure micro-diaphragm pump with relay relay trigger',
-      'Web-based telemetry dashboard for real-time status'
-    ]
+      'ESP32 microcontroller running embedded C++ firmware',
+      'Dual H-bridge motor driver controlling 4-wheel chassis',
+      'Ultrasonic sensor module for front obstacle checks',
+      '5V relay module switching the liquid pump circuit',
+    ],
   },
   {
     id: 'e-commerce-website2',
-    name: 'e-commerce-website2',
+    name: 'Tea Powder E-Commerce Website',
     shortDescription:
-      'Specialized e-commerce storefront for ordering premium tea powder and regional blends.',
+      'Online storefront for browsing tea powder varieties, selecting package weights, and managing a shopping cart.',
     fullDescription:
-      'A responsive e-commerce web platform for artisanal tea growers, featuring product catalogs of single-estate tea powders, dynamic shopping cart calculation, customer checkout workflow, and clean tea-grade filtering.',
-    techTags: ['React', 'JavaScript', 'HTML/CSS', 'Responsive Design', 'Web Storage'],
-    status: 'COMPLETED',
+      'A frontend e-commerce web application built for ordering regional tea powder blends. Users can browse product listings, choose quantities, and review order totals in an interactive cart.',
+    problemAddressed:
+      'Small local tea sellers often rely on manual phone orders without a clear digital catalog showing available blends, weights, and pricing.',
+    myContribution:
+      'Designed the product catalog layout, implemented the client-side shopping cart logic and price calculation, and ensured responsive rendering across mobile and desktop screens.',
+    techTags: ['React', 'JavaScript', 'HTML5', 'CSS3', 'LocalStorage'],
+    status: 'Completed',
     githubRepo: 'e-commerce-website2',
     githubUrl: 'https://github.com/kavinash008/e-commerce-website2',
     featured: false,
-    category: 'web',
-    statusNote: 'Completed frontend commerce application with interactive cart state.',
+    category: 'Web Application',
+    statusNote: 'Completed frontend web application hosted in public GitHub repository (e-commerce-website2).',
     highlights: [
-      'Interactive cart with live weight-based price calculation',
-      'Filterable tea varieties (Black, Green, CTC, Premium Dust)',
-      'Mobile-optimized product detail cards and checkout summary'
-    ]
+      'Product catalog with blend descriptions and weight options',
+      'Interactive shopping cart with dynamic subtotal calculation',
+      'Responsive layout for mobile and desktop browsing',
+    ],
   },
   {
     id: 'tution-attendance-app',
-    name: 'Tution-attendance-app',
+    name: 'Tuition Attendance Application',
     shortDescription:
-      'Daily student attendance tracker tailored for coaching centers and private tuition tutors.',
+      'Lightweight web utility for private tutors to record daily student attendance and view monthly summaries.',
     fullDescription:
-      'A practical administrative utility built to replace paper registers for local tuition tutors. Allows instructors to take quick batch-wise attendance, record fee payment dates, and generate attendance percentage summaries.',
-    techTags: ['JavaScript', 'HTML5', 'CSS3', 'Local Database', 'DOM Manipulation'],
-    status: 'COMPLETED',
+      'A browser-based attendance tracking tool designed for small coaching batches. It allows instructors to mark daily present/absent status and review individual student attendance records.',
+    problemAddressed:
+      'Private tuition teachers frequently track attendance in paper notebooks, making it tedious to calculate monthly attendance percentages or look up past dates.',
+    myContribution:
+      'Built the student roster interface, daily attendance toggle controls, and browser storage persistence using JavaScript, HTML, and CSS.',
+    techTags: ['JavaScript', 'HTML5', 'CSS3', 'LocalStorage'],
+    status: 'Completed',
     githubRepo: 'Tution-attendance-app',
     githubUrl: 'https://github.com/kavinash008/Tution-attendance-app',
     featured: false,
-    category: 'web',
-    statusNote: 'Completed utility application focused on real local educator workflows.',
+    category: 'Web Application',
+    statusNote: 'Completed utility application available in public GitHub repository (Tution-attendance-app).',
     highlights: [
-      'One-tap roll call interface with instant absent/present toggles',
-      'Monthly attendance rate generation per student',
-      'Offline-capable local storage for instant data saving'
-    ]
+      'Quick present/absent marking for student batches',
+      'Automatic calculation of attendance counts per student',
+      'Client-side data persistence for immediate offline-friendly use',
+    ],
   },
   {
     id: 'school-students-portal-app',
-    name: 'School-students-portal-app',
+    name: 'School Students Portal',
     shortDescription:
-      'Multi-tier school management portal connecting administrators, teachers, students, and parents.',
+      'Multi-user school portal connecting administrators, teachers, students, and parents for academic updates.',
     fullDescription:
-      'A 4-tier educational institution management system enabling transparent communication between school leadership, teaching staff, pupils, and parents. Handles timetable viewing, homework assignments, and disciplinary notices.',
+      'A web portal structured around four user roles (admin, teacher, student, parent) to share class timetables, homework updates, and school announcements.',
+    problemAddressed:
+      'Communication between teachers and parents regarding daily homework and school notices often gets lost when relying solely on physical diaries.',
+    myContribution:
+      'Created the role-specific dashboard templates, navigation structure, and backend routes for posting and viewing academic updates.',
     techTags: ['JavaScript', 'Node.js', 'Express', 'HTML5', 'CSS3'],
-    status: 'IN PROGRESS',
+    status: 'In Development',
     githubRepo: 'School-students-portal-app',
     githubUrl: 'https://github.com/kavinash008/School-students-portal-app',
     featured: false,
-    category: 'web',
-    statusNote: 'Active project refining parent-teacher notification channels.',
+    category: 'Web Application',
+    statusNote: 'In development. Core portal views and server routes are available on GitHub.',
     highlights: [
-      'Granular dashboard views for 4 distinct user roles',
-      'Homework upload and review workflow',
-      'Parent notification channel for announcements'
-    ]
+      'Role-based views for administrators, teachers, students, and parents',
+      'Sections for timetable lookup and homework listings',
+      'Notice board interface for school-wide circulars',
+    ],
   },
   {
     id: 'photo-booth',
-    name: 'Photo-booth',
+    name: 'College Event Photo Booth',
     shortDescription:
-      'Interactive digital photo booth web application built for college cultural festivals and technical symposiums.',
+      'Browser-based webcam photo booth application with custom event frames and instant image download.',
     fullDescription:
-      'A browser-based camera capture application developed for campus events. Features custom event branding frames, instant snapshot capture with webcam stream, color filters, and one-click photo download for attendees.',
-    techTags: ['HTML5 Canvas', 'WebRTC MediaStream', 'JavaScript', 'CSS3 Animations'],
-    status: 'COMPLETED',
+      'A web application built for college symposiums and cultural events that accesses the device camera via WebRTC, applies event frame overlays on an HTML5 Canvas, and exports downloadable PNG snapshots.',
+    problemAddressed:
+      'Event organizers wanted a simple, zero-install digital photo booth that could run on any laptop with a webcam during college fests.',
+    myContribution:
+      'Implemented the WebRTC camera stream integration, HTML5 Canvas frame compositing, countdown timer, and client-side image download functionality.',
+    techTags: ['HTML5 Canvas', 'WebRTC MediaStream', 'JavaScript', 'CSS3'],
+    status: 'Completed',
     githubRepo: 'Photo-booth',
     githubUrl: 'https://github.com/kavinash008/Photo-booth',
     featured: false,
-    category: 'web',
-    statusNote: 'Deployed and used during campus symposium event.',
+    category: 'Web Application',
+    statusNote: 'Completed and used during a college symposium event. Source code on GitHub.',
     highlights: [
-      'Zero-dependency WebRTC camera integration',
-      'Canvas overlay rendering custom symposium watermark templates',
-      'Direct client-side PNG generation and download'
-    ]
+      'Live webcam preview using browser MediaStream API',
+      'Custom frame overlay rendering on HTML5 Canvas',
+      'Instant PNG snapshot generation and local download',
+    ],
   },
   {
     id: 'weather-dashboard',
     name: 'Weather Information Dashboard',
     shortDescription:
-      'Real-time atmospheric metrics visualizer querying live meteorological APIs with hourly projections.',
+      'Web dashboard that fetches and displays current weather conditions and short-term forecasts by city.',
     fullDescription:
-      'A modern weather analysis dashboard presenting current humidity, wind velocity, UV index, and 5-day predictive forecasts through clean tabular and gauge interfaces.',
-    techTags: ['JavaScript', 'REST API', 'CSS Grid', 'Async/Await', 'OpenWeather API'],
-    status: 'COMPLETED',
+      'A client-side web application that queries a public weather API to show temperature, humidity, wind speed, and upcoming forecast conditions for user-searched locations.',
+    problemAddressed:
+      'Built as a practical exercise in working with asynchronous REST APIs, JSON data parsing, and error handling for invalid city queries.',
+    myContribution:
+      'Wrote the asynchronous fetch logic, search input validation, and responsive metric cards displaying live weather parameters.',
+    techTags: ['JavaScript', 'REST API', 'HTML5', 'CSS Grid'],
+    status: 'Completed',
     githubUrl: 'https://github.com/kavinash008',
     featured: false,
-    category: 'web',
-    statusNote: 'Completed API integration project demonstrating asynchronous client architecture.',
+    category: 'Web Application',
+    statusNote: 'Completed frontend API integration project.',
     highlights: [
-      'Geo-location search with dynamic city geocoding',
-      'Hourly temperature curve and precipitation probability',
-      'Dynamic day/night dark theme adapting to local solar time'
-    ]
-  }
+      'City search with live weather API fetching',
+      'Display of temperature, humidity, and wind speed metrics',
+      'Graceful error state handling for unknown locations',
+    ],
+  },
 ];
 
 export const SKILLS_CATEGORIES: SkillCategory[] = [
   {
-    title: 'PROGRAMMING',
+    title: 'Programming Languages',
     categoryKey: 'programming',
-    description: 'Core languages learned through computer science coursework and problem-solving.',
+    description: 'Core languages used for coursework, data structures, and application logic.',
     skills: [
-      { name: 'C', level: 'Comfortable', notes: 'Pointers, memory management, core data structures' },
-      { name: 'C++', level: 'Comfortable', notes: 'Object-oriented programming, STL, algorithmic logic' },
-      { name: 'Python', level: 'Working Knowledge', notes: 'Data manipulation, scripts, AI prototyping' },
-      { name: 'JavaScript', level: 'Comfortable', notes: 'ES6+, async/await, DOM APIs, event loop' },
-    ]
+      { name: 'C', level: 'Comfortable', notes: 'Pointers, memory management, foundational data structures' },
+      { name: 'C++', level: 'Comfortable', notes: 'Object-oriented programming, STL, embedded firmware' },
+      { name: 'Python', level: 'Working Knowledge', notes: 'Scripting, data processing, API prototyping' },
+      { name: 'JavaScript', level: 'Comfortable', notes: 'ES6+, async/await, DOM manipulation, fetch APIs' },
+    ],
   },
   {
-    title: 'WEB DEVELOPMENT',
+    title: 'Web Development',
     categoryKey: 'web',
-    description: 'Frontend and modern full-stack development tooling.',
+    description: 'Frontend technologies for building responsive user interfaces.',
     skills: [
-      { name: 'HTML5', level: 'Comfortable', notes: 'Semantic markup, accessibility, audio/video APIs' },
-      { name: 'CSS3 / Tailwind', level: 'Comfortable', notes: 'Flexbox, Grid, custom styling, responsive math' },
-      { name: 'JavaScript (Modern)', level: 'Comfortable', notes: 'Modular code, state management, promises' },
-      { name: 'React', level: 'Working Knowledge', notes: 'Hooks, component lifecycles, state flows' },
-      { name: 'Next.js', level: 'Learning', notes: 'Server components, file-system routing, SSR' },
-    ]
+      { name: 'HTML5', level: 'Comfortable', notes: 'Semantic markup, forms, Canvas, and media elements' },
+      { name: 'CSS3 / Tailwind CSS', level: 'Comfortable', notes: 'Responsive layouts, Flexbox, Grid, utility styling' },
+      { name: 'JavaScript (Client)', level: 'Comfortable', notes: 'Event handling, browser storage, state updates' },
+      { name: 'React', level: 'Working Knowledge', notes: 'Functional components, hooks, props, and state' },
+      { name: 'Next.js', level: 'Learning', notes: 'App routing, server/client component patterns' },
+    ],
   },
   {
-    title: 'BACKEND / DATABASE',
+    title: 'Backend & Databases',
     categoryKey: 'backend',
-    description: 'Server runtimes, data storage, and authentication paradigms.',
+    description: 'Server-side runtimes and database systems used in full-stack projects.',
     skills: [
-      { name: 'Node.js', level: 'Working Knowledge', notes: 'Express middleware, REST APIs, JSON handling' },
-      { name: 'Firebase', level: 'Working Knowledge', notes: 'Auth, Firestore schemas, real-time sync' },
-      { name: 'Supabase', level: 'Learning', notes: 'PostgreSQL relational schemas and auth' },
-      { name: 'MySQL', level: 'Working Knowledge', notes: 'Relational queries, joins, foreign keys, normalization' },
-      { name: 'MongoDB', level: 'Working Knowledge', notes: 'Document collections, Mongoose schemas' },
-    ]
+      { name: 'Node.js & Express', level: 'Working Knowledge', notes: 'REST API routes, middleware, request handling' },
+      { name: 'Firebase', level: 'Working Knowledge', notes: 'Authentication and cloud database integration' },
+      { name: 'Supabase', level: 'Learning', notes: 'Managed PostgreSQL and authentication workflows' },
+      { name: 'MySQL', level: 'Working Knowledge', notes: 'Relational tables, SQL queries, and joins' },
+      { name: 'MongoDB', level: 'Working Knowledge', notes: 'Document schemas and CRUD operations' },
+    ],
   },
   {
-    title: 'TOOLS & ENVIRONMENTS',
+    title: 'Developer Tools',
     categoryKey: 'tools',
-    description: 'Day-to-day developer productivity tools and workflows.',
+    description: 'Version control, IDEs, and design tools used in daily development.',
     skills: [
-      { name: 'Git', level: 'Comfortable', notes: 'Branching, commits, merge resolution, rebase' },
-      { name: 'GitHub', level: 'Comfortable', notes: 'Repo management, PRs, version history' },
-      { name: 'VS Code', level: 'Comfortable', notes: 'Extensions, terminal integration, debugging' },
-      { name: 'Android Studio', level: 'Learning', notes: 'App emulation, Gradle configs' },
-      { name: 'Figma', level: 'Working Knowledge', notes: 'Layout drafting, wireframing, component mockups' },
-    ]
+      { name: 'Git & GitHub', level: 'Comfortable', notes: 'Repository management, branching, commits, pull requests' },
+      { name: 'VS Code', level: 'Comfortable', notes: 'Primary code editor, debugging, and terminal workflow' },
+      { name: 'Android Studio', level: 'Learning', notes: 'Mobile layout testing and emulator setup' },
+      { name: 'Figma', level: 'Working Knowledge', notes: 'Interface wireframing and component layout planning' },
+    ],
   },
   {
-    title: 'AI & MODERN DEV TOOLS',
+    title: 'AI & Development Tools',
     categoryKey: 'ai',
-    description: 'Leveraging next-generation AI models and assisted developer tooling.',
+    description: 'Exploring AI APIs and modern AI-assisted workflows.',
     skills: [
-      { name: 'Google AI Studio', level: 'Working Knowledge', notes: 'Prompt tuning, multimodal models, testing' },
-      { name: 'Gemini API', level: 'Working Knowledge', notes: 'Structured output, semantic categorization' },
-      { name: 'AI-Assisted Dev Tools', level: 'Comfortable', notes: 'Pair programming, code auditing, workflow speed' },
-    ]
+      { name: 'Google AI Studio', level: 'Working Knowledge', notes: 'Prompt prototyping and structured output testing' },
+      { name: 'Gemini API', level: 'Working Knowledge', notes: 'Integrating language model calls into web applications' },
+      { name: 'AI-Assisted Workflows', level: 'Comfortable', notes: 'Using AI tools for debugging, code review, and iteration' },
+    ],
   },
   {
-    title: 'INTERNET OF THINGS (IoT)',
+    title: 'IoT & Hardware',
     categoryKey: 'iot',
-    description: 'Embedded microcontrollers and physical computing systems.',
+    description: 'Microcontrollers and sensors used for embedded hardware prototypes.',
     skills: [
-      { name: 'ESP32', level: 'Working Knowledge', notes: 'Wi-Fi/Bluetooth stacks, GPIO pins, PWM control' },
-      { name: 'Sensors Interfacing', level: 'Working Knowledge', notes: 'Ultrasonic, DHT, IR, soil moisture' },
-      { name: 'IoT Concepts', level: 'Working Knowledge', notes: 'MQTT protocol, telemetry, actuator relays' },
-    ]
-  }
+      { name: 'ESP32', level: 'Working Knowledge', notes: 'GPIO control, Wi-Fi communication, and C++ firmware' },
+      { name: 'Sensors & Actuators', level: 'Working Knowledge', notes: 'Ultrasonic sensors, motor drivers, and relay modules' },
+      { name: 'IoT Fundamentals', level: 'Working Knowledge', notes: 'Sensor data collection and remote device control' },
+    ],
+  },
 ];
 
 export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   {
     year: '2023',
-    phase: 'Foundations & Problem Solving',
-    title: 'The First Spark of Code',
+    phase: 'Core Programming Foundations',
+    title: 'Starting Computer Science Engineering',
     description:
-      'Began Computer Science Engineering studies. Focused on fundamental principles: procedural programming in C, pointers, memory allocation, algorithm efficiency, and object-oriented design in C++. Developed discipline around logic and debugging.',
-    keyProjects: ['Algorithm Implementations', 'Console Student Record Systems'],
-    technologies: ['C', 'C++', 'Data Structures', 'Linux Terminal']
+      'Began undergraduate studies in Computer Science Engineering. Focused on programming fundamentals in C and C++, data structures, and writing clean procedural and object-oriented code.',
+    keyProjects: ['Data Structure Implementations', 'Console-Based Record Utilities'],
+    technologies: ['C', 'C++', 'Data Structures', 'Linux CLI'],
   },
   {
     year: '2024',
-    phase: 'Building for the Web',
-    title: 'Moving to Interactive Systems',
+    phase: 'Web Application Development',
+    title: 'Building Practical Web Projects',
     description:
-      'Discovered the power of building software people can actually interact with on any screen. Built full-stack prototypes, campus utilities, and event tools including the College Portal and symposium Photo Booth. Learned how client and server coordinate.',
+      'Transitioned from console programs to browser-based applications. Built campus utilities and client-side tools including the College Portal, Tuition Attendance App, Tea Powder E-Commerce storefront, and Event Photo Booth.',
     keyProjects: ['College-portal', 'Photo-booth', 'Tution-attendance-app', 'e-commerce-website2'],
-    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express', 'MySQL']
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express', 'MySQL'],
   },
   {
     year: '2025',
-    phase: 'Bridging Hardware & Software',
-    title: 'IoT & Embedded Engineering',
+    phase: 'Embedded Systems & Multi-Role Portals',
+    title: 'Exploring IoT Hardware & Full-Stack Systems',
     description:
-      'Stepped beyond the browser screen to connect code with physical hardware. Designed and prototyped the Intelligent Pesticide Sprinkler Rover using the ESP32 microcontroller, sensory feedback loops, and motorized chassis to solve agricultural labor safety problems.',
+      'Combined software with hardware by building an ESP32-based pesticide sprinkler rover prototype. Continued developing multi-role web applications such as the School Students Portal.',
     keyProjects: ['Intelligent Pesticide Sprinkler Rover', 'School-students-portal-app'],
-    technologies: ['ESP32', 'Sensors', 'Relay Actuators', 'Embedded C++', 'WebSockets']
+    technologies: ['ESP32', 'Embedded C++', 'Ultrasonic Sensors', 'Node.js', 'MongoDB'],
   },
   {
     year: '2026 (Present)',
-    phase: 'AI Prototyping & Scalable Web',
-    title: 'CIVICAI & Modern Application Design',
+    phase: 'Modern Web & AI-Assisted Applications',
+    title: 'React, AI Integration & Continuous Learning',
     description:
-      'Integrating advanced AI and language models into real-world civic systems with CIVICAI. Exploring modern reactive frameworks like React 19, Next.js, and Google AI Studio to architect systems that are fast, intuitive, and solve meaningful everyday problems.',
-    keyProjects: ['CIVICAI', 'Campus-one-ai', 'Modern Developer Portfolio'],
-    technologies: ['React', 'Next.js', 'Google AI Studio', 'Gemini API', 'Tailwind CSS']
-  }
+      'Developing modern web interfaces with React and TypeScript while exploring AI-assisted application workflows through projects like CIVICAI and Campus-one-ai.',
+    keyProjects: ['CIVICAI', 'Campus-one-ai', 'Personal Developer Portfolio'],
+    technologies: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Gemini API'],
+  },
 ];

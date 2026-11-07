@@ -174,32 +174,31 @@ export const CivicAiShowcase: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         {/* Flagship Header */}
         <div className="flex flex-col items-start mb-12">
-          <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-indigo-400 uppercase mb-3">
-            <span className="w-6 h-[1px] bg-indigo-500/60" />
-            <span>FLAGSHIP PROJECT · PROTOTYPE ARCHITECTURE</span>
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-2">
+            <span>Featured Prototype · System Workflow</span>
           </div>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between w-full gap-4">
             <div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white font-display">
-                CIVICAI
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-display">
+                CIVICAI — Grievance Triage Prototype
               </h2>
-              <p className="text-base sm:text-lg text-slate-300 mt-2 max-w-3xl">
-                AI-Powered Intelligent Government Grievance Prioritization & Resource Allocation System
+              <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-3xl leading-relaxed">
+                A workflow prototype designed to classify citizen complaints, estimate urgency based on safety indicators, and route tickets to the appropriate municipal department.
               </p>
             </div>
             
             {/* Transparent Honesty Tag */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono shrink-0">
               <Info className="w-3.5 h-3.5" />
-              <span>Architectural Prototype (Conceptual Demo)</span>
+              <span>Status: Prototype Simulation</span>
             </div>
           </div>
         </div>
 
         {/* 7-Step Interactive Flow Visualizer */}
         <div className="mb-12">
-          <div className="text-xs uppercase tracking-widest text-slate-400 font-mono mb-4 flex items-center justify-between">
-            <span>The Grievance Intelligence Pipeline:</span>
+          <div className="text-xs text-slate-400 font-mono mb-4 flex items-center justify-between">
+            <span>Grievance Classification Pipeline:</span>
             <span className="text-indigo-400">Step {activeStepIndex + 1} of 7</span>
           </div>
 

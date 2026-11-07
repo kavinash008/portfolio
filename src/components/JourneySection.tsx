@@ -4,19 +4,18 @@ import { Calendar, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const JourneySection: React.FC = () => {
   return (
-    <section id="journey" className="py-24 px-6 relative z-10 border-t border-white/[0.06] bg-[#090A0F]">
+    <section id="journey" className="py-24 px-6 lg:px-12 relative z-10 border-t border-white/[0.05] bg-[#07080C]">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col items-start mb-16">
-          <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-indigo-400 uppercase mb-3">
-            <span className="w-6 h-[1px] bg-indigo-500/60" />
-            <span>04. ENGINEERING PROGRESSION</span>
+        <div className="flex flex-col items-start mb-14">
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-2">
+            <span>04. Journey</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white font-display">
-            MY JOURNEY
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-display">
+            Learning & Development Timeline
           </h2>
-          <p className="text-base text-slate-300 mt-2 max-w-xl">
-            A chronological timeline of how curiosity transformed into code, hardware prototypes, and real problem-solving.
+          <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-xl">
+            How my coursework and personal projects have progressed from foundational programming to web and hardware applications.
           </p>
         </div>
 

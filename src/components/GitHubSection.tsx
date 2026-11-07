@@ -17,7 +17,7 @@ const FALLBACK_REPOS: GitHubRepo[] = [
   {
     id: 1,
     name: 'Campus-one-ai',
-    description: 'College student, faculty and admin portal with sustainability-related functionality.',
+    description: 'Multi-role college portal for students, faculty, and administrators with sustainability tracking views.',
     html_url: 'https://github.com/kavinash008/Campus-one-ai',
     stargazers_count: 0,
     forks_count: 0,
@@ -27,7 +27,7 @@ const FALLBACK_REPOS: GitHubRepo[] = [
   {
     id: 2,
     name: 'College-portal',
-    description: 'College portal where users can access services and raise complaints.',
+    description: 'Campus web portal where students can request services and track maintenance complaints.',
     html_url: 'https://github.com/kavinash008/College-portal',
     stargazers_count: 0,
     forks_count: 0,
@@ -37,7 +37,7 @@ const FALLBACK_REPOS: GitHubRepo[] = [
   {
     id: 3,
     name: 'e-commerce-website2',
-    description: 'Ordering Tea Powder Website with full storefront and cart system.',
+    description: 'Frontend e-commerce storefront for browsing tea powder blends and managing cart orders.',
     html_url: 'https://github.com/kavinash008/e-commerce-website2',
     stargazers_count: 0,
     forks_count: 0,
@@ -47,7 +47,7 @@ const FALLBACK_REPOS: GitHubRepo[] = [
   {
     id: 4,
     name: 'Photo-booth',
-    description: 'College event photo booth with browser canvas filter captures.',
+    description: 'Browser webcam photo booth built for college events using WebRTC and HTML5 Canvas.',
     html_url: 'https://github.com/kavinash008/Photo-booth',
     stargazers_count: 0,
     forks_count: 0,
@@ -57,7 +57,7 @@ const FALLBACK_REPOS: GitHubRepo[] = [
   {
     id: 5,
     name: 'Tution-attendance-app',
-    description: 'Tuition attendance application for daily student batch recording.',
+    description: 'Daily student attendance tracking utility built for private tuition batches.',
     html_url: 'https://github.com/kavinash008/Tution-attendance-app',
     stargazers_count: 0,
     forks_count: 0,
@@ -67,7 +67,7 @@ const FALLBACK_REPOS: GitHubRepo[] = [
   {
     id: 6,
     name: 'School-students-portal-app',
-    description: 'Admin, teachers, students and parents portal for school tracking.',
+    description: 'School management portal with separate views for administrators, teachers, students, and parents.',
     html_url: 'https://github.com/kavinash008/School-students-portal-app',
     stargazers_count: 0,
     forks_count: 0,
@@ -112,35 +112,34 @@ export const GitHubSection: React.FC = () => {
   }, []);
 
   return (
-    <section className="py-24 px-6 relative z-10 border-t border-white/[0.06] bg-[#090A0F]">
+    <section className="py-24 px-6 lg:px-12 relative z-10 border-t border-white/[0.05] bg-[#07080C]">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-indigo-400 uppercase mb-3">
-              <span className="w-6 h-[1px] bg-indigo-500/60" />
-              <span>OPEN SOURCE / GITHUB</span>
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-2">
+              <span>Open Source · GitHub</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white font-display">
-              CODE IN PUBLIC
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-display">
+              GitHub Repositories
             </h2>
-            <p className="text-base text-slate-300 mt-2 max-w-xl">
-              Explore my experiments, projects and development journey.
+            <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-xl">
+              Public repositories containing source code from my coursework, web applications, and personal experiments.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
             <span className="text-[11px] font-mono text-slate-500 hidden sm:inline-block">
-              {isLive ? '● Live GitHub API' : '● Verified Repositories'}
+              {isLive ? '● Live GitHub API' : '● Public Repositories'}
             </span>
             <a
               href={PERSONAL_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-white text-xs font-semibold uppercase tracking-wider border border-white/[0.12] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-white text-xs font-medium border border-white/[0.12] transition-colors"
             >
               <Github className="w-4 h-4" />
-              <span>VIEW GITHUB</span>
+              <span>View GitHub Profile</span>
             </a>
           </div>
         </div>

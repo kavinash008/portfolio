@@ -2,25 +2,28 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-display: "Syne", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-  --color-canvas: #090A0F;
-  --color-surface: #0E1017;
-  --color-surface-elevated: #141724;
+  --color-canvas: #050505;
+  --color-surface: #0B0D13;
+  --color-surface-elevated: #12151E;
   --color-surface-border: rgba(255, 255, 255, 0.08);
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
-    background-color: #090A0F;
+    background-color: #050505;
     color: #F8FAFC;
     overflow-x: hidden;
+    line-height: 1.65;
+    letter-spacing: 0.005em;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
     text-wrap: balance;
+    letter-spacing: -0.02em;
   }
 
   code, pre, .font-mono {

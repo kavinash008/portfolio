@@ -130,19 +130,18 @@ export const ContactSection: React.FC = () => {
   )}`;
 
   return (
-    <section id="contact" className="py-24 px-6 relative z-10">
+    <section id="contact" className="py-24 px-6 lg:px-12 relative z-10 border-t border-white/[0.05]">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col items-start mb-12">
-          <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-indigo-400 uppercase mb-3">
-            <span className="w-6 h-[1px] bg-indigo-500/60" />
-            <span>05. GET IN TOUCH</span>
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-2">
+            <span>05. Contact</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white font-display">
-            LET'S BUILD SOMETHING USEFUL.
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-display">
+            Get in Touch
           </h2>
-          <p className="text-base sm:text-lg text-slate-300 mt-3 max-w-2xl leading-relaxed">
-            Have an idea, project or opportunity? I'm always interested in learning, building and connecting with people working on interesting problems.
+          <p className="text-sm sm:text-base text-slate-300 mt-2.5 max-w-2xl leading-relaxed">
+            Have a question, project idea, or internship opportunity? Feel free to reach out directly by email or connect on GitHub and LinkedIn.
           </p>
         </div>
 
