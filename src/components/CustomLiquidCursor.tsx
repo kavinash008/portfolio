@@ -1,87 +1,84 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 
+/**
+ * Lightweight Micro Cursor for Precision Desktop Pointers.
+ * Completely disabled on touchscreens and mobile viewports.
+ * Uses direct DOM manipulation to prevent React re-renders.
+ */
 export const CustomLiquidCursor: React.FC = () => {
-  const [visible, setVisible] = useState(false);
-  const [isInteracting, setIsInteracting] = useState(false);
   const dotRef = useRef<HTMLDivElement>(null);
-  const posRef = useRef({ x: -100, y: -100, targetX: -100, targetY: -100 });
 
   useEffect(() => {
-    // Disable on mobile/touch screens
-    if (window.matchMedia('(pointer: coarse)').matches) return;
+    // Only run on fine pointer devices (desktop mouse, trackpad)
+    if (typeof window === 'undefined') return;
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    if (isTouch) return;
 
-    const onMouseMove = (e: MouseEvent) => {
-      setVisible(true);
-      posRef.current.targetX = e.clientX;
-      posRef.current.targetY = e.clientY;
+    const dot = dotRef.current;
+    if (!dot) return;
 
-      // Check if hovering over clickable element
+    let targetX = -100;
+    let targetY = -100;
+    let currentX = -100;
+    let currentY = -100;
+    let isHoveringInteractive = false;
+    let isHidden = true;
+    let rafId: number | null = null;
+
+    const onPointerMove = (e: PointerEvent) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (isHidden) {
+        isHidden = false;
+        dot.style.opacity = '1';
+      }
+
+      // Check if hovering over links/buttons without deep tree traversal
       const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === 'BUTTON' ||
+      if (target) {
+        const interactive =
           target.tagName === 'A' ||
-          target.closest('button') ||
-          target.closest('a') ||
-          target.getAttribute('role') === 'button')
-      ) {
-        setIsInteracting(true);
-      } else {
-        setIsInteracting(false);
+          target.tagName === 'BUTTON' ||
+          target.onclick !== null ||
+          target.closest('a') !== null ||
+          target.closest('button') !== null;
+        isHoveringInteractive = interactive;
       }
     };
 
-    const onMouseLeave = () => setVisible(false);
-    const onMouseEnter = () => setVisible(true);
-    const onMouseDown = () => setIsInteracting(true);
-    const onMouseUp = () => setIsInteracting(false);
-
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
-    document.addEventListener('mouseleave', onMouseLeave);
-    document.addEventListener('mouseenter', onMouseEnter);
-    window.addEventListener('mousedown', onMouseDown);
-    window.addEventListener('mouseup', onMouseUp);
-
-    // Smooth render loop
-    let animId: number;
-    const animate = () => {
-      const p = posRef.current;
-      p.x += (p.targetX - p.x) * 0.22;
-      p.y += (p.targetY - p.y) * 0.22;
-
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%) scale(${
-          isInteracting ? 1.6 : 1.0
-        })`;
-      }
-      animId = requestAnimationFrame(animate);
+    const onPointerLeave = () => {
+      isHidden = true;
+      dot.style.opacity = '0';
     };
-    animId = requestAnimationFrame(animate);
+
+    const renderLoop = () => {
+      // Smooth lerp
+      currentX += (targetX - currentX) * 0.35;
+      currentY += (targetY - currentY) * 0.35;
+
+      const scale = isHoveringInteractive ? 1.75 : 1.0;
+      dot.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%) scale(${scale})`;
+
+      rafId = requestAnimationFrame(renderLoop);
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('pointerleave', onPointerLeave);
+    rafId = requestAnimationFrame(renderLoop);
 
     return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('mousemove', onMouseMove);
-      document.removeEventListener('mouseleave', onMouseLeave);
-      document.removeEventListener('mouseenter', onMouseEnter);
-      window.removeEventListener('mousedown', onMouseDown);
-      window.removeEventListener('mouseup', onMouseUp);
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('pointerleave', onPointerLeave);
     };
-  }, [isInteracting]);
-
-  if (!visible) return null;
+  }, []);
 
   return (
     <div
       ref={dotRef}
       aria-hidden="true"
-      className="fixed top-0 left-0 pointer-events-none z-[100] will-change-transform transition-transform duration-75 ease-out"
-      style={{
-        width: '6px',
-        height: '6px',
-        borderRadius: '50%',
-        backgroundColor: 'rgba(240, 243, 250, 0.85)',
-        border: '1px solid rgba(255, 255, 255, 0.4)',
-      }}
+      className="fixed top-0 left-0 pointer-events-none z-[100] w-2.5 h-2.5 rounded-full border border-[#C6A15B] bg-[#123B2F]/20 opacity-0 transition-opacity duration-200 hidden md:block"
+      style={{ willChange: 'transform' }}
     />
   );
 };

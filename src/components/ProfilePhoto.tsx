@@ -1,69 +1,51 @@
 import React, { useState } from 'react';
 
-interface ProfilePhotoProps {
-  parallaxOffset?: { x: number; y: number };
-}
-
 const PRIMARY_PORTRAIT_URL =
   '/assets/aistudio/WhatsApp_Image_2026-10-15_at_11.02.24_AM_a52289c7.jpeg';
 const SECONDARY_PORTRAIT_URL = '/kavinash-portrait.jpeg';
 
-export const ProfilePhoto: React.FC<ProfilePhotoProps> = ({
-  parallaxOffset = { x: 0, y: 0 },
-}) => {
+export const ProfilePhoto: React.FC = () => {
   const [imgSrc, setImgSrc] = useState<string>(PRIMARY_PORTRAIT_URL);
 
-  // Subtle parallax transform values (0.15x factor)
-  const px = parallaxOffset.x * 12;
-  const py = parallaxOffset.y * 12;
-
   return (
-    <div
-      className="relative w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[410px] mx-auto select-none"
-      style={{
-        transform: `translate3d(${px}px, ${py}px, 0)`,
-        transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-      }}
-    >
-      {/* Subtle Ambient Atmosphere Behind Portrait */}
+    <div className="relative w-full max-w-[320px] sm:max-w-[370px] lg:max-w-[400px] mx-auto select-none">
+      {/* Subtle Architectural Backing Layer - Champagne Gold & Forest Green Accents */}
       <div
         aria-hidden="true"
-        className="absolute -inset-6 sm:-inset-10 rounded-full opacity-35 blur-3xl pointer-events-none transition-opacity duration-700"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(13, 15, 22, 0.55) 60%, transparent 80%)',
-        }}
+        className="absolute -inset-3 sm:-inset-4 rounded-3xl bg-gradient-to-br from-[#C6A15B]/30 via-[#123B2F]/15 to-transparent blur-md opacity-60 pointer-events-none"
       />
 
-      {/* Cinematic Portrait Frame */}
-      <div className="relative rounded-2xl overflow-hidden border border-white/[0.08] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.9)] bg-[#08090D]">
-        <div className="relative aspect-[3/4] w-full bg-[#08090D] overflow-hidden">
+      {/* Editorial Portrait Frame */}
+      <div className="relative rounded-2xl overflow-hidden border-2 border-[#123B2F] bg-[#F0EEE6] shadow-xl">
+        <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#FAF9F5]">
           <img
             src={imgSrc}
-            alt="Kavinash K — Computer Science Engineering Student and Developer"
+            alt="Kavinash K — Computer Science Engineering Student & Developer"
             width={800}
             height={1066}
             loading="eager"
             fetchPriority="high"
-            decoding="sync"
+            decoding="async"
             onError={() => {
               if (imgSrc !== SECONDARY_PORTRAIT_URL) {
                 setImgSrc(SECONDARY_PORTRAIT_URL);
               }
             }}
-            className="w-full h-full object-cover object-top block"
+            className="w-full h-full object-cover object-top block transition-transform duration-500 hover:scale-[1.02]"
           />
 
-          {/* Subtle Bottom Edge Blending into Dark Canvas */}
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050505]/90 via-[#050505]/30 to-transparent pointer-events-none" />
+          {/* Subtle Bottom Vignette Blend into Brand Forest Green */}
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#123B2F]/90 via-[#123B2F]/40 to-transparent pointer-events-none" />
 
-          {/* Clean Identity Caption */}
-          <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between z-10 pointer-events-none">
-            <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-black/65 backdrop-blur-md border border-white/10 text-white">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span className="text-xs font-medium tracking-wide">Kavinash K</span>
+          {/* Editorial Identity Caption */}
+          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between z-10 pointer-events-none">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FAF9F5]/90 backdrop-blur-xs border border-[#C6A15B]/50 shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-[#175C46] animate-pulse" />
+              <span className="text-xs font-bold tracking-wide text-[#123B2F]">
+                Kavinash K
+              </span>
             </div>
-            <span className="text-[11px] font-mono text-slate-300 bg-black/55 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/[0.06]">
+            <span className="text-[11px] font-mono font-semibold text-[#FAF9F5] bg-[#123B2F]/85 backdrop-blur-xs px-2.5 py-1.5 rounded-lg border border-[#C6A15B]/30">
               B.E. CSE
             </span>
           </div>

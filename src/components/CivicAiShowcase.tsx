@@ -4,15 +4,14 @@ import {
   Cpu,
   FolderTree,
   AlertTriangle,
-  Flame,
-  Send,
   Clock,
   ArrowRight,
   Info,
   CheckCircle,
   Play,
   RotateCcw,
-  Sparkles
+  Sparkles,
+  ShieldAlert,
 } from 'lucide-react';
 
 interface Scenario {
@@ -41,7 +40,7 @@ const PRESET_SCENARIOS: Scenario[] = [
     sla: 'Within 90 Minutes',
     escalation: 'Superintendent Engineer & Ward Disaster Squad alerted automatically',
     reasoning:
-      'Proximity to medical infrastructure and active electrical hazard elevates baseline hydraulic failure to Tier-1 civic emergency.',
+      'Proximity to critical medical backup infrastructure and electrical immersion elevates hydraulic break to Tier-1 civic hazard.',
   },
   {
     id: 'pothole',
@@ -53,9 +52,9 @@ const PRESET_SCENARIOS: Scenario[] = [
     urgency: 'LOW',
     department: 'Urban Road Maintenance Division',
     sla: 'Within 5 Working Days',
-    escalation: 'Batch scheduled with regional asphalt repair round',
+    escalation: 'Batch scheduled with regional asphalt repair schedule',
     reasoning:
-      'Non-arterial residential road with low average vehicular velocity and no immediate threat to life.',
+      'Non-arterial residential lane with low average vehicular velocity and no immediate threat to life.',
   },
   {
     id: 'chemical-dumping',
@@ -69,7 +68,7 @@ const PRESET_SCENARIOS: Scenario[] = [
     sla: 'Within 2 Hours',
     escalation: 'Legal summons and water testing squad dispatched immediately',
     reasoning:
-      'Severe public health risk and bio-hazard violation adjacent to school children.',
+      'Severe environmental toxicity and public health threat directly adjacent to educational grounds.',
   },
   {
     id: 'street-light',
@@ -81,9 +80,9 @@ const PRESET_SCENARIOS: Scenario[] = [
     urgency: 'MEDIUM',
     department: 'Municipal Electrical Board',
     sla: 'Within 24 Hours',
-    escalation: 'Assigned to Ward Electrical Field Van #4',
+    escalation: 'Assigned to Ward Electrical Maintenance Van',
     reasoning:
-      'Commercial crossroad pedestrian safety concern requiring fixture replacement before next nightfall.',
+      'Commercial pedestrian thoroughfare requiring fixture replacement before next nightfall.',
   },
 ];
 
@@ -94,334 +93,310 @@ export const CivicAiShowcase: React.FC = () => {
   const [activeStepIndex, setActiveStepIndex] = useState(0);
 
   const flowSteps = [
-    { title: 'Citizen Complaint', icon: FileText, desc: 'Unstructured text/voice input from citizen' },
-    { title: 'AI Analysis', icon: Cpu, desc: 'Semantic entity extraction & danger keywords' },
-    { title: 'Category Detection', icon: FolderTree, desc: 'Identifies 1 of 14 municipal jurisdictions' },
-    { title: 'Severity Assessment', icon: AlertTriangle, desc: 'Calculates safety & hazard coefficients' },
-    { title: 'Priority Score', icon: Flame, desc: 'Composite index (0-100) determining queue rank' },
-    { title: 'Department Routing', icon: Send, desc: 'Direct webhook dispatch to field engineer' },
-    { title: 'Action / Escalation', icon: Clock, desc: 'Enforces automated SLA timers & alerts' },
+    { title: 'Citizen Complaint', icon: FileText, desc: 'Unstructured citizen submission' },
+    { title: 'AI Analysis', icon: Cpu, desc: 'Semantic danger token extraction' },
+    { title: 'Category Detection', icon: FolderTree, desc: 'Identifies municipal jurisdiction' },
+    { title: 'Severity Assessment', icon: AlertTriangle, desc: 'Calculates hazard score (0–100)' },
+    { title: 'Priority Score', icon: ShieldAlert, desc: 'Computes Urgency × Impact matrix' },
+    { title: 'Department Routing', icon: ArrowRight, desc: 'Direct dispatch to responsible ward' },
+    { title: 'Action & SLA Target', icon: Clock, desc: 'Target resolution window assignment' },
   ];
 
-  const handleSimulate = (scenario: Scenario) => {
-    setSelectedScenario(scenario);
-    setIsSimulating(true);
-    setActiveStepIndex(0);
-
-    // Sequence through the 7 steps
-    const timer = setInterval(() => {
-      setActiveStepIndex((prev) => {
-        if (prev >= flowSteps.length - 1) {
-          clearInterval(timer);
-          setIsSimulating(false);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, 450);
-  };
-
-  const handleCustomSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!customText.trim()) return;
-
-    // Simulate classification based on text content
-    const lower = customText.toLowerCase();
-    let severity = 50;
+  // Dynamic evaluation of custom grievances
+  const evaluateCustomComplaint = (text: string): Scenario => {
+    const lower = text.toLowerCase();
+    let severity = 40;
+    let category = 'General Public Works & Sanitation';
+    let department = 'Municipal Operations Desk';
     let urgency: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' = 'MEDIUM';
-    let category = 'General Public Works';
-    let department = 'Civic Operations Center';
     let sla = 'Within 48 Hours';
+    let escalation = 'Logged in standard municipal maintenance queue';
 
-    if (lower.includes('burst') || lower.includes('flood') || lower.includes('water')) {
-      category = 'Municipal Water Infrastructure';
-      department = 'Water Works & Drainage Cell';
-      severity = lower.includes('hospital') || lower.includes('danger') ? 91 : 72;
-      urgency = severity > 80 ? 'CRITICAL' : 'HIGH';
-      sla = 'Within 2 Hours';
-    } else if (lower.includes('chemical') || lower.includes('waste') || lower.includes('toxic') || lower.includes('fire')) {
-      category = 'Hazardous Materials & Public Health';
-      department = 'Pollution Control & Fire Safety';
-      severity = 94;
-      urgency = 'CRITICAL';
-      sla = 'Immediate (60 min)';
-    } else if (lower.includes('road') || lower.includes('pothole') || lower.includes('traffic')) {
-      category = 'Civil Roads & Transport';
-      department = 'Highways & Pavement Engineering';
-      severity = 35;
-      urgency = 'LOW';
-      sla = 'Within 4 Days';
+    const highDangerTokens = [
+      'fire', 'electric', 'voltage', 'spark', 'explosion', 'wire', 'hospital',
+      'school', 'flood', 'chemical', 'toxic', 'collapse', 'death', 'casualty',
+      'child', 'emergency', 'gas leak'
+    ];
+
+    const matchedTokens = highDangerTokens.filter((token) => lower.includes(token));
+
+    if (matchedTokens.length > 0) {
+      severity = Math.min(65 + matchedTokens.length * 12, 98);
+      urgency = severity >= 80 ? 'CRITICAL' : 'HIGH';
+      sla = severity >= 80 ? 'Within 60–90 Minutes' : 'Within 4 Hours';
+      escalation = `Emergency Priority Flag: Detected risk indicators (${matchedTokens.slice(0, 3).join(', ')})`;
+    } else {
+      severity = Math.max(25, Math.min(55, Math.floor(text.length / 5)));
+      urgency = severity < 35 ? 'LOW' : 'MEDIUM';
+      sla = severity < 35 ? 'Within 5 Working Days' : 'Within 24–48 Hours';
     }
 
-    const customScenario: Scenario = {
+    if (lower.includes('water') || lower.includes('pipe') || lower.includes('drain') || lower.includes('flood')) {
+      category = 'Water Supply & Underground Drainage';
+      department = 'Public Works Hydraulic Department';
+    } else if (lower.includes('light') || lower.includes('wire') || lower.includes('power') || lower.includes('electric')) {
+      category = 'Electrical Grid & Street Illumination';
+      department = 'Municipal Energy & Lighting Board';
+    } else if (lower.includes('road') || lower.includes('pothole') || lower.includes('traffic') || lower.includes('bridge')) {
+      category = 'Highways & Pavement Engineering';
+      department = 'Urban Infrastructure Division';
+    } else if (lower.includes('waste') || lower.includes('garbage') || lower.includes('chemical') || lower.includes('pollution')) {
+      category = 'Environmental Protection & Sanitation';
+      department = 'Public Health & Pollution Board';
+    }
+
+    return {
       id: 'custom',
-      label: 'Custom User Grievance',
-      complaint: customText,
+      label: 'Custom Grievance Evaluation',
+      complaint: text,
       category,
       severity,
       urgency,
       department,
       sla,
-      escalation: 'Dynamic routing initiated according to inferred risk index',
-      reasoning: `Extracted tokens: "${customText.slice(0, 45)}...". Calculated risk priority based on environmental and structural keywords.`,
+      escalation,
+      reasoning: `Extracted ${matchedTokens.length} primary hazard tokens. Categorized under ${category} based on semantic context analysis.`,
     };
+  };
 
-    handleSimulate(customScenario);
+  const handleRunSimulation = () => {
+    setIsSimulating(true);
+    setActiveStepIndex(0);
+
+    let step = 0;
+    const interval = setInterval(() => {
+      step++;
+      setActiveStepIndex(step);
+      if (step >= flowSteps.length - 1) {
+        clearInterval(interval);
+        setIsSimulating(false);
+      }
+    }, 280);
+  };
+
+  const handleCustomSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!customText.trim()) return;
+    const result = evaluateCustomComplaint(customText);
+    setSelectedScenario(result);
+    handleRunSimulation();
   };
 
   return (
-    <section className="py-20 px-6 relative z-10 border-t border-b border-white/[0.06] bg-[#0A0C13]">
+    <section id="civicai" className="py-24 px-6 lg:px-12 relative z-10 bg-[#123B2F] text-[#FAF9F5]">
       <div className="max-w-7xl mx-auto">
-        {/* Flagship Header */}
-        <div className="flex flex-col items-start mb-12">
-          <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-2">
-            <span>Featured Prototype · System Workflow</span>
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#C6A15B] mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-[#C6A15B]" />
+              <span>Flagship Engineering Prototype · Interactive System</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#FAF9F5] font-serif">
+              CIVICAI — Municipal Triage Pipeline
+            </h2>
+            <p className="text-sm sm:text-base text-[#FAF9F5]/80 mt-2 max-w-2xl leading-relaxed">
+              An algorithmic triage workflow demonstrating automated emergency risk assessment, municipal department routing, and SLA assignment.
+            </p>
           </div>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between w-full gap-4">
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-display">
-                CIVICAI — Grievance Triage Prototype
-              </h2>
-              <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-3xl leading-relaxed">
-                A workflow prototype designed to classify citizen complaints, estimate urgency based on safety indicators, and route tickets to the appropriate municipal department.
-              </p>
-            </div>
-            
-            {/* Transparent Honesty Tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono shrink-0">
-              <Info className="w-3.5 h-3.5" />
-              <span>Status: Prototype Simulation</span>
-            </div>
+
+          <div className="flex items-center gap-2">
+            <span className="px-3 py-1.5 rounded-lg bg-[#FAF9F5]/10 border border-[#C6A15B]/40 text-[#C6A15B] text-xs font-mono font-semibold">
+              Status: Architectural Prototype
+            </span>
           </div>
         </div>
 
-        {/* 7-Step Interactive Flow Visualizer */}
-        <div className="mb-12">
-          <div className="text-xs text-slate-400 font-mono mb-4 flex items-center justify-between">
-            <span>Grievance Classification Pipeline:</span>
-            <span className="text-indigo-400">Step {activeStepIndex + 1} of 7</span>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+        {/* 7-Step Interactive Pipeline Flow Bar */}
+        <div className="mb-10 p-5 rounded-2xl bg-[#0D2B22] border border-[#C6A15B]/30 shadow-lg overflow-x-auto no-scrollbar">
+          <div className="flex items-center justify-between min-w-[700px] gap-2">
             {flowSteps.map((step, idx) => {
               const Icon = step.icon;
-              const isActive = idx === activeStepIndex;
-              const isPast = idx < activeStepIndex;
+              const isCurrent = activeStepIndex === idx;
+              const isPassed = activeStepIndex > idx;
 
               return (
-                <button
-                  key={step.title}
-                  onClick={() => setActiveStepIndex(idx)}
-                  className={`p-3.5 rounded-xl text-left transition-all duration-200 border relative ${
-                    isActive
-                      ? 'bg-indigo-600/15 border-indigo-500 text-white shadow-lg shadow-indigo-500/10'
-                      : isPast
-                      ? 'bg-white/[0.04] border-white/[0.12] text-slate-300 hover:border-white/20'
-                      : 'bg-white/[0.015] border-white/[0.05] text-slate-500 hover:border-white/10'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span
-                      className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                        isActive
-                          ? 'bg-indigo-500 text-white'
-                          : isPast
-                          ? 'bg-white/10 text-slate-300'
-                          : 'bg-white/5 text-slate-500'
-                      }`}
-                    >
-                      0{idx + 1}
-                    </span>
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-indigo-400' : 'text-slate-400'}`} />
+                <div key={step.title} className="flex items-center gap-2 flex-1">
+                  <div
+                    className={`flex items-center gap-2.5 p-2 rounded-xl transition-all duration-300 w-full ${
+                      isCurrent
+                        ? 'bg-[#C6A15B] text-[#123B2F] font-bold shadow-md scale-105'
+                        : isPassed
+                        ? 'bg-[#FAF9F5]/15 text-[#FAF9F5]'
+                        : 'bg-white/5 text-[#FAF9F5]/50'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <div className="text-left">
+                      <p className="text-[11px] font-mono leading-none tracking-tight">
+                        0{idx + 1}. {step.title}
+                      </p>
+                    </div>
                   </div>
-                  <h4 className="text-xs font-semibold leading-tight line-clamp-1 text-white">
-                    {step.title}
-                  </h4>
-                  <p className="text-[10px] text-slate-400 mt-1 line-clamp-2 leading-tight">
-                    {step.desc}
-                  </p>
-                </button>
+                  {idx < flowSteps.length - 1 && (
+                    <ArrowRight className="w-3.5 h-3.5 text-[#C6A15B]/50 shrink-0" />
+                  )}
+                </div>
               );
             })}
           </div>
         </div>
 
-        {/* Live Simulator Console */}
+        {/* Simulator Grid: Interactive Presets + Custom Evaluation Output */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Interactive Input & Scenarios (Col 5) */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="p-6 rounded-2xl bg-white/[0.025] border border-white/[0.08]">
+          {/* Left Column: Preset Scenarios & Custom Input (Col 5) */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="p-6 rounded-2xl bg-[#0D2B22] border border-[#C6A15B]/30 shadow-md">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-mono text-indigo-400 uppercase tracking-wider">
-                  Test Case Scenarios
+                <span className="text-xs font-mono uppercase tracking-wider text-[#C6A15B] font-semibold">
+                  Test Preset Scenarios:
                 </span>
-                <span className="text-[11px] text-slate-500 font-mono">Select to simulate</span>
+                <span className="text-[11px] font-mono text-[#FAF9F5]/60">
+                  Select to simulate
+                </span>
               </div>
 
               <div className="space-y-2.5">
-                {PRESET_SCENARIOS.map((sc) => {
-                  const isSelected = selectedScenario.id === sc.id;
-                  return (
-                    <button
-                      key={sc.id}
-                      onClick={() => handleSimulate(sc)}
-                      className={`w-full text-left p-3 rounded-xl border text-xs transition-all ${
-                        isSelected
-                          ? 'bg-white/[0.08] border-indigo-500/60 text-white'
-                          : 'bg-white/[0.02] border-white/[0.06] text-slate-300 hover:bg-white/[0.04]'
+                {PRESET_SCENARIOS.map((s) => (
+                  <button
+                    key={s.id}
+                    onClick={() => {
+                      setSelectedScenario(s);
+                      handleRunSimulation();
+                    }}
+                    className={`w-full text-left p-3.5 rounded-xl border text-xs transition-all duration-200 flex items-center justify-between ${
+                      selectedScenario.id === s.id
+                        ? 'bg-[#175C46] border-[#C6A15B] text-[#FAF9F5] shadow-xs'
+                        : 'bg-white/5 border-white/10 text-[#FAF9F5]/80 hover:bg-white/10 hover:text-[#FAF9F5]'
+                    }`}
+                  >
+                    <span className="font-medium truncate pr-2">{s.label}</span>
+                    <span
+                      className={`font-mono text-[10px] px-2 py-0.5 rounded font-bold ${
+                        s.urgency === 'CRITICAL'
+                          ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                          : s.urgency === 'HIGH'
+                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                          : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                       }`}
                     >
-                      <div className="flex items-center justify-between font-medium">
-                        <span>{sc.label}</span>
-                        <span
-                          className={`font-mono text-[10px] ${
-                            sc.urgency === 'CRITICAL'
-                              ? 'text-rose-400'
-                              : sc.urgency === 'HIGH'
-                              ? 'text-amber-400'
-                              : 'text-emerald-400'
-                          }`}
-                        >
-                          {sc.urgency}
-                        </span>
-                      </div>
-                      <p className="text-slate-400 text-[11px] mt-1 line-clamp-1">
-                        {sc.complaint}
-                      </p>
-                    </button>
-                  );
-                })}
+                      {s.urgency}
+                    </span>
+                  </button>
+                ))}
               </div>
 
-              {/* Custom Input */}
-              <form onSubmit={handleCustomSubmit} className="mt-5 pt-4 border-t border-white/[0.08]">
-                <label className="block text-[11px] font-mono text-slate-400 mb-1.5 uppercase">
-                  Or Test Custom Complaint:
+              {/* Custom Input Evaluation Form */}
+              <form onSubmit={handleCustomSubmit} className="mt-6 pt-5 border-t border-white/10">
+                <label className="block text-xs font-mono uppercase tracking-wider text-[#C6A15B] mb-2 font-semibold">
+                  Or Test Custom Grievance Text:
                 </label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
+                <div className="space-y-3">
+                  <textarea
+                    rows={3}
                     value={customText}
                     onChange={(e) => setCustomText(e.target.value)}
-                    placeholder="e.g. Broken transformer sparking on school road"
-                    className="flex-1 px-3 py-2 text-xs rounded-lg bg-black/40 border border-white/[0.1] text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500"
+                    placeholder="e.g. Broken water valve causing severe road damage near market..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/15 text-[#FAF9F5] text-xs focus:outline-none focus:border-[#C6A15B] placeholder-[#FAF9F5]/40 resize-none font-sans"
                   />
                   <button
                     type="submit"
-                    className="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 shrink-0"
+                    disabled={isSimulating || !customText.trim()}
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#C6A15B] hover:bg-[#DFBA73] text-[#123B2F] text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50"
                   >
-                    <span>Run</span>
-                    <Play className="w-3 h-3 fill-current" />
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>Run Triage Analysis</span>
                   </button>
                 </div>
               </form>
             </div>
           </div>
 
-          {/* Right: Live Triage Classification Output (Col 7) */}
+          {/* Right Column: Live Classification Output Card (Col 7) */}
           <div className="lg:col-span-7">
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/[0.1] shadow-2xl relative overflow-hidden">
-              {/* Header Status */}
-              <div className="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-5">
-                <div className="flex items-center gap-2">
-                  <span className={`w-2.5 h-2.5 rounded-full ${isSimulating ? 'bg-amber-400 animate-ping' : 'bg-emerald-400'}`} />
-                  <span className="text-xs font-mono uppercase tracking-wider text-slate-200">
-                    {isSimulating ? 'AI Triage Engine Processing...' : 'Classification Result'}
+            <div className="p-7 rounded-2xl bg-[#0D2B22] border-2 border-[#C6A15B]/40 shadow-2xl relative text-left">
+              {/* Header Status & Severity Gauge */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#C6A15B] font-semibold">
+                    Live Triage Classification
                   </span>
+                  <h3 className="text-xl font-bold text-[#FAF9F5] font-serif mt-0.5">
+                    {selectedScenario.category}
+                  </h3>
                 </div>
-                <div className="text-xs font-mono text-indigo-400">
-                  Model: Semantic Parser v1
+
+                <div className="flex items-center gap-3">
+                  <div className="text-right">
+                    <p className="text-[10px] font-mono text-[#FAF9F5]/60 uppercase">
+                      Severity Index
+                    </p>
+                    <p className="text-2xl font-bold font-mono text-[#C6A15B]">
+                      {selectedScenario.severity}/100
+                    </p>
+                  </div>
+                  <span
+                    className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider ${
+                      selectedScenario.urgency === 'CRITICAL'
+                        ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                        : selectedScenario.urgency === 'HIGH'
+                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                        : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                    }`}
+                  >
+                    {selectedScenario.urgency}
+                  </span>
                 </div>
               </div>
 
-              {/* Raw Ingested Text */}
-              <div className="mb-5 p-3.5 rounded-xl bg-black/40 border border-white/[0.06]">
-                <p className="text-[11px] font-mono text-slate-500 uppercase tracking-wider mb-1">
-                  Citizen Submission:
-                </p>
-                <p className="text-sm text-slate-200 italic">
+              {/* Parsed Complaint Text */}
+              <div className="mt-5 p-4 rounded-xl bg-black/25 border border-white/10">
+                <span className="text-[10px] font-mono uppercase text-[#C6A15B] block mb-1 font-semibold">
+                  Ingested Grievance Statement:
+                </span>
+                <p className="text-xs sm:text-sm text-[#FAF9F5] italic leading-relaxed">
                   "{selectedScenario.complaint}"
                 </p>
               </div>
 
-              {/* Classification Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-                {/* Department Routing */}
-                <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                  <p className="text-[10px] font-mono uppercase text-slate-400 mb-1">
-                    Assigned Department
-                  </p>
-                  <p className="text-sm font-semibold text-white">
+              {/* Triage Output Parameters */}
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
+                <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                  <span className="text-[#C6A15B] text-[10px] uppercase block mb-1 font-semibold">
+                    Assigned Municipal Department:
+                  </span>
+                  <p className="text-[#FAF9F5] font-semibold">
                     {selectedScenario.department}
                   </p>
-                  <p className="text-[11px] text-slate-400 mt-1">
-                    Category: {selectedScenario.category}
-                  </p>
                 </div>
 
-                {/* Priority & Severity */}
-                <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                  <p className="text-[10px] font-mono uppercase text-slate-400 mb-1">
-                    Severity & Priority Index
-                  </p>
-                  <div className="flex items-center gap-3">
-                    <span className="text-2xl font-bold font-mono text-white tabular-nums">
-                      {selectedScenario.severity}
-                      <span className="text-xs text-slate-500 font-normal">/100</span>
-                    </span>
-                    <span
-                      className={`text-xs font-semibold px-2 py-0.5 rounded font-mono ${
-                        selectedScenario.urgency === 'CRITICAL'
-                          ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-                          : selectedScenario.urgency === 'HIGH'
-                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                          : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                      }`}
-                    >
-                      {selectedScenario.urgency}
-                    </span>
-                  </div>
-                  {/* Progress bar */}
-                  <div className="w-full bg-white/10 h-1.5 rounded-full mt-2.5 overflow-hidden">
-                    <div
-                      className={`h-full transition-all duration-700 ${
-                        selectedScenario.severity > 80
-                          ? 'bg-rose-500'
-                          : selectedScenario.severity > 50
-                          ? 'bg-amber-500'
-                          : 'bg-emerald-500'
-                      }`}
-                      style={{ width: `${selectedScenario.severity}%` }}
-                    />
-                  </div>
-                </div>
-
-                {/* Enforced SLA */}
-                <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                  <p className="text-[10px] font-mono uppercase text-slate-400 mb-1">
-                    Enforced SLA Target
-                  </p>
-                  <p className="text-sm font-semibold text-indigo-300 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>{selectedScenario.sla}</span>
-                  </p>
-                </div>
-
-                {/* Automated Escalation */}
-                <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                  <p className="text-[10px] font-mono uppercase text-slate-400 mb-1">
-                    Escalation Protocol
-                  </p>
-                  <p className="text-xs text-slate-300 leading-tight">
-                    {selectedScenario.escalation}
+                <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                  <span className="text-[#C6A15B] text-[10px] uppercase block mb-1 font-semibold">
+                    Mandated SLA Window:
+                  </span>
+                  <p className="text-[#FAF9F5] font-bold text-sm text-[#C6A15B]">
+                    {selectedScenario.sla}
                   </p>
                 </div>
               </div>
 
+              {/* Escalation Route */}
+              <div className="mt-4 p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono">
+                <span className="text-[#C6A15B] text-[10px] uppercase block mb-1 font-semibold">
+                  Escalation & Notification Vector:
+                </span>
+                <p className="text-[#FAF9F5]">
+                  {selectedScenario.escalation}
+                </p>
+              </div>
+
               {/* Algorithmic Reasoning */}
-              <div className="p-3.5 rounded-xl bg-indigo-950/20 border border-indigo-500/20 text-xs text-indigo-200">
-                <span className="font-semibold text-white">Algorithmic Decision Factor: </span>
-                {selectedScenario.reasoning}
+              <div className="mt-4 pt-4 border-t border-white/10 flex items-start gap-2.5 text-xs text-[#FAF9F5]/70">
+                <Info className="w-4 h-4 text-[#C6A15B] shrink-0 mt-0.5" />
+                <p className="leading-relaxed">
+                  <strong className="text-[#FAF9F5]">Pipeline Logic: </strong>
+                  {selectedScenario.reasoning}
+                </p>
               </div>
             </div>
           </div>

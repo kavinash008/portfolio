@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useRef, useState, useEffect } from 'react';
-import { LiquidWaterBackground } from './components/LiquidWaterBackground';
+import React, { useState, useEffect } from 'react';
+import { AmbientBackground } from './components/AmbientBackground';
 import { CustomLiquidCursor } from './components/CustomLiquidCursor';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -20,66 +20,49 @@ import { Footer } from './components/Footer';
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
 
-  // Mouse coordinate refs for 60fps parallax without triggering full-tree re-renders
-  const mousePosRef = useRef({
-    x: 0,
-    y: 0,
-    targetX: 0,
-    targetY: 0,
-  });
-
+  // Zero-cost IntersectionObserver replaces unthrottled scroll calculations and layout thrashing
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      // Normalized coordinates centered at (0, 0), range [-1, 1]
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = -(e.clientY / window.innerHeight) * 2 + 1;
-      mousePosRef.current.targetX = nx;
-      mousePosRef.current.targetY = ny;
-    };
+    const sections = ['home', 'about', 'civicai', 'projects', 'skills', 'journey', 'contact'];
 
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  // Update active section in navigation bar
-  useEffect(() => {
-    const sections = ['home', 'about', 'projects', 'skills', 'journey', 'contact'];
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 220;
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
           }
-        }
+        });
+      },
+      {
+        rootMargin: '-25% 0px -65% 0px',
+        threshold: 0,
       }
-    };
+    );
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-[#F8FAFC] selection:bg-white/20 selection:text-white">
+    <div className="relative min-h-screen bg-[#FAF9F5] text-[#242923] selection:bg-[#123B2F] selection:text-[#FAF9F5]">
       {/* 
-        Master Feature: Interactive Liquid Water-Ripple & Refraction Illusion 
-        Simulates invisible surface of liquid glass responding to cursor disturbances
+        High-Performance Ambient Architectural Canvas
+        Replaces heavy WebGL shaders with silky-smooth zero-cost GPU hardware composition
       */}
-      <LiquidWaterBackground />
+      <AmbientBackground />
 
-      {/* Minimal Custom Cursor (expands slightly when touching water, zero spotlight/halo) */}
+      {/* Precision Micro Cursor (Desktop only, inactive on touchscreens) */}
       <CustomLiquidCursor />
 
-      {/* Minimal Top Bar Navigation */}
+      {/* Navigation Bar */}
       <Navbar activeSection={activeSection} />
 
       {/* Main Sections */}
       <main className="relative z-10">
-        <Hero mousePosRef={mousePosRef} />
+        <Hero />
         <About />
         <CivicAiShowcase />
         <ProjectsSection />
@@ -89,7 +72,7 @@ export default function App() {
         <ContactSection />
       </main>
 
-      {/* Minimalist Footer */}
+      {/* Editorial Footer */}
       <Footer />
     </div>
   );
