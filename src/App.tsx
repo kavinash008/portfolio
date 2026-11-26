@@ -20,11 +20,11 @@ import { Footer } from './components/Footer';
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
 
-  // Zero-cost IntersectionObserver replaces unthrottled scroll calculations and layout thrashing
+  // Zero-cost IntersectionObserver for active section tracking
   useEffect(() => {
-    const sections = ['home', 'about', 'civicai', 'projects', 'skills', 'journey', 'contact'];
+    const sections = ['home', 'about', 'projects', 'civicai', 'skills', 'journey', 'contact'];
 
-    const observer = new IntersectionObserver(
+    const sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -40,24 +40,48 @@ export default function App() {
 
     sections.forEach((id) => {
       const el = document.getElementById(id);
-      if (el) observer.observe(el);
+      if (el) sectionObserver.observe(el);
     });
 
-    return () => observer.disconnect();
+    return () => sectionObserver.disconnect();
+  }, []);
+
+  // Scroll reveal observer: progressively unveils elements as user scrolls
+  useEffect(() => {
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.08,
+      }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    return () => revealObserver.disconnect();
   }, []);
 
   return (
     <div className="relative min-h-screen bg-[#FAF9F5] text-[#242923] selection:bg-[#123B2F] selection:text-[#FAF9F5]">
       {/* 
         High-Performance Ambient Architectural Canvas
-        Replaces heavy WebGL shaders with silky-smooth zero-cost GPU hardware composition
+        Features organic champagne & forest floating silk orbs with 0% CPU overhead
       */}
       <AmbientBackground />
 
-      {/* Precision Micro Cursor (Desktop only, inactive on touchscreens) */}
+      {/* Precision Micro Cursor (Desktop mouse only) */}
       <CustomLiquidCursor />
 
-      {/* Navigation Bar */}
+      {/* Navigation Bar with Reading Progress */}
       <Navbar activeSection={activeSection} />
 
       {/* Main Sections */}

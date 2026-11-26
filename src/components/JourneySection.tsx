@@ -6,7 +6,7 @@ export const JourneySection: React.FC = () => {
     <section id="journey" className="py-24 px-6 lg:px-12 relative z-10 border-t border-[#E5E1D5] bg-[#FAF9F5]">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col items-start mb-14">
+        <div className="flex flex-col items-start mb-14 text-left reveal">
           <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#C6A15B] mb-2">
             <span>04. Academic & Technical Progression</span>
           </div>
@@ -14,20 +14,20 @@ export const JourneySection: React.FC = () => {
             Engineering Journey
           </h2>
           <p className="text-sm sm:text-base text-[#575E55] mt-2 max-w-xl leading-relaxed">
-            How my coursework, personal prototypes, and systems engineering abilities have evolved across each academic milestone.
+            How my coursework at Karpaga Vinayaga College of Engineering and Technology, personal projects, and awards have progressed year by year.
           </p>
         </div>
 
         {/* Timeline */}
         <div className="relative border-l-2 border-[#123B2F]/20 ml-4 md:ml-32 space-y-12">
           {JOURNEY_MILESTONES.map((milestone, idx) => (
-            <div key={milestone.year} className="relative pl-8 md:pl-10 group text-left">
+            <div key={milestone.year} className={`relative pl-8 md:pl-10 group text-left reveal delay-${((idx % 4) + 1) * 100}`}>
               {/* Timeline marker */}
-              <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#FAF9F5] border-3 border-[#123B2F] group-hover:border-[#C6A15B] group-hover:bg-[#123B2F] transition-colors" />
+              <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#FAF9F5] border-3 border-[#123B2F] group-hover:border-[#C6A15B] group-hover:bg-[#123B2F] transition-all duration-300 shadow-2xs group-hover:scale-110" />
 
               {/* Year Label (Desktop floating left) */}
               <div className="md:absolute md:-left-32 md:top-0 text-left md:text-right w-24 mb-2 md:mb-0">
-                <span className="text-base font-mono font-bold text-[#123B2F]">
+                <span className="text-base font-mono font-bold text-[#123B2F] block">
                   {milestone.year}
                 </span>
                 <p className="text-[11px] text-[#8A9287] font-mono hidden md:block">
@@ -36,7 +36,7 @@ export const JourneySection: React.FC = () => {
               </div>
 
               {/* Card Container */}
-              <div className="p-7 rounded-2xl bg-[#FFFFFF] border border-[#E5E1D5] hover:border-[#123B2F] transition-all duration-200 shadow-xs">
+              <div className="p-7 rounded-2xl bg-[#FFFFFF] border border-[#E5E1D5] hover:border-[#C6A15B] hover:-translate-y-1 transition-all duration-300 shadow-xs hover:shadow-md">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
                   <h3 className="text-lg font-bold text-[#123B2F] font-serif">
                     {milestone.title}

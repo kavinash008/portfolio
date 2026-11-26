@@ -3,7 +3,7 @@ import React from 'react';
 /**
  * Premium Ambient Background System
  * Built with pure hardware-accelerated CSS and SVG hairline architectural accents.
- * Replaces heavy WebGL shaders with zero-cost GPU composition, eliminating mobile scroll stutter.
+ * Incorporates subtle organic drift orbs and architectural grid lines to maximize aesthetic richness.
  */
 export const AmbientBackground: React.FC = () => {
   return (
@@ -16,7 +16,7 @@ export const AmbientBackground: React.FC = () => {
 
       {/* Subtle Architectural Hairline Grid */}
       <svg
-        className="absolute inset-0 w-full h-full opacity-[0.38] mix-blend-multiply"
+        className="absolute inset-0 w-full h-full opacity-[0.42] mix-blend-multiply"
         xmlns="http://www.w3.org/2000/svg"
         width="100%"
         height="100%"
@@ -24,14 +24,14 @@ export const AmbientBackground: React.FC = () => {
         <defs>
           <pattern
             id="arch-grid"
-            width="64"
-            height="64"
+            width="56"
+            height="56"
             patternUnits="userSpaceOnUse"
           >
             <path
-              d="M 64 0 L 0 0 0 64"
+              d="M 56 0 L 0 0 0 56"
               fill="none"
-              stroke="#DED9CC"
+              stroke="#DED8C7"
               strokeWidth="0.75"
               strokeDasharray="2 4"
             />
@@ -40,23 +40,26 @@ export const AmbientBackground: React.FC = () => {
         <rect width="100%" height="100%" fill="url(#arch-grid)" />
       </svg>
 
-      {/* Delicate Organic Ambient Gradients - Champagne Gold & Forest Accents */}
+      {/* Floating Organic Glow Orbs (Subtle Champagne Gold & Rich Forest Accents) */}
       <div
-        className="absolute -top-[15%] right-[-5%] w-[600px] h-[600px] rounded-full opacity-[0.16] blur-[100px] pointer-events-none"
+        className="absolute -top-[10%] right-[-5%] w-[650px] h-[650px] rounded-full opacity-[0.18] blur-[110px] pointer-events-none animate-float-slow"
         style={{
-          background: 'radial-gradient(circle, #C6A15B 0%, #175C46 55%, transparent 75%)',
+          background: 'radial-gradient(circle, #C6A15B 0%, #175C46 50%, transparent 75%)',
+          willChange: 'transform',
         }}
       />
       <div
-        className="absolute top-[40%] -left-[10%] w-[550px] h-[550px] rounded-full opacity-[0.12] blur-[110px] pointer-events-none"
+        className="absolute top-[35%] -left-[12%] w-[600px] h-[600px] rounded-full opacity-[0.14] blur-[120px] pointer-events-none animate-float-reverse"
         style={{
-          background: 'radial-gradient(circle, #123B2F 0%, #C6A15B 60%, transparent 80%)',
+          background: 'radial-gradient(circle, #123B2F 0%, #C6A15B 55%, transparent 75%)',
+          willChange: 'transform',
         }}
       />
       <div
-        className="absolute bottom-[-10%] right-[15%] w-[500px] h-[500px] rounded-full opacity-[0.14] blur-[95px] pointer-events-none"
+        className="absolute bottom-[-8%] right-[10%] w-[550px] h-[550px] rounded-full opacity-[0.16] blur-[105px] pointer-events-none animate-float-slow"
         style={{
-          background: 'radial-gradient(circle, #175C46 0%, #FAF9F5 70%, transparent 80%)',
+          background: 'radial-gradient(circle, #175C46 0%, #C6A15B 60%, transparent 80%)',
+          willChange: 'transform',
         }}
       />
     </div>

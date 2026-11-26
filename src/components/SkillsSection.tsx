@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { SKILLS_CATEGORIES } from '../data/portfolioData';
-import { Code, Globe, Database, Wrench, Sparkles, Cpu } from 'lucide-react';
+import { Code, Globe, Database, Wrench, Sparkles, Cpu, Layers } from 'lucide-react';
 
 const categoryIcons: Record<string, React.ElementType> = {
   programming: Code,
+  ai: Sparkles,
   web: Globe,
-  backend: Database,
   iot: Cpu,
   tools: Wrench,
-  ai: Sparkles,
 };
 
 export const SkillsSection: React.FC = () => {
@@ -23,7 +22,7 @@ export const SkillsSection: React.FC = () => {
     <section id="skills" className="py-24 px-6 lg:px-12 relative z-10 border-t border-[#E5E1D5] bg-[#FAF9F5]">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 text-left reveal">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#C6A15B] mb-2">
               <span>03. Capabilities & Stack</span>
@@ -37,7 +36,7 @@ export const SkillsSection: React.FC = () => {
           </div>
 
           {/* Category Tabs with No-Scrollbar utility */}
-          <div className="flex items-center gap-1.5 p-1.5 rounded-xl bg-[#F0EEE6] border border-[#E5E1D5] overflow-x-auto max-w-full no-scrollbar">
+          <div className="flex items-center gap-1.5 p-1.5 rounded-xl bg-[#F0EEE6] border border-[#E5E1D5] overflow-x-auto max-w-full no-scrollbar shadow-2xs">
             <button
               onClick={() => setActiveTab('all')}
               className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all duration-200 cursor-pointer ${
@@ -46,7 +45,7 @@ export const SkillsSection: React.FC = () => {
                   : 'text-[#575E55] hover:text-[#123B2F] hover:bg-white/60'
               }`}
             >
-              All Categories
+              All Skills ({SKILLS_CATEGORIES.reduce((acc, c) => acc + c.skills.length, 0)})
             </button>
             {SKILLS_CATEGORIES.map((cat) => (
               <button
@@ -65,7 +64,7 @@ export const SkillsSection: React.FC = () => {
         </div>
 
         {/* Legend for Experience Categories */}
-        <div className="mb-8 p-4 rounded-xl bg-[#F0EEE6] border border-[#E5E1D5] flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+        <div className="mb-8 p-4 rounded-xl bg-[#F0EEE6] border border-[#E5E1D5] flex flex-wrap items-center justify-between gap-4 text-xs font-mono reveal delay-100">
           <span className="text-[#123B2F] font-bold uppercase tracking-wider">
             Proficiency Levels:
           </span>
@@ -91,12 +90,12 @@ export const SkillsSection: React.FC = () => {
 
         {/* Skill Category Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCategories.map((cat) => {
+          {filteredCategories.map((cat, idx) => {
             const Icon = categoryIcons[cat.categoryKey] || Code;
             return (
               <div
                 key={cat.categoryKey}
-                className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E1D5] hover:border-[#123B2F] transition-all duration-200 flex flex-col justify-between shadow-xs text-left"
+                className={`p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E1D5] hover:border-[#C6A15B] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between shadow-xs hover:shadow-md text-left reveal delay-${((idx % 3) + 1) * 100}`}
               >
                 <div>
                   <div className="flex items-center gap-3 mb-3">
@@ -117,7 +116,7 @@ export const SkillsSection: React.FC = () => {
                     {cat.skills.map((skill) => (
                       <div
                         key={skill.name}
-                        className="p-3 rounded-xl bg-[#F0EEE6] border border-[#E5E1D5]/60 flex items-center justify-between"
+                        className="p-3 rounded-xl bg-[#F0EEE6] border border-[#E5E1D5]/60 hover:border-[#123B2F]/40 transition-colors flex items-center justify-between"
                       >
                         <div>
                           <p className="text-sm font-bold text-[#242923] font-mono">

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Instagram, Mail, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Github, Linkedin, Instagram, Mail, Phone, Menu, X, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface NavbarProps {
@@ -8,15 +8,19 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Passive scroll listener for header elevation
+  // Passive scroll listener for progress bar and elevation
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 15);
+          const winScroll = window.scrollY;
+          const height = document.documentElement.scrollHeight - window.innerHeight;
+          setScrollProgress(height > 0 ? winScroll / height : 0);
+          setScrolled(winScroll > 15);
           ticking = false;
         });
         ticking = true;
@@ -51,6 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
     { label: 'HOME', href: '#home' },
     { label: 'ABOUT', href: '#about' },
     { label: 'PROJECTS', href: '#projects' },
+    { label: 'CIVICAI', href: '#civicai' },
     { label: 'SKILLS', href: '#skills' },
     { label: 'JOURNEY', href: '#journey' },
     { label: 'CONTACT', href: '#contact' },
@@ -62,6 +67,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
 
   return (
     <>
+      {/* Top Reading Progress Bar */}
+      <div
+        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#175C46] via-[#C6A15B] to-[#123B2F] z-[60] origin-left transition-transform duration-75 ease-out"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        aria-hidden="true"
+      />
+
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
@@ -79,18 +91,18 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#123B2F] text-[#FAF9F5] text-xs font-mono font-bold border border-[#C6A15B]/50 shadow-xs group-hover:bg-[#175C46] transition-colors">
               K.
             </span>
-            <div className="flex flex-col">
+            <div className="flex flex-col text-left">
               <span className="font-serif tracking-tight text-lg font-bold text-[#123B2F]">
                 KAVINASH K
               </span>
               <span className="text-[10px] font-mono uppercase tracking-widest text-[#575E55]">
-                CSE · Developer
+                CSE · {PERSONAL_INFO.collegeShort} (II Year)
               </span>
             </div>
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-8 text-xs font-semibold tracking-widest uppercase text-[#575E55]">
+          <nav className="hidden lg:flex items-center gap-7 text-xs font-semibold tracking-widest uppercase text-[#575E55]">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
@@ -105,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C6A15B] rounded-full" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C6A15B] rounded-full shadow-xs" />
                   )}
                 </a>
               );
@@ -134,6 +146,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
+                href={PERSONAL_INFO.phoneTel}
+                title={`Call ${PERSONAL_INFO.phone}`}
+                aria-label="Call Kavinash"
+                className="p-2 rounded-lg hover:text-[#123B2F] hover:bg-[#F0EEE6] transition-colors"
+              >
+                <Phone className="w-4 h-4" />
+              </a>
+              <a
                 href={`mailto:${PERSONAL_INFO.email}`}
                 aria-label="Email Kavinash"
                 className="p-2 rounded-lg hover:text-[#123B2F] hover:bg-[#F0EEE6] transition-colors"
@@ -144,7 +164,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FAF9F5] bg-[#123B2F] hover:bg-[#175C46] border border-[#C6A15B]/40 rounded-lg transition-all duration-200 shadow-xs"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FAF9F5] bg-[#123B2F] hover:bg-[#175C46] border border-[#C6A15B]/40 rounded-lg transition-all duration-200 shadow-xs hover:shadow-md active:scale-95"
             >
               <span>Connect</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[#C6A15B]" />
@@ -182,9 +202,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                   <span className="w-8 h-8 rounded-lg bg-[#123B2F] text-[#FAF9F5] text-xs font-mono font-bold flex items-center justify-center border border-[#C6A15B]/50">
                     K.
                   </span>
-                  <span className="font-serif font-bold text-base text-[#123B2F]">
-                    Kavinash K
-                  </span>
+                  <div className="text-left">
+                    <span className="font-serif font-bold text-base text-[#123B2F] block">
+                      Kavinash K
+                    </span>
+                    <span className="text-[10px] font-mono text-[#575E55]">
+                      {PERSONAL_INFO.collegeShort} (II Year)
+                    </span>
+                  </div>
                 </div>
                 <button
                   onClick={() => setMobileMenuOpen(false)}
@@ -195,8 +220,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 </button>
               </div>
 
-              {/* Navigation Links (Auto-close on click) */}
-              <nav className="mt-8 flex flex-col gap-2">
+              {/* Navigation Links */}
+              <nav className="mt-6 flex flex-col gap-2">
                 {navLinks.map((link) => {
                   const isActive = activeSection === link.href.substring(1);
                   return (
@@ -220,6 +245,16 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
 
             {/* Bottom Drawer Actions */}
             <div className="pt-6 border-t border-[#E5E1D5] space-y-4">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[#F0EEE6] text-xs font-mono">
+                <span className="text-[#575E55]">Direct Phone:</span>
+                <a
+                  href={PERSONAL_INFO.phoneTel}
+                  className="font-bold text-[#123B2F] hover:underline"
+                >
+                  {PERSONAL_INFO.phone}
+                </a>
+              </div>
+
               <a
                 href="#contact"
                 onClick={handleNavLinkClick}
@@ -249,13 +284,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                   <Linkedin className="w-4 h-4" />
                 </a>
                 <a
-                  href={PERSONAL_INFO.instagramUrl}
+                  href={PERSONAL_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="p-2 rounded-lg hover:text-[#123B2F] hover:bg-[#F0EEE6]"
+                  aria-label="WhatsApp"
+                  className="p-2 rounded-lg hover:text-[#175C46] hover:bg-[#F0EEE6]"
                 >
-                  <Instagram className="w-4 h-4" />
+                  <Phone className="w-4 h-4 text-[#175C46]" />
                 </a>
                 <a
                   href={`mailto:${PERSONAL_INFO.email}`}

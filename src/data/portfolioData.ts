@@ -29,6 +29,16 @@ export interface SkillCategory {
   }[];
 }
 
+export interface Certification {
+  title: string;
+  type: 'Award' | 'Certification';
+  issuer: string;
+  duration?: string;
+  highlight: string;
+  skillsCovered: string[];
+  date: string;
+}
+
 export interface JourneyMilestone {
   year: string;
   title: string;
@@ -48,33 +58,114 @@ export const RESUME_CONFIG = {
 export const PERSONAL_INFO = {
   name: 'Kavinash K',
   shortName: 'Kavinash',
-  identityLine: 'Computer Science Engineering Student & Full-Stack Developer',
+  identityLine: 'Second-Year Computer Science Engineering Student | Web, AI & Automation',
   role: 'Computer Science Engineering Student',
-  headline: 'Building practical web applications and embedded hardware solutions.',
+  college: 'Karpaga Vinayaga College of Engineering and Technology',
+  collegeShort: 'KVCET',
+  year: 'II Year (Second Year)',
+  headline: 'Building Practical Solutions in Web Development, AI & Automation.',
   description:
-    'Third-year Computer Science Engineering student with hands-on experience building full-stack web applications, microcontroller firmware (ESP32), and structured AI workflows. I prioritize clean code architecture, real problem-solving, and dependable user experiences.',
+    'Second-year Computer Science Engineering student at Karpaga Vinayaga College of Engineering and Technology. Passionate about building functional web applications, exploring embedded IoT systems, and experimenting with AI-driven workflows to solve real-world problems.',
   supportingText:
-    'Focused on React, TypeScript, Node.js, and IoT sensor integration for campus and civic systems.',
+    'Dedicated to hands-on software development: creating full-stack portals, sensor-actuated hardware prototypes, and intelligent automation systems.',
   about: [
-    'I am a Computer Science Engineering undergraduate who learns best by designing and building functional systems.',
-    'My coursework and independent projects span modern web engineering, backend APIs, and hardware-software interfacing with ESP32 microcontrollers. Rather than working solely with theory, I build prototypes that address everyday friction—from campus maintenance reporting to agricultural spray automation.',
-    'I focus on writing readable code, understanding full lifecycle system requirements, and steadily refining my software craftsmanship.',
+    'I am a second-year Computer Science Engineering student at Karpaga Vinayaga College of Engineering and Technology with a passion for learning through building.',
+    'My core interests span modern web development (React, Node.js, Express), intelligent AI-driven applications, and embedded automation (ESP32 microcontrollers). Rather than focusing purely on abstract theory, I turn ideas into working software—ranging from production e-commerce portals and multi-centre attendance systems to civic grievance classification pipelines.',
+    'I believe in strong communication, cross-functional team collaboration, and creative problem solving to develop software that is resilient, accessible, and practical.',
   ],
+  phone: '+91 6383050287',
+  phoneFormatted: '+91 63830 50287',
+  phoneTel: 'tel:+916383050287',
+  whatsappUrl: 'https://wa.me/916383050287?text=Hi%20Kavinash,%20I%20came%20across%20your%20portfolio!',
   email: 'kavinashk008@gmail.com',
   githubUrl: 'https://github.com/kavinash008',
   linkedinUrl: 'https://www.linkedin.com/in/kavinash-k-859574380',
   instagramUrl: 'https://www.instagram.com/_kavin_201',
   location: 'Tamil Nadu, India',
   education: 'B.E. Computer Science and Engineering',
-  footerQuote: 'Designed with architectural precision, grounded in practical software engineering.',
+  educationFull: 'B.E. Computer Science and Engineering — Karpaga Vinayaga College of Engineering and Technology (II Year)',
+  footerQuote: 'Passionate about building practical projects and learning emerging technologies.',
 };
+
+export const CORE_STRENGTHS = [
+  {
+    title: 'Communication',
+    description: 'Articulating technical concepts clearly to both technical teammates and non-technical stakeholders.',
+    icon: 'MessageSquare',
+  },
+  {
+    title: 'Team Collaboration',
+    description: 'Active contributor in group sprints, peer code reviews, and cross-functional student project teams.',
+    icon: 'Users',
+  },
+  {
+    title: 'Problem Solving',
+    description: 'Decomposing complex requirements into modular, step-by-step algorithms and maintainable software architecture.',
+    icon: 'Sparkles',
+  },
+  {
+    title: 'Creative Thinking',
+    description: 'Approaching real-world pain points with novel UI interactions, intelligent heuristics, and hardware prototypes.',
+    icon: 'Lightbulb',
+  },
+];
+
+export const CERTIFICATIONS: Certification[] = [
+  {
+    title: '1st Place — Website Creation',
+    type: 'Award',
+    issuer: 'Web Design & Development Symposium',
+    highlight: 'Awarded First Place for superior responsive UI engineering, clean architecture, and creative visual identity.',
+    skillsCovered: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'UI/UX'],
+    date: '2025',
+  },
+  {
+    title: 'ADPP — Advanced Diploma in Professional Programming',
+    type: 'Certification',
+    issuer: 'Professional Programming Institute',
+    duration: '3 Months Intensive',
+    highlight: 'Mastered programming paradigms in C, C++, and Python, emphasizing memory management, OOP, and data structures.',
+    skillsCovered: ['C Programming', 'C++', 'Python', 'Data Structures', 'Algorithms'],
+    date: '2024',
+  },
+];
 
 export const PROJECTS_DATA: Project[] = [
   {
-    id: 'civicai',
-    name: 'CIVICAI',
+    id: 'kvn-tea-powder',
+    name: 'KVN Tea Powder E-Commerce',
     shortDescription:
-      'Municipal grievance classification and triage pipeline designed to prioritize citizen complaints by safety urgency and target department.',
+      'Full-featured online storefront with a dedicated administrative control panel and persistent customer order management system.',
+    fullDescription:
+      'A complete e-commerce web platform engineered for regional tea producers. Includes an interactive customer storefront for browsing premium blend varieties and package weights, paired with an administrative management portal for inventory updates and order fulfillment.',
+    problemAddressed:
+      'Small regional producers previously handled customer orders through unstructured phone messages and paper slips, leading to missed shipments and zero inventory visibility.',
+    myContribution:
+      'Designed and developed the responsive shopping catalog, implemented persistent shopping cart recalculation, built the password-protected admin dashboard, and structured order state tracking.',
+    techTags: ['React', 'JavaScript', 'Node.js', 'Express', 'Tailwind CSS', 'MongoDB'],
+    status: 'Completed',
+    githubRepo: 'KVN-tea-powder',
+    githubUrl: 'https://github.com/kavinash008/KVN-tea-powder',
+    featured: true,
+    category: 'Web Application',
+    statusNote: 'Complete and published on GitHub (kavinash008/KVN-tea-powder).',
+    highlights: [
+      'Interactive customer storefront with weight-tier options (250g, 500g, 1kg)',
+      'Secure Administrative Panel for order status progression (Pending → Packed → Dispatched)',
+      'Real-time subtotal, GST, and delivery charge calculation',
+      'Customer order history and persistent cart recovery',
+    ],
+    architecture: [
+      'React frontend with customer catalog and administrator portal views',
+      'REST API route handlers for catalog items and order lifecycle states',
+      'MongoDB database persistence for orders, inventory, and addresses',
+    ],
+  },
+  {
+    id: 'civicai',
+    name: 'CIVICAI — Grievance Triage Pipeline',
+    shortDescription:
+      'AI-powered municipal grievance classification and automated triage pipeline prioritizing citizen complaints by hazard severity and SLA.',
     fullDescription:
       'CIVICAI is an architectural prototype that parses unstructured citizen grievances, identifies the relevant municipal department, computes urgency metrics from environmental and safety hazard tokens, and assigns algorithmic SLA response windows.',
     problemAddressed:
@@ -87,7 +178,7 @@ export const PROJECTS_DATA: Project[] = [
     featured: true,
     category: 'AI / Civic System',
     statusNote:
-      'Architectural prototype and interactive demonstration. Not connected to active municipal dispatch systems.',
+      'Flagship interactive prototype with custom scenario evaluation.',
     highlights: [
       'Automated routing across municipal jurisdictions (Water, Electrical, Roads, Environmental)',
       'Algorithmic severity assessment (0–100 scale) based on hazard severity and proximity tokens',
@@ -113,11 +204,11 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 'campus-one-ai',
-    name: 'Campus-one-ai',
+    name: 'CampusOne AI',
     shortDescription:
-      'Multi-role college portal connecting students, faculty, and administrators with modules for campus resource management.',
+      'Smart AI-powered campus management platform connecting students, faculty, and administrators with sustainability tracking.',
     fullDescription:
-      'A full-stack web portal providing tailored dashboard views for students, faculty, and administrators. Consolidates academic notices, service tickets, and campus sustainability metrics into a unified interface.',
+      'An integrated institutional portal built to coordinate academic notices, student grievance resolution, laboratory equipment requisitions, and campus sustainability metrics across role-specific dashboards.',
     problemAddressed:
       'Campus notices, equipment requests, and department inquiries are often fragmented across physical notice boards and disconnected spreadsheets, causing administrative delays.',
     myContribution:
@@ -138,6 +229,60 @@ export const PROJECTS_DATA: Project[] = [
       'React frontend with role-guarded views',
       'Node.js & Express RESTful API routing',
       'MongoDB schemas for users, announcements, and requests',
+    ],
+  },
+  {
+    id: 'laia-foundation',
+    name: 'LAIA Foundation Attendance Portal',
+    shortDescription:
+      'Multi-centre educational attendance management and tutor operation portal with automated record aggregation.',
+    fullDescription:
+      'A specialized browser-based application engineered for educational foundations and tutoring centres. Enables instructors across multiple branch centres to mark student attendance rapidly, manage batch schedules, and review automated monthly percentage summaries.',
+    problemAddressed:
+      'Multi-branch educational initiatives relied on paper roll-call registers, resulting in misplaced records and hours spent compiling monthly attendance ratios.',
+    myContribution:
+      'Designed the multi-centre roster interface, implemented student roll-call toggle switches, created local data caching, and generated automated monthly statistical views.',
+    techTags: ['JavaScript', 'HTML5', 'CSS3', 'React', 'LocalStorage'],
+    status: 'Completed',
+    githubRepo: 'Tution-attendance-app',
+    githubUrl: 'https://github.com/kavinash008/Tution-attendance-app',
+    featured: true,
+    category: 'Web Application',
+    statusNote: 'Complete and available on GitHub (Tution-attendance-app).',
+    highlights: [
+      'Multi-batch roll call interface with instant Present/Absent toggles',
+      'Automatic monthly attendance ratio calculations per student',
+      'Zero-latency offline-first local data persistence',
+    ],
+  },
+  {
+    id: 'pesticide-rover',
+    name: 'Intelligent Pesticide Sprinkler Rover',
+    shortDescription:
+      'ESP32-driven agricultural rover prototype for targeted pesticide application and remote obstacle-aware navigation.',
+    fullDescription:
+      'A hardware rover prototype integrating an ESP32 microcontroller, DC geared motors, an L298N dual H-bridge motor driver, ultrasonic distance sensors, and a 5V relay-switched diaphragm pump to demonstrate targeted agricultural spraying.',
+    problemAddressed:
+      'Manual chemical spraying exposes agricultural workers to toxic fumes and frequently causes overspraying, soil degradation, and chemical waste.',
+    myContribution:
+      'Wrote the embedded C++ control firmware for the ESP32, soldered sensor circuits, calibrated ultrasonic distance sensing thresholds, and wired the pump relay circuit.',
+    techTags: ['ESP32', 'Embedded C++', 'Ultrasonic Sensors', 'L298N Driver', 'Relay Module'],
+    status: 'Prototype',
+    githubUrl: 'https://github.com/kavinash008',
+    featured: false,
+    category: 'IoT & Embedded',
+    statusNote: 'Tested in laboratory demonstration environments with physical obstacle navigation.',
+    highlights: [
+      'ESP32 Wi-Fi remote directional drive interface',
+      'Ultrasonic distance sensing for front obstruction detection',
+      'Relay-actuated spray pump for measured liquid delivery',
+      'Modular 4-wheel chassis with dual H-bridge motor driver',
+    ],
+    architecture: [
+      'ESP32 microcontroller running real-time control loop',
+      'L298N motor driver powering 4 DC geared motors',
+      'HC-SR04 ultrasonic sensor for proximity boundary checking',
+      'Optocoupled 5V relay module driving spray pump',
     ],
   },
   {
@@ -162,108 +307,6 @@ export const PROJECTS_DATA: Project[] = [
       'Structured complaint filing with category and priority tags',
       'Three-stage issue lifecycle: Pending, Under Review, Resolved',
       'Staff administration panel for status remarks and ticket resolution',
-    ],
-  },
-  {
-    id: 'pesticide-rover',
-    name: 'Intelligent Pesticide Sprinkler Rover',
-    shortDescription:
-      'ESP32-driven agricultural rover prototype for targeted pesticide application and remote obstacle-aware navigation.',
-    fullDescription:
-      'A hardware rover prototype integrating an ESP32 microcontroller, DC geared motors, an L298N dual H-bridge motor driver, ultrasonic distance sensors, and a 5V relay-switched diaphragm pump to demonstrate targeted agricultural spraying.',
-    problemAddressed:
-      'Manual chemical spraying exposes agricultural workers to toxic fumes and frequently causes overspraying, soil degradation, and chemical waste.',
-    myContribution:
-      'Wrote the embedded C++ control firmware for the ESP32, soldered sensor circuits, calibrated ultrasonic distance sensing thresholds, and wired the pump relay circuit.',
-    techTags: ['ESP32', 'Embedded C++', 'Ultrasonic Sensors', 'L298N Driver', 'Relay Module'],
-    status: 'Prototype',
-    githubUrl: 'https://github.com/kavinash008',
-    featured: true,
-    category: 'IoT & Embedded',
-    statusNote: 'Tested in laboratory demonstration environments with physical obstacle navigation.',
-    highlights: [
-      'ESP32 Wi-Fi remote directional drive interface',
-      'Ultrasonic distance sensing for front obstruction detection',
-      'Relay-actuated spray pump for measured liquid delivery',
-      'Modular 4-wheel chassis with dual H-bridge motor driver',
-    ],
-    architecture: [
-      'ESP32 microcontroller running real-time control loop',
-      'L298N motor driver powering 4 DC geared motors',
-      'HC-SR04 ultrasonic sensor for proximity boundary checking',
-      'Optocoupled 5V relay module driving spray pump',
-    ],
-  },
-  {
-    id: 'e-commerce-website2',
-    name: 'Tea Powder E-Commerce Website',
-    shortDescription:
-      'Responsive web storefront for browsing tea varieties, selecting packaging weights, and managing an active shopping cart.',
-    fullDescription:
-      'A frontend e-commerce web application created for regional tea suppliers, featuring a product catalog with blend descriptions, quantity adjustments, and persistent cart calculations.',
-    problemAddressed:
-      'Small regional producers required a clean, mobile-accessible online catalog to eliminate manual phone order errors.',
-    myContribution:
-      'Built the product listing interface, implemented client-side state management for the shopping cart with LocalStorage backup, and optimized layout responsiveness.',
-    techTags: ['React', 'JavaScript', 'HTML5', 'CSS3', 'LocalStorage'],
-    status: 'Completed',
-    githubRepo: 'e-commerce-website2',
-    githubUrl: 'https://github.com/kavinash008/e-commerce-website2',
-    featured: false,
-    category: 'Web Application',
-    statusNote: 'Complete and published on GitHub.',
-    highlights: [
-      'Product catalog with weight-tier pricing options',
-      'Dynamic shopping cart recalculating subtotals in real time',
-      'Persistent cart state using browser LocalStorage',
-    ],
-  },
-  {
-    id: 'tution-attendance-app',
-    name: 'Tuition Attendance Application',
-    shortDescription:
-      'Browser-based utility for private educators to record daily student attendance and inspect attendance records.',
-    fullDescription:
-      'A focused web application built for private tutoring centers to streamline student roll calls, compute monthly attendance ratios, and eliminate manual register calculations.',
-    problemAddressed:
-      'Paper attendance registers often cause calculation errors and require time-consuming manual aggregation at the end of each month.',
-    myContribution:
-      'Designed the student batch roster interface, toggle controls for present/absent markings, and browser storage persistence.',
-    techTags: ['JavaScript', 'HTML5', 'CSS3', 'LocalStorage'],
-    status: 'Completed',
-    githubRepo: 'Tution-attendance-app',
-    githubUrl: 'https://github.com/kavinash008/Tution-attendance-app',
-    featured: false,
-    category: 'Web Application',
-    statusNote: 'Complete and available on GitHub.',
-    highlights: [
-      'One-tap attendance marking per student',
-      'Automatic calculation of attendance percentage per student',
-      'Client-side persistence for offline-first resilience',
-    ],
-  },
-  {
-    id: 'school-students-portal-app',
-    name: 'School Students Portal',
-    shortDescription:
-      'Multi-user academic application providing tailored interfaces for school administrators, teachers, students, and parents.',
-    fullDescription:
-      'A modular school communication portal that organizes daily homework postings, timetable lookups, and official school circulars into dedicated role views.',
-    problemAddressed:
-      'Homework updates and school announcements sent via paper diaries frequently fail to reach parents reliably.',
-    myContribution:
-      'Structured the role-based navigation models, dashboard views, and backend Express endpoints for publishing notices.',
-    techTags: ['JavaScript', 'Node.js', 'Express', 'HTML5', 'CSS3'],
-    status: 'In Development',
-    githubRepo: 'School-students-portal-app',
-    githubUrl: 'https://github.com/kavinash008/School-students-portal-app',
-    featured: false,
-    category: 'Web Application',
-    statusNote: 'Core server routes and dashboard layouts committed on GitHub.',
-    highlights: [
-      'Dedicated views for admin, teacher, student, and parent roles',
-      'Daily homework board and timetable lookup modules',
-      'Centralized school notice publication interface',
     ],
   },
   {
@@ -319,42 +362,41 @@ export const SKILLS_CATEGORIES: SkillCategory[] = [
   {
     title: 'Programming Languages',
     categoryKey: 'programming',
-    description: 'Foundational languages used for core coursework, algorithms, and application backends.',
+    description: 'Core languages used for algorithms, coursework, and system logic.',
     skills: [
-      { name: 'C', level: 'Comfortable', notes: 'Pointers, dynamic memory management, foundational data structures' },
-      { name: 'C++', level: 'Comfortable', notes: 'Object-oriented programming, standard template library, embedded firmware' },
-      { name: 'JavaScript (ES6+)', level: 'Comfortable', notes: 'Asynchronous patterns, DOM APIs, modern client frameworks' },
-      { name: 'Python', level: 'Working Knowledge', notes: 'Scripting, backend utilities, data formatting, prototyping' },
-      { name: 'TypeScript', level: 'Working Knowledge', notes: 'Static type checking, interfaces, strict configuration' },
+      { name: 'C Programming', level: 'Comfortable', notes: 'Pointers, memory management, foundational data structures' },
+      { name: 'C++ Programming', level: 'Comfortable', notes: 'Object-oriented design, STL, embedded microcontroller firmware' },
+      { name: 'Python', level: 'Working Knowledge', notes: 'Data handling, scripting, automated workflows, prototyping' },
+      { name: 'JavaScript (ES6+)', level: 'Comfortable', notes: 'Asynchronous fetch, DOM manipulation, component state' },
+      { name: 'HTML5 & CSS3', level: 'Comfortable', notes: 'Semantic markup, Flexbox, responsive layouts, modern CSS' },
     ],
   },
   {
-    title: 'Web & Full-Stack',
+    title: 'AI, Prompting & Automation',
+    categoryKey: 'ai',
+    description: 'Tools, prompting techniques, and automation workflows.',
+    skills: [
+      { name: 'AI Tools', level: 'Working Knowledge', notes: 'Assisted development, prototyping, and code refinement' },
+      { name: 'Prompt Engineering', level: 'Working Knowledge', notes: 'Structured deterministic prompting, few-shot examples' },
+      { name: 'Automation', level: 'Learning', notes: 'Workflow automation, API chaining, batch script orchestration' },
+      { name: 'Civic Grievance Triage', level: 'Exploring', notes: 'Heuristic keyword parsing and emergency escalation' },
+    ],
+  },
+  {
+    title: 'Web & Frameworks',
     categoryKey: 'web',
-    description: 'Technologies used to design and develop responsive frontend interfaces and servers.',
+    description: 'Technologies used to engineer responsive frontends and APIs.',
     skills: [
-      { name: 'React', level: 'Working Knowledge', notes: 'Functional components, hooks, custom state management' },
-      { name: 'Node.js & Express', level: 'Working Knowledge', notes: 'RESTful API routing, middleware, CORS, JSON parsing' },
-      { name: 'HTML5 & CSS3', level: 'Comfortable', notes: 'Semantic markup, Flexbox, CSS Grid, responsive design' },
-      { name: 'Tailwind CSS', level: 'Working Knowledge', notes: 'Utility-first styling, design system tokens, responsive modifiers' },
-      { name: 'Next.js', level: 'Learning', notes: 'Server components, app router, static generation' },
-    ],
-  },
-  {
-    title: 'Backend & Databases',
-    categoryKey: 'backend',
-    description: 'Data storage engines and server-side utilities for persistent applications.',
-    skills: [
-      { name: 'MongoDB', level: 'Working Knowledge', notes: 'Document schemas, Mongoose ODM, CRUD operations' },
-      { name: 'SQL & MySQL', level: 'Working Knowledge', notes: 'Relational queries, primary/foreign keys, joins, indexing' },
-      { name: 'Firebase', level: 'Working Knowledge', notes: 'Firestore, Authentication, client SDK setup' },
-      { name: 'Supabase', level: 'Learning', notes: 'PostgreSQL tables, row-level security, auth integration' },
+      { name: 'React', level: 'Working Knowledge', notes: 'Functional components, hooks, modular UI architecture' },
+      { name: 'Node.js & Express', level: 'Working Knowledge', notes: 'RESTful API routing, JSON endpoints, middleware' },
+      { name: 'Tailwind CSS', level: 'Working Knowledge', notes: 'Utility styling, design system tokens, responsive modifiers' },
+      { name: 'MongoDB', level: 'Working Knowledge', notes: 'Document collections, schema modeling, CRUD routes' },
     ],
   },
   {
     title: 'IoT & Hardware',
     categoryKey: 'iot',
-    description: 'Microcontrollers, sensors, and electronic actuation circuits for physical computing.',
+    description: 'Microcontrollers, sensors, and electronic actuation circuits.',
     skills: [
       { name: 'ESP32 Microcontroller', level: 'Working Knowledge', notes: 'GPIO management, Wi-Fi networking, PWM motor control' },
       { name: 'Ultrasonic Sensors (HC-SR04)', level: 'Comfortable', notes: 'Distance calculations, obstacle proximity triggers' },
@@ -370,17 +412,6 @@ export const SKILLS_CATEGORIES: SkillCategory[] = [
       { name: 'Git & GitHub', level: 'Comfortable', notes: 'Branching, commits, pull requests, repository maintenance' },
       { name: 'VS Code', level: 'Comfortable', notes: 'Extensions, debugging, terminal integration' },
       { name: 'Vite', level: 'Working Knowledge', notes: 'Fast development server, rollup build configuration' },
-      { name: 'Android Studio', level: 'Learning', notes: 'Android SDK, emulator configuration, Gradle builds' },
-    ],
-  },
-  {
-    title: 'Applied AI & Workflows',
-    categoryKey: 'ai',
-    description: 'Tools and methods for integrating AI capabilities into software solutions.',
-    skills: [
-      { name: 'Structured Prompting', level: 'Working Knowledge', notes: 'Deterministic output formatting, task decomposition' },
-      { name: 'Gemini API Integration', level: 'Working Knowledge', notes: 'Text generation, structured JSON response schemas' },
-      { name: 'Civic Grievance Triage', level: 'Exploring', notes: 'Heuristic keyword extraction and emergency classification' },
     ],
   },
 ];
@@ -391,35 +422,35 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     title: 'Core Foundations & Programming Fundamentals',
     phase: 'Academic Foundations',
     description:
-      'Began Computer Science and Engineering coursework. Focused on core programming foundations in C and C++, understanding memory pointers, fundamental data structures, algorithms, and modular procedural logic.',
-    keyProjects: ['CLI Utilities', 'Data Structure Implementations', 'Coursework Projects'],
-    technologies: ['C', 'C++', 'Algorithms', 'Data Structures', 'Linux Basics'],
+      'Commenced Computer Science and Engineering coursework at Karpaga Vinayaga College of Engineering and Technology. Built strong foundations in C and C++, understanding pointers, memory allocation, and algorithmic problem-solving.',
+    keyProjects: ['CLI Programs', 'Data Structure Implementations', 'ADPP Coursework'],
+    technologies: ['C Programming', 'C++', 'Algorithms', 'Data Structures'],
   },
   {
     year: '2024',
-    title: 'Web Engineering & Practical Utilities',
-    phase: 'Client-Side & Full-Stack Prototyping',
+    title: 'Web Development & Certification Milestones',
+    phase: 'Prototyping & Competitions',
     description:
-      'Expanded from terminal programs to interactive web applications. Built practical solutions for immediate campus and local problems, including an attendance management utility, an e-commerce catalog, and a symposium camera kiosk.',
-    keyProjects: ['Tuition Attendance App', 'Tea Powder Storefront', 'College Event Photo Booth'],
-    technologies: ['HTML5', 'CSS3', 'JavaScript', 'HTML5 Canvas', 'WebRTC', 'LocalStorage'],
+      'Earned ADPP Certification (3 Months) in C, C++, and Python. Won 1st Place in the Inter-College Website Creation Competition. Built practical utilities including KVN Tea Powder storefront and the LAIA Foundation attendance portal.',
+    keyProjects: ['KVN Tea Powder', 'LAIA Foundation Attendance', 'Award-Winning Web Project'],
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'React', 'LocalStorage'],
   },
   {
     year: '2025',
-    title: 'Hardware Interfacing & Multi-Role Systems',
-    phase: 'Physical Computing & Architecture',
+    title: 'Embedded Hardware & Multi-Role Web Platforms',
+    phase: 'Systems Engineering',
     description:
-      'Combined software with physical microcontrollers. Built an ESP32-powered agricultural sprayer rover prototype. Concurrently developed multi-tier web applications featuring role-based dashboards and SQL/NoSQL databases.',
-    keyProjects: ['Intelligent Pesticide Sprinkler Rover', 'College-portal', 'Campus-one-ai'],
-    technologies: ['ESP32', 'Embedded C++', 'Node.js', 'Express', 'SQL', 'MongoDB'],
+      'Engineered the Intelligent Pesticide Sprinkler Rover combining an ESP32 microcontroller with sensors and relays. Concurrently architected CampusOne AI and campus service portals with role-based routing.',
+    keyProjects: ['Intelligent Pesticide Sprinkler Rover', 'CampusOne AI', 'College-portal'],
+    technologies: ['ESP32', 'Embedded C++', 'Node.js', 'Express', 'MongoDB'],
   },
   {
     year: '2026',
-    title: 'Advanced Full-Stack, AI Workflows & Production Polish',
-    phase: 'Current Focus',
+    title: 'CIVICAI Triage, AI Workflows & Modern Engineering',
+    phase: 'Current Focus (II Year)',
     description:
-      'Refining web applications with React, TypeScript, and modern styling architectures. Exploring AI-assisted application logic such as the CIVICAI emergency triage pipeline, with an emphasis on production performance, accessibility, and clean design.',
-    keyProjects: ['CIVICAI Triage Pipeline', 'Portfolio Architecture', 'Campus-one-ai Refinements'],
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'REST APIs', 'Performance Tuning'],
+      'Deepening expertise in full-stack web engineering, AI prompting, and automation pipelines. Developed the flagship CIVICAI grievance triage prototype, focusing on production polish, performance, and clean code architecture.',
+    keyProjects: ['CIVICAI Triage Pipeline', 'Portfolio Architecture', 'Automation Workflows'],
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'AI Prompting', 'Automation'],
   },
 ];
