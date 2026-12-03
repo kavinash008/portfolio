@@ -6,12 +6,13 @@
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   --font-label: "DM Sans", system-ui, -apple-system, sans-serif;
 
-  /* Sapphire Luxury Color System */
-  --color-sapphire: #3C5070;
-  --color-royal: #112250;
-  --color-quicksand: #E0C68F;
-  --color-swan: #F5F0E9;
-  --color-shellstone: #D8CBC2;
+  /* Midnight Blue Luxury Palette */
+  --color-midnight: #080F20;
+  --color-royal: #101F46;
+  --color-sapphire: #243F75;
+  --color-silver: #AEBBCB;
+  --color-champagne: #C6A15B;
+  --color-mist: #526985;
 }
 
 @layer base {
@@ -24,8 +25,8 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #F5F0E9;
-    color: #112250;
+    background-color: #080F20;
+    color: #E8EDF4;
     overflow-x: hidden;
     line-height: 1.65;
   }
@@ -87,28 +88,28 @@
 .delay-225 { transition-delay: 225ms; }
 .delay-300 { transition-delay: 300ms; }
 
-/* Subtle Silk Fallback Gradient for Reduced Motion / No-WebGL */
+/* Static Midnight Silk Fallback for Reduced Motion / No-WebGL */
 .silk-fallback {
   background:
-    radial-gradient(ellipse 80% 60% at 75% 20%, rgba(60, 80, 112, 0.55) 0%, transparent 65%),
-    radial-gradient(ellipse 70% 50% at 20% 80%, rgba(224, 198, 143, 0.14) 0%, transparent 60%),
-    linear-gradient(135deg, #0C183B 0%, #112250 48%, #22345B 78%, #112250 100%);
+    radial-gradient(ellipse 80% 60% at 75% 20%, rgba(36, 63, 117, 0.45) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 50% at 20% 80%, rgba(198, 161, 91, 0.08) 0%, transparent 60%),
+    linear-gradient(145deg, #080F20 0%, #101F46 52%, #0B1530 100%);
 }
 
-/* Refined Scrollbar */
+/* Refined Dark Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F0E9;
+  background: #080F20;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D8CBC2;
+  background: #243F75;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3C5070;
+  background: #C6A15B;
 }
 
 /* Respect prefers-reduced-motion */

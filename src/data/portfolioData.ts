@@ -9,6 +9,8 @@ export interface Project {
   githubRepo?: string;
   githubUrl: string;
   liveDemoUrl?: string;
+  thumbnailUrl?: string;
+  thumbnailAlt?: string;
   featured?: boolean;
   category: 'Web Application' | 'AI / Civic Concept' | 'Embedded Systems';
   highlights: string[];

@@ -70,7 +70,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#F5F0E9] text-[#112250] selection:bg-[#112250] selection:text-[#F5F0E9]">
+    <div className="relative min-h-screen bg-[#080F20] text-[#E8EDF4] selection:bg-[#243F75] selection:text-[#C6A15B]">
       {/* Precision Desktop Pointer Indicator */}
       <CustomLiquidCursor />
 

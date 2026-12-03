@@ -224,33 +224,33 @@ export const CivicAiShowcase: React.FC = () => {
   return (
     <section
       id="civicai"
-      className="py-24 px-6 lg:px-12 relative z-10 bg-[#112250] text-[#F5F0E9] overflow-hidden border-t border-[#E0C68F]/25"
+      className="py-24 px-6 lg:px-12 relative z-10 bg-[#080F20] text-[#E8EDF4] overflow-hidden border-t border-[#243F75]/60"
     >
-      {/* Signature Silk & Water Ripple Background */}
+      {/* Liquid Water & Silk Background */}
       <SilkWaterSurface variant="showcase" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 text-left reveal">
           <div>
-            <span className="text-[11px] font-label font-semibold uppercase tracking-[0.2em] text-[#E0C68F] block mb-2">
+            <span className="text-[11px] font-label font-semibold uppercase tracking-[0.2em] text-[#C6A15B] block mb-2">
               Interactive Concept · Prototype
             </span>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F0E9] font-serif">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#E8EDF4] font-serif">
               CIVICAI — Complaint Triage Workflow
             </h2>
-            <p className="text-sm sm:text-base text-[#D8CBC2] mt-2 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-[#AEBBCB] mt-2 max-w-2xl leading-relaxed">
               An interactive prototype demonstrating how citizen complaints can be categorized, scored for safety urgency, and routed to the appropriate municipal department.
             </p>
           </div>
 
-          <span className="px-3 py-1.5 rounded-sm bg-[#3C5070]/60 border border-[#E0C68F]/40 text-[#E0C68F] text-[11px] font-label uppercase tracking-wider self-start md:self-auto">
+          <span className="px-3 py-1.5 rounded-sm bg-[#101F46] border border-[#243F75] text-[#C6A15B] text-[11px] font-label uppercase tracking-wider self-start md:self-auto">
             Prototype Simulation
           </span>
         </div>
 
         {/* 7-Step Pipeline Bar */}
-        <div className="mb-10 p-4 rounded-sm bg-[#0D1B40]/90 border border-[#E0C68F]/25 overflow-x-auto no-scrollbar reveal delay-75">
+        <div className="mb-10 p-4 rounded-sm bg-[#101F46]/90 border border-[#243F75] overflow-x-auto no-scrollbar reveal delay-75">
           <div className="flex items-center justify-between min-w-[700px] gap-2">
             {flowSteps.map((step, idx) => {
               const Icon = step.icon;
@@ -262,10 +262,10 @@ export const CivicAiShowcase: React.FC = () => {
                   <div
                     className={`flex items-center gap-2 p-2.5 rounded-sm transition-colors duration-200 w-full ${
                       isCurrent
-                        ? 'bg-[#E0C68F] text-[#112250] font-semibold'
+                        ? 'bg-[#C6A15B] text-[#080F20] font-semibold'
                         : isPassed
-                        ? 'bg-[#3C5070]/70 text-[#F5F0E9]'
-                        : 'bg-white/5 text-[#D8CBC2]/60'
+                        ? 'bg-[#243F75] text-[#E8EDF4]'
+                        : 'bg-[#080F20]/70 text-[#AEBBCB]/70'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -274,7 +274,7 @@ export const CivicAiShowcase: React.FC = () => {
                     </span>
                   </div>
                   {idx < flowSteps.length - 1 && (
-                    <ArrowRight className="w-3.5 h-3.5 text-[#E0C68F]/45 shrink-0" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#526985] shrink-0" />
                   )}
                 </div>
               );
@@ -286,12 +286,12 @@ export const CivicAiShowcase: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
           {/* Left Column: Presets & Custom Input (Col 5) */}
           <div className="lg:col-span-5 reveal delay-150">
-            <div className="p-6 rounded-sm bg-[#0D1B40]/92 border border-[#E0C68F]/25">
+            <div className="p-6 rounded-sm bg-[#101F46]/92 border border-[#243F75]">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-[11px] font-label font-semibold uppercase tracking-[0.16em] text-[#E0C68F]">
+                <span className="text-[11px] font-label font-semibold uppercase tracking-[0.16em] text-[#C6A15B]">
                   Preset Scenarios
                 </span>
-                <span className="text-[11px] font-label text-[#D8CBC2]/75">
+                <span className="text-[11px] font-label text-[#AEBBCB]">
                   Select to test
                 </span>
               </div>
@@ -307,18 +307,18 @@ export const CivicAiShowcase: React.FC = () => {
                     }}
                     className={`w-full text-left p-3.5 rounded-sm border text-xs transition-colors duration-200 flex items-center justify-between cursor-pointer ${
                       selectedScenario.id === s.id
-                        ? 'bg-[#3C5070] border-[#E0C68F] text-[#F5F0E9]'
-                        : 'bg-white/5 border-white/10 text-[#D8CBC2] hover:bg-white/10 hover:text-[#F5F0E9]'
+                        ? 'bg-[#243F75] border-[#C6A15B] text-[#E8EDF4]'
+                        : 'bg-[#080F20]/70 border-[#243F75] text-[#AEBBCB] hover:border-[#526985] hover:text-[#E8EDF4]'
                     }`}
                   >
                     <span className="font-medium truncate pr-2">{s.label}</span>
                     <span
                       className={`font-label text-[10px] px-2 py-0.5 rounded-sm font-semibold tracking-wider ${
                         s.urgency === 'CRITICAL'
-                          ? 'bg-rose-500/20 text-rose-200 border border-rose-400/30'
+                          ? 'bg-rose-950/60 text-rose-200 border border-rose-500/40'
                           : s.urgency === 'HIGH'
-                          ? 'bg-amber-500/20 text-amber-200 border border-amber-400/30'
-                          : 'bg-[#E0C68F]/20 text-[#E0C68F] border border-[#E0C68F]/35'
+                          ? 'bg-amber-950/60 text-amber-200 border border-amber-500/40'
+                          : 'bg-[#080F20] text-[#C6A15B] border border-[#C6A15B]/35'
                       }`}
                     >
                       {s.urgency}
@@ -328,13 +328,13 @@ export const CivicAiShowcase: React.FC = () => {
               </div>
 
               {/* Severity Slider */}
-              <div className="mt-6 pt-5 border-t border-white/10">
+              <div className="mt-6 pt-5 border-t border-[#243F75]">
                 <div className="flex items-center justify-between text-xs font-label mb-2">
-                  <span className="text-[#E0C68F] uppercase tracking-wider font-semibold flex items-center gap-1.5">
+                  <span className="text-[#C6A15B] uppercase tracking-wider font-semibold flex items-center gap-1.5">
                     <Sliders className="w-3.5 h-3.5" />
                     <span>Adjust Severity Score</span>
                   </span>
-                  <span className="font-semibold text-[#F5F0E9]">
+                  <span className="font-semibold text-[#E8EDF4]">
                     {interactiveSeverity} / 100
                   </span>
                 </div>
@@ -345,9 +345,9 @@ export const CivicAiShowcase: React.FC = () => {
                   value={interactiveSeverity}
                   onChange={handleSliderChange}
                   aria-label="Adjust severity score"
-                  className="w-full accent-[#E0C68F] cursor-pointer"
+                  className="w-full accent-[#C6A15B] cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] font-label text-[#D8CBC2]/60 mt-1">
+                <div className="flex justify-between text-[10px] font-label text-[#AEBBCB]/75 mt-1">
                   <span>Low</span>
                   <span>Medium</span>
                   <span>High</span>
@@ -356,10 +356,10 @@ export const CivicAiShowcase: React.FC = () => {
               </div>
 
               {/* Custom Grievance Input */}
-              <form onSubmit={handleCustomSubmit} className="mt-6 pt-5 border-t border-white/10">
+              <form onSubmit={handleCustomSubmit} className="mt-6 pt-5 border-t border-[#243F75]">
                 <label
                   htmlFor="civic-custom-input"
-                  className="block text-[11px] font-label uppercase tracking-[0.16em] text-[#E0C68F] mb-2 font-semibold"
+                  className="block text-[11px] font-label uppercase tracking-[0.16em] text-[#C6A15B] mb-2 font-semibold"
                 >
                   Test Custom Complaint Text
                 </label>
@@ -370,12 +370,12 @@ export const CivicAiShowcase: React.FC = () => {
                     value={customText}
                     onChange={(e) => setCustomText(e.target.value)}
                     placeholder="Example: Exposed electrical cable sparking near school entrance during rain..."
-                    className="w-full px-3.5 py-2.5 rounded-sm bg-[#112250] border border-white/15 text-[#F5F0E9] text-xs focus:outline-none focus:border-[#E0C68F] placeholder-[#D8CBC2]/45 resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-sm bg-[#080F20] border border-[#243F75] text-[#E8EDF4] text-xs focus:outline-none focus:border-[#C6A15B] placeholder-[#526985] resize-none"
                   />
                   <button
                     type="submit"
                     disabled={isSimulating || !customText.trim()}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-[#E0C68F] hover:bg-[#F5F0E9] text-[#112250] text-xs font-label font-semibold uppercase tracking-[0.14em] transition-colors disabled:opacity-50 cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-[#C6A15B] hover:bg-[#E8EDF4] text-[#080F20] text-xs font-label font-semibold uppercase tracking-[0.14em] transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     <span>Run Triage Analysis</span>
@@ -387,33 +387,33 @@ export const CivicAiShowcase: React.FC = () => {
 
           {/* Right Column: Classification Output (Col 7) */}
           <div className="lg:col-span-7 reveal delay-225">
-            <div className="p-6 sm:p-8 rounded-sm bg-[#0D1B40]/92 border border-[#E0C68F]/40">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+            <div className="p-6 sm:p-8 rounded-sm bg-[#101F46]/92 border border-[#243F75]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#243F75]">
                 <div>
-                  <span className="text-[10px] font-label uppercase tracking-[0.18em] text-[#E0C68F] font-semibold">
+                  <span className="text-[10px] font-label uppercase tracking-[0.18em] text-[#C6A15B] font-semibold">
                     Classification Output
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-semibold text-[#F5F0E9] font-serif mt-0.5">
+                  <h3 className="text-xl sm:text-2xl font-semibold text-[#E8EDF4] font-serif mt-0.5">
                     {selectedScenario.category}
                   </h3>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <div className="text-right">
-                    <p className="text-[10px] font-label text-[#D8CBC2] uppercase tracking-wider">
+                    <p className="text-[10px] font-label text-[#AEBBCB] uppercase tracking-wider">
                       Severity
                     </p>
-                    <p className="text-2xl font-semibold font-serif text-[#E0C68F]">
+                    <p className="text-2xl font-semibold font-serif text-[#C6A15B]">
                       {selectedScenario.severity}/100
                     </p>
                   </div>
                   <span
                     className={`px-3 py-1.5 rounded-sm text-[11px] font-label font-semibold uppercase tracking-wider ${
                       selectedScenario.urgency === 'CRITICAL'
-                        ? 'bg-rose-500/20 text-rose-200 border border-rose-400/40'
+                        ? 'bg-rose-950/60 text-rose-200 border border-rose-500/40'
                         : selectedScenario.urgency === 'HIGH'
-                        ? 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
-                        : 'bg-[#E0C68F]/20 text-[#E0C68F] border border-[#E0C68F]/40'
+                        ? 'bg-amber-950/60 text-amber-200 border border-amber-500/40'
+                        : 'bg-[#080F20] text-[#C6A15B] border border-[#C6A15B]/40'
                     }`}
                   >
                     {selectedScenario.urgency}
@@ -421,57 +421,57 @@ export const CivicAiShowcase: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-5 p-4 rounded-sm bg-[#112250]/85 border border-white/10">
-                <span className="text-[10px] font-label uppercase tracking-wider text-[#E0C68F] block mb-1 font-semibold">
+              <div className="mt-5 p-4 rounded-sm bg-[#080F20]/85 border border-[#243F75]">
+                <span className="text-[10px] font-label uppercase tracking-wider text-[#C6A15B] block mb-1 font-semibold">
                   Input Complaint
                 </span>
-                <p className="text-xs sm:text-sm text-[#F5F0E9]/90 italic leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#E8EDF4]/90 italic leading-relaxed">
                   &ldquo;{selectedScenario.complaint}&rdquo;
                 </p>
               </div>
 
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-label">
-                <div className="p-4 rounded-sm bg-white/5 border border-white/10">
-                  <span className="text-[#E0C68F] text-[10px] uppercase tracking-wider block mb-1 font-semibold">
+                <div className="p-4 rounded-sm bg-[#080F20]/70 border border-[#243F75]">
+                  <span className="text-[#C6A15B] text-[10px] uppercase tracking-wider block mb-1 font-semibold">
                     Assigned Department
                   </span>
-                  <p className="text-[#F5F0E9] font-medium text-sm">
+                  <p className="text-[#E8EDF4] font-medium text-sm">
                     {selectedScenario.department}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-sm bg-white/5 border border-white/10">
-                  <span className="text-[#E0C68F] text-[10px] uppercase tracking-wider block mb-1 font-semibold">
+                <div className="p-4 rounded-sm bg-[#080F20]/70 border border-[#243F75]">
+                  <span className="text-[#C6A15B] text-[10px] uppercase tracking-wider block mb-1 font-semibold">
                     Target Response Window
                   </span>
-                  <p className="text-[#E0C68F] font-semibold text-sm">
+                  <p className="text-[#C6A15B] font-semibold text-sm">
                     {selectedScenario.sla}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-4 p-4 rounded-sm bg-white/5 border border-white/10 text-xs font-label">
-                <span className="text-[#E0C68F] text-[10px] uppercase tracking-wider block mb-1 font-semibold">
+              <div className="mt-4 p-4 rounded-sm bg-[#080F20]/70 border border-[#243F75] text-xs font-label">
+                <span className="text-[#C6A15B] text-[10px] uppercase tracking-wider block mb-1 font-semibold">
                   Routing Action
                 </span>
-                <p className="text-[#F5F0E9]/90">{selectedScenario.escalation}</p>
+                <p className="text-[#AEBBCB]">{selectedScenario.escalation}</p>
               </div>
 
-              <div className="mt-4 pt-4 border-t border-white/10 flex items-start gap-2.5 text-xs text-[#D8CBC2]">
-                <Info className="w-4 h-4 text-[#E0C68F] shrink-0 mt-0.5" />
+              <div className="mt-4 pt-4 border-t border-[#243F75] flex items-start gap-2.5 text-xs text-[#AEBBCB]">
+                <Info className="w-4 h-4 text-[#C6A15B] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
-                  <strong className="text-[#F5F0E9]">Rule Basis: </strong>
+                  <strong className="text-[#E8EDF4]">Rule Basis: </strong>
                   {selectedScenario.reasoning}
                 </p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-                <span className="text-[11px] font-label text-[#D8CBC2]/75">
+              <div className="mt-5 pt-4 border-t border-[#243F75] flex items-center justify-between">
+                <span className="text-[11px] font-label text-[#526985]">
                   Prototype Output · Ticket #{selectedScenario.severity}
                 </span>
                 <button
                   onClick={handleCopyTicket}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white/10 hover:bg-[#E0C68F] hover:text-[#112250] text-xs font-label font-medium transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[#243F75] hover:bg-[#C6A15B] hover:text-[#080F20] text-[#E8EDF4] text-xs font-label font-medium transition-colors cursor-pointer"
                 >
                   {ticketCopied ? (
                     <>
