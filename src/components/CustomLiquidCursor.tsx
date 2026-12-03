@@ -1,18 +1,17 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Lightweight Micro Cursor for Precision Desktop Pointers.
- * Completely disabled on touchscreens and mobile viewports.
- * Uses direct DOM manipulation to prevent React re-renders.
+ * Lightweight Micro Cursor for Desktop Fine Pointers.
+ * Automatically disabled on touchscreens and when prefers-reduced-motion is set.
+ * Pauses requestAnimationFrame when pointer settles.
  */
 export const CustomLiquidCursor: React.FC = () => {
   const dotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Only run on fine pointer devices (desktop mouse, trackpad)
     if (typeof window === 'undefined') return;
-    const isTouch = window.matchMedia('(pointer: coarse)').matches;
-    if (isTouch) return;
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const dot = dotRef.current;
     if (!dot) return;
@@ -25,25 +24,50 @@ export const CustomLiquidCursor: React.FC = () => {
     let isHidden = true;
     let rafId: number | null = null;
 
+    const renderLoop = () => {
+      rafId = null;
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+
+      currentX += dx * 0.32;
+      currentY += dy * 0.32;
+
+      const scale = isHoveringInteractive ? 1.65 : 1.0;
+      dot.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%) scale(${scale})`;
+
+      // Stop rAF once settled within 0.2px
+      if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
+        rafId = requestAnimationFrame(renderLoop);
+      }
+    };
+
+    const startLoop = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(renderLoop);
+      }
+    };
+
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       targetX = e.clientX;
       targetY = e.clientY;
       if (isHidden) {
         isHidden = false;
+        currentX = targetX;
+        currentY = targetY;
         dot.style.opacity = '1';
       }
 
-      // Check if hovering over links/buttons without deep tree traversal
       const target = e.target as HTMLElement | null;
       if (target) {
-        const interactive =
+        isHoveringInteractive =
           target.tagName === 'A' ||
           target.tagName === 'BUTTON' ||
-          target.onclick !== null ||
           target.closest('a') !== null ||
           target.closest('button') !== null;
-        isHoveringInteractive = interactive;
       }
+
+      startLoop();
     };
 
     const onPointerLeave = () => {
@@ -51,23 +75,11 @@ export const CustomLiquidCursor: React.FC = () => {
       dot.style.opacity = '0';
     };
 
-    const renderLoop = () => {
-      // Smooth lerp
-      currentX += (targetX - currentX) * 0.35;
-      currentY += (targetY - currentY) * 0.35;
-
-      const scale = isHoveringInteractive ? 1.75 : 1.0;
-      dot.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%) scale(${scale})`;
-
-      rafId = requestAnimationFrame(renderLoop);
-    };
-
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     document.addEventListener('pointerleave', onPointerLeave);
-    rafId = requestAnimationFrame(renderLoop);
 
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
+      if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('pointerleave', onPointerLeave);
     };
@@ -77,7 +89,7 @@ export const CustomLiquidCursor: React.FC = () => {
     <div
       ref={dotRef}
       aria-hidden="true"
-      className="fixed top-0 left-0 pointer-events-none z-[100] w-2.5 h-2.5 rounded-full border border-[#C6A15B] bg-[#123B2F]/20 opacity-0 transition-opacity duration-200 hidden md:block"
+      className="fixed top-0 left-0 pointer-events-none z-[100] w-2.5 h-2.5 rounded-full border border-[#E0C68F] bg-[#3C5070]/35 opacity-0 transition-opacity duration-200 hidden md:block"
       style={{ willChange: 'transform' }}
     />
   );

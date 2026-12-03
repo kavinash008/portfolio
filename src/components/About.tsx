@@ -1,176 +1,142 @@
 import React from 'react';
-import {
-  Terminal,
-  Cpu,
-  Compass,
-  CheckCircle2,
-  Award,
-  Scroll,
-  MessageSquare,
-  Users,
-  Sparkles,
-  Lightbulb,
-} from 'lucide-react';
-import { PERSONAL_INFO, CERTIFICATIONS, CORE_STRENGTHS } from '../data/portfolioData';
-
-const strengthIcons: Record<string, React.ElementType> = {
-  Communication: MessageSquare,
-  'Team Collaboration': Users,
-  'Problem Solving': Sparkles,
-  'Creative Thinking': Lightbulb,
-};
+import { Award, CheckCircle2, Terminal, Cpu } from 'lucide-react';
+import { PERSONAL_INFO, ACHIEVEMENTS, CORE_STRENGTHS } from '../data/portfolioData';
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="py-24 px-6 lg:px-12 relative z-10 border-t border-[#E5E1D5] bg-[#FAF9F5]">
+    <section
+      id="about"
+      className="py-24 px-6 lg:px-12 relative z-10 border-t border-[#D8CBC2] bg-[#F5F0E9] text-[#112250]"
+    >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col items-start mb-12 reveal">
-          <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#C6A15B] mb-2">
-            <span>01. Background & Perspective</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#123B2F] font-serif">
+          <span className="text-[11px] font-label font-semibold uppercase tracking-[0.2em] text-[#3C5070] mb-2">
+            01 · Profile &amp; Background
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#112250] font-serif">
             About Me
           </h2>
-          <p className="text-sm sm:text-base text-[#175C46] font-mono font-bold mt-1">
+          <p className="text-sm font-label text-[#3C5070] mt-1.5">
             {PERSONAL_INFO.college} · {PERSONAL_INFO.year}
           </p>
         </div>
 
-        {/* Editorial Layout */}
+        {/* Editorial Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          {/* Main Prose Text (Col 7) */}
-          <div className="lg:col-span-7 space-y-6 text-left reveal delay-100">
-            <p className="text-lg sm:text-xl text-[#123B2F] font-medium leading-relaxed font-serif">
+          {/* Left Column: Narrative & Core Strengths (Col 7) */}
+          <div className="lg:col-span-7 space-y-6 text-left reveal delay-75">
+            <p className="text-xl sm:text-2xl text-[#112250] font-medium leading-relaxed font-serif">
               {PERSONAL_INFO.about[0]}
             </p>
-            <p className="text-base text-[#575E55] leading-relaxed max-w-2xl">
+            <p className="text-base text-[#3C5070] leading-relaxed max-w-2xl">
               {PERSONAL_INFO.about[1]}
             </p>
-            <p className="text-base text-[#575E55] leading-relaxed max-w-2xl">
+            <p className="text-base text-[#3C5070] leading-relaxed max-w-2xl">
               {PERSONAL_INFO.about[2]}
             </p>
 
-            {/* Verified Technical Badges */}
-            <div className="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs font-mono text-[#242923] border-t border-[#E5E1D5]">
-              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#F0EEE6] border border-[#E5E1D5]">
-                <CheckCircle2 className="w-4 h-4 text-[#175C46] shrink-0" />
-                <span className="font-semibold">B.E. Computer Science & Eng.</span>
+            {/* Factual Focus Pillars */}
+            <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-[#D8CBC2]">
+              <div className="p-4 rounded-sm bg-[#F5F0E9] border border-[#D8CBC2]">
+                <div className="flex items-center gap-2.5 mb-2">
+                  <Terminal className="w-4 h-4 text-[#112250]" />
+                  <h3 className="text-base font-semibold text-[#112250] font-serif">
+                    Web &amp; Application Development
+                  </h3>
+                </div>
+                <p className="text-xs text-[#3C5070] leading-relaxed">
+                  Building full-stack student and business tools with HTML, CSS, JavaScript, React, Node.js, and MongoDB.
+                </p>
               </div>
-              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#F0EEE6] border border-[#E5E1D5]">
-                <CheckCircle2 className="w-4 h-4 text-[#175C46] shrink-0" />
-                <span className="font-semibold">Public GitHub Repositories</span>
-              </div>
-              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#F0EEE6] border border-[#E5E1D5]">
-                <CheckCircle2 className="w-4 h-4 text-[#175C46] shrink-0" />
-                <span className="font-semibold">Full-Stack React & Node.js</span>
-              </div>
-              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#F0EEE6] border border-[#E5E1D5]">
-                <CheckCircle2 className="w-4 h-4 text-[#175C46] shrink-0" />
-                <span className="font-semibold">ESP32 & Microcontroller IoT</span>
+
+              <div className="p-4 rounded-sm bg-[#F5F0E9] border border-[#D8CBC2]">
+                <div className="flex items-center gap-2.5 mb-2">
+                  <Cpu className="w-4 h-4 text-[#112250]" />
+                  <h3 className="text-base font-semibold text-[#112250] font-serif">
+                    Embedded &amp; Automation Workflows
+                  </h3>
+                </div>
+                <p className="text-xs text-[#3C5070] leading-relaxed">
+                  Programming ESP32 microcontrollers in C++ with ultrasonic sensors and relays, alongside learning software automation.
+                </p>
               </div>
             </div>
 
-            {/* Core Strengths from Resume */}
+            {/* Core Strengths */}
             <div className="pt-4">
-              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#123B2F] mb-3">
+              <h3 className="text-[11px] font-label font-semibold uppercase tracking-[0.18em] text-[#3C5070] mb-3">
                 Core Strengths
-              </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {CORE_STRENGTHS.map((strength) => {
-                  const Icon = strengthIcons[strength.title] || Sparkles;
-                  return (
-                    <div
-                      key={strength.title}
-                      className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E5E1D5] hover:border-[#C6A15B] transition-all duration-200 text-center shadow-2xs hover:shadow-xs group cursor-default"
-                    >
-                      <div className="w-7 h-7 mx-auto rounded-lg bg-[#123B2F]/10 flex items-center justify-center text-[#123B2F] mb-1.5 group-hover:scale-110 transition-transform">
-                        <Icon className="w-4 h-4 text-[#C6A15B]" />
-                      </div>
-                      <p className="text-xs font-bold text-[#123B2F] font-serif">
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {CORE_STRENGTHS.map((strength) => (
+                  <div
+                    key={strength.title}
+                    className="flex items-start gap-2.5 p-3.5 rounded-sm bg-white/55 border border-[#D8CBC2] hover:border-[#3C5070] transition-colors"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#112250] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm font-semibold text-[#112250] font-serif leading-tight">
                         {strength.title}
                       </p>
+                      <p className="text-xs text-[#3C5070] mt-1 leading-relaxed">
+                        {strength.description}
+                      </p>
                     </div>
-                  );
-                })}
+                  </div>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Right Column: Focus Areas & Certifications (Col 5) */}
-          <div className="lg:col-span-5 space-y-4 reveal delay-200">
-            {/* Certifications & Awards Box (From Resume) */}
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-[#123B2F] to-[#0D2B22] text-[#FAF9F5] border-2 border-[#C6A15B]/50 shadow-lg text-left relative overflow-hidden">
-              <div className="flex items-center gap-2.5 mb-4">
-                <div className="p-2 rounded-xl bg-[#C6A15B]/20 text-[#C6A15B]">
-                  <Award className="w-5 h-5 text-[#C6A15B]" />
-                </div>
+          {/* Right Column: Achievements & Certifications (Col 5) */}
+          <div className="lg:col-span-5 space-y-5 reveal delay-150">
+            <div className="p-6 sm:p-7 rounded-sm bg-[#112250] text-[#F5F0E9] border border-[#E0C68F]/45 text-left">
+              <div className="flex items-center gap-3 pb-4 mb-5 border-b border-white/15">
+                <Award className="w-5 h-5 text-[#E0C68F]" />
                 <div>
-                  <h3 className="text-base font-bold text-[#FAF9F5] font-serif">
-                    Certifications & Awards
+                  <h3 className="text-lg font-semibold text-[#F5F0E9] font-serif leading-none">
+                    Achievements &amp; Certifications
                   </h3>
-                  <p className="text-[11px] font-mono text-[#C6A15B]">
-                    Academic & Technical Distinction
+                  <p className="text-[11px] font-label uppercase tracking-[0.14em] text-[#E0C68F] mt-1">
+                    Verified Credentials
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-3.5">
-                {CERTIFICATIONS.map((cert) => (
+              <div className="space-y-4">
+                {ACHIEVEMENTS.map((item) => (
                   <div
-                    key={cert.title}
-                    className="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#C6A15B]/60 transition-colors"
+                    key={item.title}
+                    className="p-4 rounded-sm bg-[#3C5070]/35 border border-white/10 hover:border-[#E0C68F]/50 transition-colors"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold font-serif text-[#FAF9F5]">
-                        {cert.title}
-                      </span>
-                      <span className="text-[10px] font-mono font-bold text-[#C6A15B] px-2 py-0.5 rounded bg-[#C6A15B]/20">
-                        {cert.type}
+                    <div className="flex items-start justify-between gap-2">
+                      <h4 className="text-base font-semibold text-[#F5F0E9] font-serif">
+                        {item.title}
+                      </h4>
+                      <span className="text-[10px] font-label font-semibold uppercase tracking-wider text-[#112250] bg-[#E0C68F] px-2 py-0.5 rounded-sm shrink-0">
+                        {item.category}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#FAF9F5]/70 mt-1 leading-relaxed">
-                      {cert.highlight}
+                    <p className="text-[11px] font-label text-[#E0C68F] mt-1">
+                      {item.context} · {item.durationOrYear}
                     </p>
-                    <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] font-mono text-[#C6A15B]">
-                      {cert.skillsCovered.map((s) => (
-                        <span key={s} className="px-1.5 py-0.5 rounded bg-black/30">
-                          {s}
+                    <p className="text-xs text-[#F5F0E9]/80 mt-2 leading-relaxed">
+                      {item.details}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {item.topics.map((topic) => (
+                        <span
+                          key={topic}
+                          className="text-[10px] font-label text-[#F5F0E9]/90 px-2 py-0.5 rounded-sm bg-[#112250]/80 border border-white/10"
+                        >
+                          {topic}
                         </span>
                       ))}
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
-
-            {/* Practical Focus Areas */}
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E1D5] hover:border-[#123B2F] transition-all duration-200 shadow-xs text-left">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 rounded-xl bg-[#123B2F]/10 text-[#123B2F]">
-                  <Terminal className="w-4 h-4 text-[#123B2F]" />
-                </div>
-                <h3 className="text-sm font-bold text-[#123B2F] font-serif">
-                  Web & Full-Stack Engineering
-                </h3>
-              </div>
-              <p className="text-xs text-[#575E55] leading-relaxed">
-                Building responsive web platforms with React, Node.js, Express, and Tailwind CSS—such as the KVN Tea Powder store and LAIA Foundation attendance portal.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E5E1D5] hover:border-[#123B2F] transition-all duration-200 shadow-xs text-left">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 rounded-xl bg-[#123B2F]/10 text-[#123B2F]">
-                  <Cpu className="w-4 h-4 text-[#175C46]" />
-                </div>
-                <h3 className="text-sm font-bold text-[#123B2F] font-serif">
-                  IoT & Sensor Automation
-                </h3>
-              </div>
-              <p className="text-xs text-[#575E55] leading-relaxed">
-                Interfacing ESP32 microcontrollers with ultrasonic sensors, motor drivers, and pump relays to prototype real-world agricultural rovers.
-              </p>
             </div>
           </div>
         </div>

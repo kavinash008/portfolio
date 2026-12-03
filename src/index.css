@@ -1,26 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-label: "DM Sans", system-ui, -apple-system, sans-serif;
 
-  /* Approved Brand Color Direction */
-  --color-canvas: #FAF9F5;
-  --color-surface: #F0EEE6;
-  --color-surface-card: #FFFFFF;
-  --color-forest: #123B2F;
-  --color-forest-dark: #0D2B22;
-  --color-forest-light: #1A4D3E;
-  --color-emerald: #175C46;
-  --color-gold: #C6A15B;
-  --color-gold-light: #DFBA73;
-  --color-charcoal: #242923;
-  --color-charcoal-muted: #575E55;
-  --color-charcoal-subtle: #8A9287;
-  --color-border: #E5E1D5;
-  --color-border-dark: rgba(255, 255, 255, 0.12);
+  /* Sapphire Luxury Color System */
+  --color-sapphire: #3C5070;
+  --color-royal: #112250;
+  --color-quicksand: #E0C68F;
+  --color-swan: #F5F0E9;
+  --color-shellstone: #D8CBC2;
 }
 
 @layer base {
@@ -33,25 +24,24 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #FAF9F5;
-    color: #242923;
+    background-color: #F5F0E9;
+    color: #112250;
     overflow-x: hidden;
     line-height: 1.65;
-    letter-spacing: -0.01em;
   }
 
   h1, h2, h3, h4, .font-serif, .font-display {
     font-family: var(--font-serif);
     text-wrap: balance;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
   }
 
-  code, pre, .font-mono {
-    font-family: var(--font-mono);
+  .font-label {
+    font-family: var(--font-label);
   }
 }
 
-/* Reusable horizontal scrollbar hiding utility */
+/* Reusable horizontal scrollbar hiding utility (preserves touch scroll) */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -62,71 +52,66 @@
   -webkit-overflow-scrolling: touch;
 }
 
-/* Smooth Scroll-Triggered Reveal Animations */
+/* Editorial Scroll Reveal Transitions (transform + opacity only) */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
-/* Staggered delay helpers */
-.delay-100 { transition-delay: 100ms; }
-.delay-200 { transition-delay: 200ms; }
+/* Subtle Portrait Mask Reveal */
+.portrait-reveal {
+  opacity: 0;
+  clip-path: inset(6% 0 0 0);
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-reveal.is-revealed {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Controlled stagger delays */
+.delay-75 { transition-delay: 75ms; }
+.delay-150 { transition-delay: 150ms; }
+.delay-225 { transition-delay: 225ms; }
 .delay-300 { transition-delay: 300ms; }
-.delay-400 { transition-delay: 400ms; }
-.delay-500 { transition-delay: 500ms; }
 
-/* Elegant floating ambient keyframes */
-@keyframes float-slow {
-  0%, 100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  50% {
-    transform: translate(25px, -30px) scale(1.08);
-  }
+/* Subtle Silk Fallback Gradient for Reduced Motion / No-WebGL */
+.silk-fallback {
+  background:
+    radial-gradient(ellipse 80% 60% at 75% 20%, rgba(60, 80, 112, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 50% at 20% 80%, rgba(224, 198, 143, 0.14) 0%, transparent 60%),
+    linear-gradient(135deg, #0C183B 0%, #112250 48%, #22345B 78%, #112250 100%);
 }
 
-@keyframes float-reverse {
-  0%, 100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  50% {
-    transform: translate(-30px, 25px) scale(0.95);
-  }
-}
-
-.animate-float-slow {
-  animation: float-slow 16s ease-in-out infinite;
-}
-
-.animate-float-reverse {
-  animation: float-reverse 20s ease-in-out infinite;
-}
-
-/* Luxury scrollbar for main viewport */
+/* Refined Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF9F5;
+  background: #F5F0E9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D8D2C2;
-  border-radius: 9999px;
-  border: 2px solid #FAF9F5;
+  background: #D8CBC2;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C6A15B;
+  background: #3C5070;
 }
 
-/* Accessibility: Respect user's motion preferences */
+/* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -136,8 +121,10 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal {
+  .reveal,
+  .portrait-reveal {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
   }
 }

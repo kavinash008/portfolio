@@ -16,63 +16,63 @@ interface GitHubRepo {
 const FALLBACK_REPOS: GitHubRepo[] = [
   {
     id: 1,
+    name: 'KVN-tea-powder',
+    description: 'E-commerce storefront with administrative order management panel.',
+    html_url: 'https://github.com/kavinash008/KVN-tea-powder',
+    stargazers_count: 0,
+    forks_count: 0,
+    language: 'TypeScript',
+    updated_at: '2026-11-11T00:00:00Z',
+  },
+  {
+    id: 2,
     name: 'Campus-one-ai',
-    description: 'Multi-role college portal for students, faculty, and administrators with sustainability tracking views.',
+    description: 'Multi-role campus portal for students, faculty, and administrators.',
     html_url: 'https://github.com/kavinash008/Campus-one-ai',
     stargazers_count: 0,
     forks_count: 0,
     language: 'JavaScript',
-    updated_at: '2026-03-12T00:00:00Z',
+    updated_at: '2026-08-25T00:00:00Z',
   },
   {
-    id: 2,
+    id: 3,
     name: 'College-portal',
-    description: 'Campus web portal where students can request services and track maintenance complaints.',
+    description: 'Campus service portal for submitting and tracking maintenance requests.',
     html_url: 'https://github.com/kavinash008/College-portal',
     stargazers_count: 0,
     forks_count: 0,
     language: 'JavaScript',
-    updated_at: '2026-02-18T00:00:00Z',
-  },
-  {
-    id: 3,
-    name: 'e-commerce-website2',
-    description: 'Frontend e-commerce storefront for browsing tea powder blends and managing cart orders.',
-    html_url: 'https://github.com/kavinash008/e-commerce-website2',
-    stargazers_count: 0,
-    forks_count: 0,
-    language: 'JavaScript',
-    updated_at: '2026-01-20T00:00:00Z',
+    updated_at: '2026-09-01T00:00:00Z',
   },
   {
     id: 4,
     name: 'Photo-booth',
-    description: 'Browser webcam photo booth built for college events using WebRTC and HTML5 Canvas.',
+    description: 'Browser webcam photo booth built with WebRTC and HTML5 Canvas.',
     html_url: 'https://github.com/kavinash008/Photo-booth',
     stargazers_count: 0,
     forks_count: 0,
     language: 'JavaScript',
-    updated_at: '2025-11-10T00:00:00Z',
+    updated_at: '2026-09-03T00:00:00Z',
   },
   {
     id: 5,
     name: 'Tution-attendance-app',
-    description: 'Daily student attendance tracking utility built for private tuition batches.',
+    description: 'Daily student attendance tracking utility for tutoring batches.',
     html_url: 'https://github.com/kavinash008/Tution-attendance-app',
     stargazers_count: 0,
     forks_count: 0,
     language: 'JavaScript',
-    updated_at: '2025-10-04T00:00:00Z',
+    updated_at: '2026-07-26T00:00:00Z',
   },
   {
     id: 6,
     name: 'School-students-portal-app',
-    description: 'School management portal with separate views for administrators, teachers, students, and parents.',
+    description: 'School portal with views for administrators, teachers, students, and parents.',
     html_url: 'https://github.com/kavinash008/School-students-portal-app',
     stargazers_count: 0,
     forks_count: 0,
     language: 'JavaScript',
-    updated_at: '2025-09-15T00:00:00Z',
+    updated_at: '2026-08-06T00:00:00Z',
   },
 ];
 
@@ -97,7 +97,7 @@ export const GitHubSection: React.FC = () => {
           }
         }
       } catch {
-        // Fallback maintained seamlessly
+        // Fallback maintained gracefully
       }
     };
 
@@ -108,86 +108,85 @@ export const GitHubSection: React.FC = () => {
   }, []);
 
   return (
-    <section className="py-24 px-6 lg:px-12 relative z-10 border-t border-[#E5E1D5] bg-[#F0EEE6]">
+    <section className="py-24 px-6 lg:px-12 relative z-10 border-t border-[#D8CBC2] bg-[#D8CBC2]/28 text-[#112250]">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6 text-left reveal">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#C6A15B] mb-2">
-              <span>Open Source Activity</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#123B2F] font-serif">
-              GitHub Repositories
+            <span className="text-[11px] font-label font-semibold uppercase tracking-[0.2em] text-[#3C5070] block mb-2">
+              Open Source · Repositories
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#112250] font-serif">
+              GitHub Activity
             </h2>
-            <p className="text-sm sm:text-base text-[#575E55] mt-2 max-w-xl leading-relaxed">
-              Public code repositories featuring coursework utilities, web prototypes, and microcontroller experiments.
+            <p className="text-sm sm:text-base text-[#3C5070] mt-2 max-w-xl leading-relaxed">
+              Public repositories hosting coursework, web utilities, and application source code.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-[11px] font-mono text-[#575E55] hidden sm:inline-block">
+            <span className="text-[11px] font-label text-[#3C5070] hidden sm:inline-block">
               {isLive ? '● Live GitHub API' : '● Public Repositories'}
             </span>
             <a
               href={PERSONAL_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#123B2F] hover:bg-[#175C46] text-[#FAF9F5] text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#112250] hover:bg-[#3C5070] text-[#F5F0E9] text-[11px] font-label font-semibold uppercase tracking-[0.14em] transition-colors"
             >
-              <Github className="w-4 h-4" />
-              <span>View @kavinash008</span>
+              <Github className="w-4 h-4 text-[#E0C68F]" />
+              <span>@kavinash008</span>
             </a>
           </div>
         </div>
 
-        {/* Repositories Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Repositories Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal delay-75">
           {repos.map((repo) => (
             <a
               key={repo.id}
               href={repo.html_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E1D5] hover:border-[#C6A15B] hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between group shadow-xs text-left"
+              className="p-6 rounded-sm bg-[#F5F0E9] border border-[#D8CBC2] hover:border-[#112250] hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between group text-left"
             >
               <div>
-                <div className="flex items-center justify-between text-[#575E55] mb-2.5">
-                  <div className="flex items-center gap-1.5 text-xs font-mono text-[#123B2F] font-bold">
-                    <BookOpen className="w-3.5 h-3.5 text-[#C6A15B]" />
+                <div className="flex items-center justify-between text-[#3C5070] mb-2.5">
+                  <div className="flex items-center gap-1.5 text-xs font-label font-medium text-[#3C5070]">
+                    <BookOpen className="w-3.5 h-3.5 text-[#112250]" />
                     <span>kavinash008 /</span>
                   </div>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-40 group-hover:opacity-100 transition-opacity" />
+                  <ExternalLink className="w-3.5 h-3.5 opacity-45 group-hover:opacity-100 transition-opacity" />
                 </div>
 
-                <h3 className="text-base font-bold text-[#123B2F] group-hover:text-[#175C46] transition-colors font-serif line-clamp-1">
+                <h3 className="text-lg font-semibold text-[#112250] group-hover:text-[#3C5070] transition-colors font-serif line-clamp-1">
                   {repo.name}
                 </h3>
 
-                <p className="text-xs text-[#575E55] mt-2 line-clamp-2 leading-relaxed">
-                  {repo.description || 'Public software repository created during engineering experimentation.'}
+                <p className="text-xs text-[#3C5070] mt-2 line-clamp-2 leading-relaxed">
+                  {repo.description || 'Public repository created during coursework and web development practice.'}
                 </p>
               </div>
 
-              {/* Repo Metadata Footer */}
-              <div className="mt-5 pt-3 border-t border-[#E5E1D5] flex items-center justify-between text-xs text-[#575E55] font-mono">
+              <div className="mt-5 pt-3 border-t border-[#D8CBC2] flex items-center justify-between text-xs text-[#3C5070] font-label">
                 <div className="flex items-center gap-3">
                   {repo.language && (
-                    <span className="flex items-center gap-1.5 text-[#242923] font-medium">
-                      <span className="w-2 h-2 rounded-full bg-[#175C46]" />
+                    <span className="flex items-center gap-1.5 text-[#112250] font-medium">
+                      <span className="w-2 h-2 rounded-full bg-[#3C5070]" />
                       <span>{repo.language}</span>
                     </span>
                   )}
                   <span className="flex items-center gap-1">
-                    <Star className="w-3 h-3 text-[#C6A15B]" />
+                    <Star className="w-3 h-3 text-[#3C5070]" />
                     <span>{repo.stargazers_count}</span>
                   </span>
                   <span className="flex items-center gap-1">
-                    <GitFork className="w-3 h-3 text-[#575E55]" />
+                    <GitFork className="w-3 h-3 text-[#3C5070]" />
                     <span>{repo.forks_count}</span>
                   </span>
                 </div>
 
-                <span className="text-[10px] text-[#8A9287]">
+                <span className="text-[11px] text-[#3C5070]">
                   {new Date(repo.updated_at).toLocaleDateString(undefined, {
                     month: 'short',
                     year: 'numeric',

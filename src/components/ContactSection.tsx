@@ -9,7 +9,6 @@ import {
   Check,
   ArrowUpRight,
   MessageSquare,
-  Sparkles,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
@@ -33,91 +32,95 @@ export const ContactSection: React.FC = () => {
   };
 
   const mailtoUrl = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
-    subject || 'Connecting with Kavinash K'
+    subject || 'Portfolio Inquiry — Kavinash K'
   )}&body=${encodeURIComponent(
-    `Hi Kavinash,\n\n${message || '[Describe your opportunity, project, or inquiry]'}\n\nBest regards,\n${senderName || 'Portfolio Visitor'}`
+    `Hello Kavinash,\n\n${message || '[Your message]'}\n\nRegards,\n${senderName || 'Portfolio Visitor'}`
   )}`;
 
   const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${PERSONAL_INFO.email}&su=${encodeURIComponent(
-    subject || 'Connecting with Kavinash K'
+    subject || 'Portfolio Inquiry — Kavinash K'
   )}&body=${encodeURIComponent(
-    `Hi Kavinash,\n\n${message || '[Describe your opportunity, project, or inquiry]'}\n\nBest regards,\n${senderName || 'Portfolio Visitor'}`
+    `Hello Kavinash,\n\n${message || '[Your message]'}\n\nRegards,\n${senderName || 'Portfolio Visitor'}`
   )}`;
 
   return (
-    <section id="contact" className="py-24 px-6 lg:px-12 relative z-10 border-t border-[#E5E1D5] bg-[#FAF9F5]">
+    <section
+      id="contact"
+      className="py-24 px-6 lg:px-12 relative z-10 border-t border-[#D8CBC2] bg-[#F5F0E9] text-[#112250]"
+    >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col items-start mb-12 text-left reveal">
-          <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#C6A15B] mb-2">
-            <span>05. Communication</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#123B2F] font-serif">
+          <span className="text-[11px] font-label font-semibold uppercase tracking-[0.2em] text-[#3C5070] block mb-2">
+            05 · Contact
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#112250] font-serif">
             Get in Touch
           </h2>
-          <p className="text-sm sm:text-base text-[#575E55] mt-2.5 max-w-2xl leading-relaxed">
-            Interested in discussing an engineering internship, full-stack collaboration, or automation prototype? Reach out directly via call, WhatsApp, email, or LinkedIn.
+          <p className="text-sm sm:text-base text-[#3C5070] mt-2.5 max-w-2xl leading-relaxed">
+            Open to internship opportunities, collaborative student projects, and technical discussions. Feel free to reach out by email, phone, or LinkedIn.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start text-left">
-          {/* Left Column: Direct Links & Info (Col 5) */}
-          <div className="lg:col-span-5 space-y-5 reveal delay-100">
-            {/* Direct Phone / WhatsApp Card (From Resume) */}
-            <div className="p-5 rounded-2xl bg-[#FFFFFF] border-2 border-[#123B2F] shadow-sm space-y-3">
+          {/* Left Column: Direct Details (Col 5) */}
+          <div className="lg:col-span-5 space-y-5 reveal delay-75">
+            {/* Phone & WhatsApp Card */}
+            <div className="p-5 rounded-sm bg-white/75 border border-[#112250] space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#8A9287] font-semibold">
-                  Direct Telephone & WhatsApp
+                <span className="text-[10px] font-label uppercase tracking-[0.16em] text-[#3C5070] font-semibold">
+                  Phone &amp; WhatsApp
                 </span>
-                <span className="w-2 h-2 rounded-full bg-[#175C46] animate-pulse" />
+                <span className="text-[10px] font-label text-[#3C5070]">Tamil Nadu, India</span>
               </div>
 
               <div className="flex items-center justify-between">
                 <a
                   href={PERSONAL_INFO.phoneTel}
-                  className="text-base sm:text-lg font-mono font-bold text-[#123B2F] hover:text-[#175C46] transition-colors"
+                  className="text-lg font-serif font-semibold text-[#112250] hover:text-[#3C5070] transition-colors"
                 >
                   {PERSONAL_INFO.phoneFormatted}
                 </a>
 
                 <button
                   onClick={handleCopyPhone}
-                  className="p-2 rounded-lg bg-[#F0EEE6] hover:bg-[#E5E1D5] text-[#575E55] hover:text-[#123B2F] transition-colors cursor-pointer"
+                  className="p-2 rounded-sm bg-[#F5F0E9] border border-[#D8CBC2] hover:border-[#112250] text-[#3C5070] hover:text-[#112250] transition-colors cursor-pointer"
                   title="Copy phone number"
+                  aria-label="Copy phone number"
                 >
-                  {copiedPhone ? <Check className="w-4 h-4 text-[#175C46]" /> : <Copy className="w-4 h-4" />}
+                  {copiedPhone ? <Check className="w-4 h-4 text-[#112250]" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
 
               <div className="pt-2 flex items-center gap-2">
                 <a
                   href={PERSONAL_INFO.phoneTel}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#123B2F] hover:bg-[#175C46] text-[#FAF9F5] text-xs font-bold uppercase tracking-wider transition-colors shadow-2xs"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-sm bg-[#112250] hover:bg-[#3C5070] text-[#F5F0E9] text-[11px] font-label font-semibold uppercase tracking-[0.12em] transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#C6A15B]" />
-                  <span>Call Directly</span>
+                  <Phone className="w-3.5 h-3.5 text-[#E0C68F]" />
+                  <span>Call</span>
                 </a>
                 <a
                   href={PERSONAL_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#175C46] hover:bg-[#123B2F] text-[#FAF9F5] text-xs font-bold uppercase tracking-wider transition-colors shadow-2xs"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-sm bg-[#3C5070] hover:bg-[#112250] text-[#F5F0E9] text-[11px] font-label font-semibold uppercase tracking-[0.12em] transition-colors"
                 >
-                  <span>Chat WhatsApp</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C6A15B]" />
+                  <span>WhatsApp</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#E0C68F]" />
                 </a>
               </div>
             </div>
 
-            {/* Direct Email Address Copy Box */}
-            <div className="p-5 rounded-xl bg-[#F0EEE6] border border-[#E5E1D5] flex items-center justify-between">
+            {/* Email Box */}
+            <div className="p-5 rounded-sm bg-white/75 border border-[#D8CBC2] flex items-center justify-between">
               <div>
-                <p className="text-[10px] font-mono uppercase tracking-wider text-[#8A9287] font-semibold">
-                  Personal Email Address
+                <p className="text-[10px] font-label uppercase tracking-[0.16em] text-[#3C5070] font-semibold">
+                  Email Address
                 </p>
                 <a
                   href={`mailto:${PERSONAL_INFO.email}`}
-                  className="text-sm font-mono text-[#123B2F] font-bold hover:underline block mt-0.5 truncate max-w-[220px] sm:max-w-none"
+                  className="text-sm font-sans text-[#112250] font-semibold hover:underline block mt-0.5 truncate max-w-[220px] sm:max-w-none"
                 >
                   {PERSONAL_INFO.email}
                 </a>
@@ -125,128 +128,130 @@ export const ContactSection: React.FC = () => {
 
               <button
                 onClick={handleCopyEmail}
-                className="p-2.5 rounded-lg bg-[#FFFFFF] border border-[#E5E1D5] hover:border-[#123B2F] text-[#575E55] hover:text-[#123B2F] transition-colors cursor-pointer shadow-xs"
-                title="Copy email to clipboard"
-                aria-label="Copy email"
+                className="p-2.5 rounded-sm bg-[#F5F0E9] border border-[#D8CBC2] hover:border-[#112250] text-[#3C5070] hover:text-[#112250] transition-colors cursor-pointer"
+                title="Copy email address"
+                aria-label="Copy email address"
               >
-                {copiedEmail ? <Check className="w-4 h-4 text-[#175C46]" /> : <Copy className="w-4 h-4" />}
+                {copiedEmail ? <Check className="w-4 h-4 text-[#112250]" /> : <Copy className="w-4 h-4" />}
               </button>
             </div>
 
-            {/* Network Channels */}
+            {/* Social Profiles */}
             <div className="space-y-2.5">
               <a
                 href={PERSONAL_INFO.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#FFFFFF] hover:bg-[#F0EEE6] text-[#242923] border border-[#E5E1D5] font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-2xs"
+                className="w-full flex items-center justify-between p-3.5 rounded-sm bg-white/75 hover:bg-white text-[#112250] border border-[#D8CBC2] hover:border-[#112250] font-label font-semibold text-xs uppercase tracking-[0.12em] transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <Linkedin className="w-4 h-4 text-[#0A66C2]" />
-                  <span>Connect on LinkedIn</span>
+                  <Linkedin className="w-4 h-4 text-[#3C5070]" />
+                  <span>LinkedIn</span>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[#8A9287]" />
+                <ArrowUpRight className="w-4 h-4 text-[#3C5070]" />
               </a>
 
               <a
                 href={PERSONAL_INFO.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#FFFFFF] hover:bg-[#F0EEE6] text-[#242923] border border-[#E5E1D5] font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-2xs"
+                className="w-full flex items-center justify-between p-3.5 rounded-sm bg-white/75 hover:bg-white text-[#112250] border border-[#D8CBC2] hover:border-[#112250] font-label font-semibold text-xs uppercase tracking-[0.12em] transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <Github className="w-4 h-4 text-[#123B2F]" />
-                  <span>Explore GitHub Profile</span>
+                  <Github className="w-4 h-4 text-[#112250]" />
+                  <span>GitHub</span>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[#8A9287]" />
+                <ArrowUpRight className="w-4 h-4 text-[#3C5070]" />
               </a>
-            </div>
-
-            {/* Availability Status Badge */}
-            <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E5E1D5] flex items-center gap-3 text-xs font-mono text-[#242923]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#175C46] animate-pulse" />
-              <div>
-                <p className="font-bold text-[#123B2F]">Available for Opportunities</p>
-                <p className="text-[#575E55] text-[11px]">{PERSONAL_INFO.collegeShort} (II Year) · Internships & Projects</p>
-              </div>
             </div>
           </div>
 
           {/* Right Column: Direct Message Composer (Col 7) */}
-          <div className="lg:col-span-7 reveal delay-200">
-            <div className="p-7 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#E5E1D5] shadow-xl relative">
-              {/* Refined Header - Direct Inquiry Badge */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-[#E5E1D5]">
+          <div className="lg:col-span-7 reveal delay-150">
+            <div className="p-6 sm:p-8 rounded-sm bg-white/85 border border-[#D8CBC2]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-[#D8CBC2]">
                 <div className="flex items-center gap-2.5">
-                  <MessageSquare className="w-5 h-5 text-[#C6A15B]" />
-                  <h3 className="text-lg font-bold text-[#123B2F] font-serif">
-                    Direct Inquiry Composer
+                  <MessageSquare className="w-4 h-4 text-[#112250]" />
+                  <h3 className="text-xl font-semibold text-[#112250] font-serif">
+                    Direct Inquiry
                   </h3>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F0EEE6] border border-[#E5E1D5] text-xs font-mono font-semibold text-[#123B2F]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#175C46]" />
-                  <span>Direct Channel</span>
-                </div>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#F5F0E9] border border-[#D8CBC2] text-[11px] font-label font-medium text-[#3C5070]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#112250]" />
+                  <span>Compose Email</span>
+                </span>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-mono text-[#575E55] mb-1.5 uppercase font-semibold">
-                    Your Name / Organization
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-[11px] font-label text-[#3C5070] mb-1.5 uppercase tracking-[0.14em] font-semibold"
+                  >
+                    Name or Organization
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
-                    placeholder="e.g. Alex Chen / Technical Recruiter"
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF9F5] border border-[#E5E1D5] text-[#242923] text-sm focus:outline-none focus:border-[#123B2F] placeholder-[#8A9287]"
+                    placeholder="e.g. Hiring Manager / Engineering Lead"
+                    className="w-full px-4 py-3 rounded-sm bg-[#F5F0E9] border border-[#D8CBC2] text-[#112250] text-sm focus:outline-none focus:border-[#112250] placeholder-[#3C5070]/50"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono text-[#575E55] mb-1.5 uppercase font-semibold">
-                    Subject / Discussion Topic
+                  <label
+                    htmlFor="contact-subject"
+                    className="block text-[11px] font-label text-[#3C5070] mb-1.5 uppercase tracking-[0.14em] font-semibold"
+                  >
+                    Subject
                   </label>
                   <input
+                    id="contact-subject"
                     type="text"
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    placeholder="e.g. Software Internship Opportunity / KVN Tea Powder Project"
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF9F5] border border-[#E5E1D5] text-[#242923] text-sm focus:outline-none focus:border-[#123B2F] placeholder-[#8A9287]"
+                    placeholder="e.g. Internship Inquiry / Project Discussion"
+                    className="w-full px-4 py-3 rounded-sm bg-[#F5F0E9] border border-[#D8CBC2] text-[#112250] text-sm focus:outline-none focus:border-[#112250] placeholder-[#3C5070]/50"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono text-[#575E55] mb-1.5 uppercase font-semibold">
-                    Message Details
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-[11px] font-label text-[#3C5070] mb-1.5 uppercase tracking-[0.14em] font-semibold"
+                  >
+                    Message
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share role requirements, project collaboration concepts, or queries..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF9F5] border border-[#E5E1D5] text-[#242923] text-sm focus:outline-none focus:border-[#123B2F] placeholder-[#8A9287] resize-none"
+                    placeholder="Share details regarding an internship, role, or project collaboration..."
+                    className="w-full px-4 py-3 rounded-sm bg-[#F5F0E9] border border-[#D8CBC2] text-[#112250] text-sm focus:outline-none focus:border-[#112250] placeholder-[#3C5070]/50 resize-none"
                   />
                 </div>
 
                 <div className="pt-3 flex flex-col sm:flex-row items-center gap-3">
                   <a
                     href={mailtoUrl}
-                    className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#123B2F] hover:bg-[#175C46] text-[#FAF9F5] text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
+                    className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-[#112250] hover:bg-[#3C5070] text-[#F5F0E9] text-xs font-label font-semibold uppercase tracking-[0.14em] transition-colors"
                   >
-                    <Send className="w-4 h-4 text-[#C6A15B]" />
-                    <span>Send via Email Client</span>
+                    <Send className="w-3.5 h-3.5 text-[#E0C68F]" />
+                    <span>Open Email Client</span>
                   </a>
 
                   <a
                     href={gmailWebUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#F0EEE6] hover:bg-[#E5E1D5] text-[#123B2F] border border-[#E5E1D5] text-xs font-bold uppercase tracking-wider transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-sm bg-[#D8CBC2]/35 hover:bg-[#D8CBC2]/60 text-[#112250] border border-[#D8CBC2] text-xs font-label font-semibold uppercase tracking-[0.14em] transition-colors"
                   >
-                    <span>Open in Gmail Web</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#C6A15B]" />
+                    <span>Compose in Gmail</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>

@@ -4,7 +4,6 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { AmbientBackground } from './components/AmbientBackground';
 import { CustomLiquidCursor } from './components/CustomLiquidCursor';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -20,7 +19,7 @@ import { Footer } from './components/Footer';
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
 
-  // Zero-cost IntersectionObserver for active section tracking
+  // Track active section via IntersectionObserver (zero scroll layout thrashing)
   useEffect(() => {
     const sections = ['home', 'about', 'projects', 'civicai', 'skills', 'journey', 'contact'];
 
@@ -46,7 +45,7 @@ export default function App() {
     return () => sectionObserver.disconnect();
   }, []);
 
-  // Scroll reveal observer: progressively unveils elements as user scrolls
+  // Progressive scroll reveal via IntersectionObserver
   useEffect(() => {
     const revealElements = document.querySelectorAll('.reveal');
 
@@ -60,8 +59,8 @@ export default function App() {
         });
       },
       {
-        rootMargin: '0px 0px -40px 0px',
-        threshold: 0.08,
+        rootMargin: '0px 0px -36px 0px',
+        threshold: 0.06,
       }
     );
 
@@ -71,20 +70,14 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#FAF9F5] text-[#242923] selection:bg-[#123B2F] selection:text-[#FAF9F5]">
-      {/* 
-        High-Performance Ambient Architectural Canvas
-        Features organic champagne & forest floating silk orbs with 0% CPU overhead
-      */}
-      <AmbientBackground />
-
-      {/* Precision Micro Cursor (Desktop mouse only) */}
+    <div className="relative min-h-screen bg-[#F5F0E9] text-[#112250] selection:bg-[#112250] selection:text-[#F5F0E9]">
+      {/* Precision Desktop Pointer Indicator */}
       <CustomLiquidCursor />
 
-      {/* Navigation Bar with Reading Progress */}
+      {/* Top Navigation */}
       <Navbar activeSection={activeSection} />
 
-      {/* Main Sections */}
+      {/* Page Sections */}
       <main className="relative z-10">
         <Hero />
         <About />
@@ -96,7 +89,7 @@ export default function App() {
         <ContactSection />
       </main>
 
-      {/* Editorial Footer */}
+      {/* Footer */}
       <Footer />
     </div>
   );
