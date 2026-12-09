@@ -1,10 +1,12 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
+:root {
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-label: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-label: "DM Sans", system-ui, sans-serif;
 
   /* Midnight Blue Luxury Palette */
   --color-midnight: #080F20;
