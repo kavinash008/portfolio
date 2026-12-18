@@ -89,7 +89,7 @@ export const CustomLiquidCursor: React.FC = () => {
     <div
       ref={dotRef}
       aria-hidden="true"
-      className="fixed top-0 left-0 pointer-events-none z-[100] w-2.5 h-2.5 rounded-full border border-[#C6A15B] bg-[#243F75]/45 opacity-0 transition-opacity duration-200 hidden md:block"
+      className="fixed top-0 left-0 pointer-events-none z-[100] w-2.5 h-2.5 rounded-full border border-[var(--fg)] bg-[var(--accent)]/40 opacity-0 transition-opacity duration-200 hidden md:block"
       style={{ willChange: 'transform' }}
     />
   );

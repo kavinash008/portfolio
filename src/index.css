@@ -3,118 +3,194 @@
 @tailwind utilities;
 
 :root {
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
-  --font-label: "DM Sans", system-ui, sans-serif;
+  --font: 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Midnight Blue Luxury Palette */
-  --color-midnight: #080F20;
-  --color-royal: #101F46;
-  --color-sapphire: #243F75;
-  --color-silver: #AEBBCB;
-  --color-champagne: #C6A15B;
-  --color-mist: #526985;
+  /* Light Mode Tokens (Reference /home Palette) */
+  --bg: #E8E4E0;
+  --fg: #1A1818;
+  --fg-soft: rgba(26, 24, 24, 0.52);
+  --surface: #DED8D4;
+  --surface-2: #D3CBC8;
+  --panel: #F0ECE9;
+  --card: #F3F0EC;
+  --card-line: rgba(26, 24, 24, 0.08);
+  --line: #D5CDCA;
+  --muted: #857878;
+  --accent: #6B5C5C;
+  --btn-bg: #1A1818;
+  --btn-fg: #E8E4E0;
+  --hero-grad: radial-gradient(120% 90% at 62% 30%, #EEEAE6 0%, #E8E4E0 48%, #D8CDCA 100%);
+  --story-bg: #EAE6E2;
+  --story-dot: rgba(26, 24, 24, 0.06);
+
+  /* Door Wall Tokens (Light) */
+  --wall: #DAD4CF;
+  --wall-hi: #E4DFDB;
+  --casing: #F2EFEC;
+  --base: #EAE6E2;
+  --door-1: #22304a;
+  --door-2: #4a3540;
+  --door-3: #2c4248;
+  --door-4: #7a8670;
+  --door-5: #a4552c;
+
+  /* Footer */
+  --sf-bg: #1A1818;
+  --sf-fg: #E8E4E0;
+  --sf-acc: #C4B0B0;
+}
+
+html[data-mode="dark"] {
+  --bg: #1A1818;
+  --fg: #E8E4E0;
+  --fg-soft: rgba(232, 228, 224, 0.54);
+  --surface: #252121;
+  --surface-2: #302A2A;
+  --panel: #221F1F;
+  --card: #232020;
+  --card-line: rgba(232, 228, 224, 0.08);
+  --line: rgba(196, 176, 176, 0.16);
+  --muted: #A89B9B;
+  --accent: #D9C6C6;
+  --btn-bg: #E8E4E0;
+  --btn-fg: #1A1818;
+  --hero-grad: radial-gradient(120% 90% at 62% 30%, #2A2525 0%, #1F1C1C 48%, #141212 100%);
+  --story-bg: #171515;
+  --story-dot: rgba(232, 228, 224, 0.055);
+
+  /* Door Wall Tokens (Dark) */
+  --wall: #1F1C1C;
+  --wall-hi: #262222;
+  --casing: #3A3434;
+  --base: #2F2A2A;
+  --door-1: #1c2840;
+  --door-2: #3f2d37;
+  --door-3: #23353a;
+  --door-4: #66705d;
+  --door-5: #8c4826;
+
+  /* Footer */
+  --sf-bg: #0F0E0E;
+  --sf-fg: #E8E4E0;
+  --sf-acc: #C4B0B0;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--fg);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    font-family: var(--font-sans);
-    background-color: #080F20;
-    color: #E8EDF4;
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--fg);
     overflow-x: hidden;
-    line-height: 1.65;
+    line-height: 1.6;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
-  h1, h2, h3, h4, .font-serif, .font-display {
-    font-family: var(--font-serif);
-    text-wrap: balance;
-    letter-spacing: -0.02em;
-  }
-
-  .font-label {
-    font-family: var(--font-label);
+  h1, h2, h3, h4 {
+    font-family: var(--font);
+    letter-spacing: -0.025em;
   }
 }
 
-/* Reusable horizontal scrollbar hiding utility (preserves touch scroll) */
+.hero-surface {
+  background: var(--hero-grad);
+}
+
+.story-surface {
+  background-color: var(--story-bg);
+  background-image: radial-gradient(var(--story-dot) 1px, transparent 1.4px);
+  background-size: 1.6rem 1.6rem;
+}
+
+/* Vertically fluted / reeded door leaf */
+.door-fluted {
+  background-image:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 32%, rgba(0, 0, 0, 0.22) 100%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 3px, rgba(0, 0, 0, 0.08) 3px, rgba(0, 0, 0, 0.08) 6px);
+}
+
+/* Brushed brass nameplate */
+.brass-plate {
+  background: linear-gradient(135deg, #E5CC8A 0%, #C6A15B 50%, #9E7B3B 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Reusable horizontal scrollbar hiding */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
-
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
 
-/* Editorial Scroll Reveal Transitions (transform + opacity only) */
+/* Smooth Scroll Reveal */
 .reveal {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 .reveal.is-revealed {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
 
-/* Subtle Portrait Mask Reveal */
-.portrait-reveal {
-  opacity: 0;
-  clip-path: inset(6% 0 0 0);
-  transform: translate3d(0, 14px, 0);
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-              clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+/* 3D Perspective & Card Flip */
+.perspective-1200 {
+  perspective: 1200px;
+}
+.perspective-1900 {
+  perspective: 1900px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
 }
 
-.portrait-reveal.is-revealed {
-  opacity: 1;
-  clip-path: inset(0 0 0 0);
-  transform: translate3d(0, 0, 0);
+/* Sticky Card-Deck Stack (Reference /web-developer/) */
+.deck-card {
+  position: sticky;
+  top: calc(76px + var(--deck-idx, 0) * 14px);
+  transform-origin: 50% 0;
+  transition: transform 0.25s ease-out, filter 0.25s ease-out;
 }
 
-/* Controlled stagger delays */
-.delay-75 { transition-delay: 75ms; }
-.delay-150 { transition-delay: 150ms; }
-.delay-225 { transition-delay: 225ms; }
-.delay-300 { transition-delay: 300ms; }
-
-/* Static Midnight Silk Fallback for Reduced Motion / No-WebGL */
-.silk-fallback {
-  background:
-    radial-gradient(ellipse 80% 60% at 75% 20%, rgba(36, 63, 117, 0.45) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 50% at 20% 80%, rgba(198, 161, 91, 0.08) 0%, transparent 60%),
-    linear-gradient(145deg, #080F20 0%, #101F46 52%, #0B1530 100%);
+@media (max-width: 899px) {
+  .deck-card {
+    top: calc(68px + var(--deck-idx, 0) * 10px);
+  }
 }
 
-/* Refined Dark Scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #080F20;
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #243F75;
+  background: var(--muted);
   border-radius: 3px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #C6A15B;
-}
 
-/* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -124,10 +200,8 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal,
-  .portrait-reveal {
+  .reveal {
     opacity: 1 !important;
     transform: none !important;
-    clip-path: none !important;
   }
 }

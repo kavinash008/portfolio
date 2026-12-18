@@ -1,25 +1,37 @@
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, Phone, Menu, X, ArrowUpRight } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { Menu, X, ArrowUpRight, Sun, Moon } from 'lucide-react';
+import { DISCIPLINE_DOORS, DisciplineDoor } from '../data/portfolioData';
+import { IndianLocalTime } from './IndianLocalTime';
 
 interface NavbarProps {
   activeSection: string;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
+  onEnterDoor: (door: DisciplineDoor) => void;
+  onExitRoom: () => void;
+  inRoom: boolean;
+  onStartEnquiry: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  activeSection,
+  theme,
+  onToggleTheme,
+  onEnterDoor,
+  onExitRoom,
+  inRoom,
+  onStartEnquiry,
+}) => {
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [pulling, setPulling] = useState(false);
 
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const winScroll = window.scrollY;
-          const height = document.documentElement.scrollHeight - window.innerHeight;
-          setScrollProgress(height > 0 ? winScroll / height : 0);
-          setScrolled(winScroll > 24);
+          setScrolled(window.scrollY > 40);
           ticking = false;
         });
         ticking = true;
@@ -49,238 +61,265 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
     };
   }, [mobileMenuOpen]);
 
-  const navLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'About', href: '#about' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'CivicAI', href: '#civicai' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Journey', href: '#journey' },
-    { label: 'Contact', href: '#contact' },
-  ];
+  const handlePullCord = () => {
+    setPulling(true);
+    onToggleTheme();
+    setTimeout(() => setPulling(false), 260);
+  };
 
-  const handleNavLinkClick = () => {
+  const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
+    if (inRoom) {
+      onExitRoom();
+      setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
     <>
-      {/* Subtle Champagne Reading Progress Line */}
-      <div
-        className="fixed top-0 left-0 right-0 h-[2px] bg-[#C6A15B] z-[60] origin-left transition-transform duration-75 ease-out"
-        style={{ transform: `scaleX(${scrollProgress})` }}
-        aria-hidden="true"
-      />
-
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${
-          scrolled
-            ? 'bg-[#080F20]/94 border-b border-[#243F75]/60'
-            : 'bg-transparent border-b border-[#AEBBCB]/10'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
-          {/* Brand Monogram */}
-          <a
-            href="#home"
-            className="group flex items-center gap-3 transition-opacity hover:opacity-90"
-            aria-label="Kavinash K Home"
-          >
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-[#101F46] text-[#C6A15B] text-xs font-label font-bold tracking-wider border border-[#C6A15B]/45 group-hover:border-[#C6A15B] transition-colors">
-              K.
-            </span>
-            <div className="flex flex-col text-left">
-              <span className="font-serif tracking-tight text-lg font-semibold leading-none text-[#E8EDF4]">
-                Kavinash K
-              </span>
-              <span className="text-[10px] font-label uppercase tracking-[0.16em] mt-1 text-[#AEBBCB]">
-                B.E. CSE · {PERSONAL_INFO.collegeShort}
-              </span>
-            </div>
-          </a>
-
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-[11px] font-label font-semibold tracking-[0.18em] uppercase">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
-              return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className={`relative py-2 transition-colors duration-200 ${
-                    isActive
-                      ? 'text-[#C6A15B]'
-                      : 'text-[#AEBBCB] hover:text-[#E8EDF4]'
-                  }`}
+      <header className="fixed top-0 left-0 right-0 z-40 pointer-events-none">
+        <div className="max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-14 h-[72px] flex items-center justify-between gap-4">
+          {/* Left: Inline Nav at Top, Collapses to MENU Pill on Scroll or Mobile */}
+          <div className="pointer-events-auto flex items-center">
+            {!scrolled && !inRoom ? (
+              <nav
+                aria-label="Primary"
+                className="hidden lg:flex items-center gap-6 text-[13px] font-medium"
+              >
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('home')}
+                  className="transition-opacity hover:opacity-100 cursor-pointer"
+                  style={{
+                    color: activeSection === 'home' ? 'var(--fg)' : 'var(--muted)',
+                  }}
                 >
-                  {link.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#C6A15B]" />
-                  )}
-                </a>
-              );
-            })}
-          </nav>
+                  Home
+                </button>
+                {DISCIPLINE_DOORS.slice(0, 4).map((door) => (
+                  <button
+                    key={door.id}
+                    type="button"
+                    onClick={() => onEnterDoor(door)}
+                    className="transition-colors hover:opacity-100 cursor-pointer"
+                    style={{ color: 'var(--muted)' }}
+                  >
+                    {door.title}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('journey')}
+                  className="transition-colors cursor-pointer"
+                  style={{
+                    color: activeSection === 'journey' ? 'var(--fg)' : 'var(--muted)',
+                  }}
+                >
+                  My story
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('contact')}
+                  className="transition-colors cursor-pointer"
+                  style={{
+                    color: activeSection === 'contact' ? 'var(--fg)' : 'var(--muted)',
+                  }}
+                >
+                  Contact
+                </button>
+              </nav>
+            ) : null}
 
-          {/* Desktop Actions */}
-          <div className="hidden sm:flex items-center gap-3">
-            <div className="flex items-center gap-1 pr-3 mr-1 border-r border-[#526985]/40 text-[#AEBBCB]">
-              <a
-                href={PERSONAL_INFO.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub Profile"
-                className="p-2 rounded-sm hover:text-[#C6A15B] hover:bg-[#101F46] transition-colors"
-              >
-                <Github className="w-4 h-4" />
-              </a>
-              <a
-                href={PERSONAL_INFO.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn Profile"
-                className="p-2 rounded-sm hover:text-[#C6A15B] hover:bg-[#101F46] transition-colors"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href={`mailto:${PERSONAL_INFO.email}`}
-                aria-label="Send Email"
-                className="p-2 rounded-sm hover:text-[#C6A15B] hover:bg-[#101F46] transition-colors"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
-            </div>
-
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 px-4 py-2 text-[11px] font-label font-semibold uppercase tracking-[0.14em] rounded-sm bg-[#243F75] hover:bg-[#101F46] text-[#E8EDF4] border border-[#C6A15B]/45 transition-colors duration-200"
+            {/* Compact MENU Pill (Visible on Mobile, or on Desktop when Scrolled / inside Room) */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open menu"
+              className={`${
+                scrolled || inRoom ? 'inline-flex' : 'inline-flex lg:hidden'
+              } items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold uppercase tracking-[0.14em] shadow-sm transition-colors cursor-pointer`}
+              style={{
+                backgroundColor: 'var(--panel)',
+                borderColor: 'var(--line)',
+                color: 'var(--fg)',
+              }}
             >
-              <span>Contact</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#C6A15B]" />
-            </a>
+              <Menu className="w-3.5 h-3.5" />
+              <span>Menu</span>
+            </button>
           </div>
 
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            className="lg:hidden p-2 rounded-sm text-[#E8EDF4] hover:bg-[#101F46] transition-colors"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Right: Local Time Pill + Hanging Pull-Cord Theme Switch */}
+          <div className="pointer-events-auto flex items-center gap-3 pr-6 sm:pr-8">
+            <div
+              className="hidden sm:inline-flex items-center px-4 py-2 rounded-full border shadow-sm"
+              style={{
+                backgroundColor: 'var(--panel)',
+                borderColor: 'var(--line)',
+              }}
+            >
+              <IndianLocalTime />
+            </div>
+
+            {/* Accessible Theme Switch Button on Mobile */}
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              role="switch"
+              aria-checked={theme === 'dark'}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="sm:hidden p-2 rounded-full border cursor-pointer"
+              style={{
+                backgroundColor: 'var(--panel)',
+                borderColor: 'var(--line)',
+                color: 'var(--fg)',
+              }}
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
+
+        {/* Hanging Braided Pull-Cord Switch (Desktop/Tablet Right Edge, matching reference) */}
+        <button
+          type="button"
+          onClick={handlePullCord}
+          role="switch"
+          aria-checked={theme === 'dark'}
+          aria-label={theme === 'dark' ? 'Light mode (pull the cord)' : 'Dark mode (pull the cord)'}
+          title={theme === 'dark' ? 'Pull cord for Light mode' : 'Pull cord for Dark mode'}
+          className="hidden sm:flex fixed top-0 right-4 lg:right-7 z-50 flex-col items-center pointer-events-auto cursor-pointer group focus:outline-none"
+        >
+          {/* Braided Cord */}
+          <span
+            className="w-[3px] transition-all duration-200 rounded-b-full"
+            style={{
+              height: pulling ? '98px' : '82px',
+              background:
+                'repeating-linear-gradient(45deg, #C7BAAC 0px, #C7BAAC 2px, #8A7D70 2px, #8A7D70 4px)',
+            }}
+          />
+          {/* Wooden / Brass Pull Knob */}
+          <span
+            className="w-4 h-6 rounded-full shadow-md border transition-transform duration-200 group-hover:scale-105"
+            style={{
+              background:
+                theme === 'dark'
+                  ? 'radial-gradient(circle at 35% 30%, #E5CC8A 0%, #9E7B3B 70%, #5C461E 100%)'
+                  : 'radial-gradient(circle at 35% 30%, #9C6E49 0%, #5A3820 75%, #2D1A0E 100%)',
+              borderColor: 'rgba(0,0,0,0.25)',
+            }}
+          />
+        </button>
       </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Full-Screen Dark Editorial Menu Overlay (Reference /home Drawer) */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            className="fixed inset-0 bg-[#080F20]/80 transition-opacity"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-hidden="true"
-          />
-
-          <div className="fixed inset-y-0 right-0 w-full max-w-sm bg-[#080F20] border-l border-[#243F75] shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
-            <div>
-              <div className="flex items-center justify-between pb-5 border-b border-[#243F75]/60">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-sm bg-[#101F46] text-[#C6A15B] text-xs font-label font-bold flex items-center justify-center border border-[#C6A15B]/45">
-                    K.
-                  </span>
-                  <div className="text-left">
-                    <span className="font-serif font-semibold text-base text-[#E8EDF4] block leading-tight">
-                      Kavinash K
-                    </span>
-                    <span className="text-[10px] font-label uppercase tracking-wider text-[#AEBBCB]">
-                      {PERSONAL_INFO.collegeShort} · {PERSONAL_INFO.year}
-                    </span>
-                  </div>
-                </div>
-                <button
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-label="Close menu"
-                  className="p-2 rounded-sm text-[#AEBBCB] hover:text-[#E8EDF4] hover:bg-[#101F46] transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              <nav className="mt-6 flex flex-col gap-1.5">
-                {navLinks.map((link) => {
-                  const isActive = activeSection === link.href.substring(1);
-                  return (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      onClick={handleNavLinkClick}
-                      className={`px-4 py-3 rounded-sm text-xs font-label font-semibold uppercase tracking-[0.16em] transition-colors flex items-center justify-between ${
-                        isActive
-                          ? 'bg-[#101F46] text-[#C6A15B] border border-[#243F75]'
-                          : 'text-[#AEBBCB] hover:text-[#E8EDF4] hover:bg-[#101F46]/60'
-                      }`}
-                    >
-                      <span>{link.label}</span>
-                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#C6A15B]" />}
-                    </a>
-                  );
-                })}
-              </nav>
-            </div>
-
-            <div className="pt-6 border-t border-[#243F75]/60 space-y-4">
-              <div className="flex items-center justify-between px-3.5 py-2.5 rounded-sm bg-[#101F46] border border-[#243F75] text-xs font-label">
-                <span className="text-[#AEBBCB]">Phone</span>
-                <a href={PERSONAL_INFO.phoneTel} className="font-semibold text-[#E8EDF4]">
-                  {PERSONAL_INFO.phone}
-                </a>
-              </div>
-
-              <a
-                href="#contact"
-                onClick={handleNavLinkClick}
-                className="w-full flex items-center justify-center gap-2 px-5 py-3.5 text-xs font-label font-semibold uppercase tracking-[0.16em] text-[#080F20] bg-[#C6A15B] hover:bg-[#E8EDF4] rounded-sm transition-colors"
+        <div
+          className="fixed inset-0 z-50 bg-[#1A1818] text-[#E8E4E0] flex flex-col justify-between p-6 sm:p-10 overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+        >
+          {/* Top Bar */}
+          <div className="flex items-center justify-between">
+            <span className="text-lg font-semibold tracking-tight">
+              ✦ Kavinash K
+            </span>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 text-xs font-medium hover:bg-white/10 transition-colors cursor-pointer"
               >
-                <span>Get in Touch</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-
-              <div className="flex items-center justify-center gap-4 text-[#AEBBCB] pt-1">
-                <a
-                  href={PERSONAL_INFO.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="p-2 hover:text-[#C6A15B]"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
-                <a
-                  href={PERSONAL_INFO.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="p-2 hover:text-[#C6A15B]"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-                <a
-                  href={PERSONAL_INFO.phoneTel}
-                  aria-label="Phone"
-                  className="p-2 hover:text-[#C6A15B]"
-                >
-                  <Phone className="w-4 h-4" />
-                </a>
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  aria-label="Email"
-                  className="p-2 hover:text-[#C6A15B]"
-                >
-                  <Mail className="w-4 h-4" />
-                </a>
-              </div>
+                {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+                <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close menu"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E8E4E0] text-[#1A1818] text-xs font-semibold uppercase tracking-wider cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>Close</span>
+              </button>
             </div>
+          </div>
+
+          {/* Numbered Navigation Links */}
+          <nav className="my-auto py-8 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3 max-w-5xl">
+            <button
+              type="button"
+              onClick={() => scrollToSection('home')}
+              className="text-left py-2 flex items-baseline gap-4 group cursor-pointer"
+            >
+              <span className="text-xs text-[#857878]">01</span>
+              <span className="text-3xl sm:text-5xl font-semibold group-hover:translate-x-2 transition-transform">
+                Home
+              </span>
+            </button>
+
+            {DISCIPLINE_DOORS.map((door, i) => (
+              <button
+                key={door.id}
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onEnterDoor(door);
+                }}
+                className="text-left py-2 flex items-baseline gap-4 group cursor-pointer"
+              >
+                <span className="text-xs text-[#857878]">0{i + 2}</span>
+                <span className="text-3xl sm:text-5xl font-semibold group-hover:translate-x-2 transition-transform">
+                  {door.title}
+                </span>
+              </button>
+            ))}
+
+            <button
+              type="button"
+              onClick={() => scrollToSection('journey')}
+              className="text-left py-2 flex items-baseline gap-4 group cursor-pointer"
+            >
+              <span className="text-xs text-[#857878]">07</span>
+              <span className="text-3xl sm:text-5xl font-semibold group-hover:translate-x-2 transition-transform">
+                My story
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection('contact')}
+              className="text-left py-2 flex items-baseline gap-4 group cursor-pointer"
+            >
+              <span className="text-xs text-[#857878]">08</span>
+              <span className="text-3xl sm:text-5xl font-semibold group-hover:translate-x-2 transition-transform">
+                Contact
+              </span>
+            </button>
+          </nav>
+
+          {/* Bottom Bar */}
+          <div className="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="text-xs text-[#A89B9B] uppercase tracking-wider">
+              <IndianLocalTime />
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onStartEnquiry();
+              }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E8E4E0] text-[#1A1818] text-xs font-semibold uppercase tracking-wider cursor-pointer"
+            >
+              <span>Let&rsquo;s Collaborate</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
       )}
