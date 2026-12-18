@@ -55,8 +55,8 @@ export interface JourneyMilestone {
 }
 
 export const RESUME_CONFIG = {
-  fileName: 'Kavinash_K_Resume.pdf',
-  path: '/Kavinash_K_Resume.pdf',
+  fileName: 'KAVINASH_K_RESUME.pdf',
+  path: '/assets/KAVINASH%20K%20RESUME.pdf',
   isAvailable: true,
   lastUpdated: 'November 2026',
 };

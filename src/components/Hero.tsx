@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowDown, ArrowRight, FileText } from 'lucide-react';
+import { ArrowDown, ArrowRight, Download, Eye } from 'lucide-react';
 import { PERSONAL_INFO, RESUME_CONFIG, AVAILABILITY_CONFIG } from '../data/portfolioData';
 import { ProfilePhoto } from './ProfilePhoto';
 import { IndianLocalTime } from './IndianLocalTime';
@@ -140,20 +140,35 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAbilityCard, onStartEnquiry })
             </a>
 
             {RESUME_CONFIG.isAvailable && (
-              <a
-                href={RESUME_CONFIG.path}
-                target="_blank"
-                rel="noopener noreferrer"
-                download={RESUME_CONFIG.fileName}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border text-sm font-medium transition-colors"
-                style={{
-                  borderColor: 'var(--line)',
-                  color: 'var(--muted)',
-                }}
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span>Resume</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={RESUME_CONFIG.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border text-sm font-medium transition-colors hover:opacity-80"
+                  style={{
+                    borderColor: 'var(--line)',
+                    backgroundColor: 'var(--panel)',
+                    color: 'var(--fg)',
+                  }}
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>View Resume</span>
+                </a>
+
+                <a
+                  href={RESUME_CONFIG.path}
+                  download={RESUME_CONFIG.fileName}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border text-sm font-medium transition-colors hover:opacity-80"
+                  style={{
+                    borderColor: 'var(--line)',
+                    color: 'var(--muted)',
+                  }}
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Resume</span>
+                </a>
+              </div>
             )}
           </div>
         </div>

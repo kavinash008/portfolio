@@ -14,6 +14,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { GitHubSection } from './components/GitHubSection';
 import { JourneySection } from './components/JourneySection';
 import { About } from './components/About';
+import { ResumeSection } from './components/ResumeSection';
 import { OrynexSection } from './components/OrynexSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -73,7 +74,7 @@ export default function App() {
   // Track active section via IntersectionObserver (zero scroll layout thrashing)
   useEffect(() => {
     if (activeRoom) return;
-    const sections = ['home', 'disciplines', 'projects', 'journey', 'about', 'orynex', 'contact'];
+    const sections = ['home', 'disciplines', 'projects', 'journey', 'about', 'resume', 'orynex', 'contact'];
 
     const sectionObserver = new IntersectionObserver(
       (entries) => {
@@ -160,6 +161,7 @@ export default function App() {
             <GitHubSection />
             <JourneySection />
             <About />
+            <ResumeSection />
             <OrynexSection onStartEnquiry={(scope) => handleStartEnquiry(scope)} />
             <ContactSection onStartEnquiry={() => handleStartEnquiry()} />
           </>
