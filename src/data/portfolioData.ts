@@ -225,8 +225,8 @@ export const PROJECTS_DATA: Project[] = [
     techTags: ['AI Integration', 'Voice Interaction', 'Geolocation', 'Multilingual UI', 'Mobile App'],
     status: 'Prototype',
     githubUrl: 'https://github.com/kavinash008',
-    thumbnailUrl: '/assets/projects/civic-ai.jpg',
-    thumbnailAlt: 'Civic AI poster and application concept',
+    thumbnailUrl: '/assets/projects/civic-ai-cover.png.png',
+    thumbnailAlt: 'CIVIC AI — AI-powered civic issue reporting cover',
     highlights: [
       'AI-assisted civic reporting and urgency triage',
       'Voice interaction for accessible complaint submission',
@@ -258,6 +258,8 @@ export const PROJECTS_DATA: Project[] = [
     techTags: ['Android', 'Capacitor', 'React', 'Native Sensors', 'Activity Analytics'],
     status: 'In Progress',
     githubUrl: 'https://github.com/kavinash008',
+    thumbnailUrl: '/assets/projects/fitpulse-cover.png.png',
+    thumbnailAlt: 'FITPULSE fitness tracking application cover',
     highlights: [
       'Step tracking and distance calculation using native sensors',
       'Workout session logging and daily progress tracking',
@@ -288,8 +290,8 @@ export const PROJECTS_DATA: Project[] = [
     techTags: ['Gemini API', 'ElevenLabs', 'Knowledge Base', 'Business Automation', 'Enquiry System'],
     status: 'Prototype',
     githubUrl: 'https://github.com/kavinash008',
-    thumbnailUrl: '/assets/projects/orynex-preview.png',
-    thumbnailAlt: 'ORYNEX digital solutions and AI virtual receptionist preview',
+    thumbnailUrl: '/assets/projects/orynex-cover.png.png',
+    thumbnailAlt: 'ORYNEX AI virtual receptionist and digital solutions cover',
     highlights: [
       'AI voice receptionist with natural conversational flow',
       'ElevenLabs voice synthesis and Gemini reasoning integration',
@@ -322,8 +324,8 @@ export const PROJECTS_DATA: Project[] = [
     githubRepo: 'KVN-tea-powder',
     githubUrl: 'https://github.com/kavinash008/KVN-tea-powder',
     liveDemoUrl: 'https://kvnteapowder.vercel.app/',
-    thumbnailUrl: '/assets/projects/kvn-tea-powder.jpg',
-    thumbnailAlt: 'KVN Tea Powder product presentation',
+    thumbnailUrl: '/assets/projects/kvn-tea-powder-cover.png.png',
+    thumbnailAlt: 'KVN Tea Powder authentic tea e-commerce cover',
     highlights: [
       'Clean product presentation with package weight options',
       'Dedicated admin dashboard for daily operations',
@@ -355,6 +357,8 @@ export const PROJECTS_DATA: Project[] = [
     status: 'Completed',
     githubRepo: 'Tution-attendance-app',
     githubUrl: 'https://github.com/kavinash008/Tution-attendance-app',
+    thumbnailUrl: '/assets/projects/laia-foundation-cover.png.png',
+    thumbnailAlt: 'LAIA Foundation multi-centre attendance management cover',
     highlights: [
       'Firebase integration for real-time attendance records',
       'Multi-centre attendance tracking across batches',
@@ -386,6 +390,8 @@ export const PROJECTS_DATA: Project[] = [
     status: 'Completed',
     githubUrl: 'https://github.com/kavinash008',
     liveDemoUrl: 'https://urbanairquality.vercel.app',
+    thumbnailUrl: '/assets/projects/urban-air-quality-cover.png.png',
+    thumbnailAlt: 'Urban Air Quality Assistant environmental intelligence cover',
     highlights: [
       'Live deployed web application on Vercel',
       'Clear presentation of air quality levels and guidance',

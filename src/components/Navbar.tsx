@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowUpRight, Sun, Moon } from 'lucide-react';
 import { DISCIPLINE_DOORS, DisciplineDoor } from '../data/portfolioData';
 import { IndianLocalTime } from './IndianLocalTime';
@@ -25,6 +25,29 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pulling, setPulling] = useState(false);
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0,
+  });
+  const navRef = useRef<HTMLElement>(null);
+
+  const handleNavItemHover = (e: React.MouseEvent<HTMLButtonElement> | React.FocusEvent<HTMLButtonElement>) => {
+    const el = e.currentTarget;
+    const nav = navRef.current;
+    if (!nav) return;
+    const navRect = nav.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    setPillStyle({
+      left: elRect.left - navRect.left,
+      width: elRect.width,
+      opacity: 1,
+    });
+  };
+
+  const handleNavLeave = () => {
+    setPillStyle((prev) => ({ ...prev, opacity: 0 }));
+  };
 
   useEffect(() => {
     let ticking = false;
@@ -87,13 +110,28 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="pointer-events-auto flex items-center">
             {!scrolled && !inRoom ? (
               <nav
+                ref={navRef}
                 aria-label="Primary"
-                className="hidden lg:flex items-center gap-6 text-[13px] font-medium"
+                onMouseLeave={handleNavLeave}
+                className="relative hidden lg:flex items-center gap-1 text-[13px] font-medium"
               >
+                {/* Sliding macOS-style Glassmorphic Hover Pill */}
+                <span
+                  aria-hidden="true"
+                  className="nav-glass-pill pointer-events-none absolute top-0 bottom-0 left-0 rounded-full"
+                  style={{
+                    width: `${pillStyle.width}px`,
+                    transform: `translate3d(${pillStyle.left}px, 0, 0)`,
+                    opacity: pillStyle.opacity,
+                  }}
+                />
+
                 <button
                   type="button"
                   onClick={() => scrollToSection('home')}
-                  className="transition-opacity hover:opacity-100 cursor-pointer"
+                  onMouseEnter={handleNavItemHover}
+                  onFocus={handleNavItemHover}
+                  className="relative z-10 px-3.5 py-2 rounded-full transition-colors duration-200 cursor-pointer"
                   style={{
                     color: activeSection === 'home' ? 'var(--fg)' : 'var(--muted)',
                   }}
@@ -105,7 +143,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     key={door.id}
                     type="button"
                     onClick={() => onEnterDoor(door)}
-                    className="transition-colors hover:opacity-100 cursor-pointer"
+                    onMouseEnter={handleNavItemHover}
+                    onFocus={handleNavItemHover}
+                    className="relative z-10 px-3.5 py-2 rounded-full transition-colors duration-200 hover:text-[var(--fg)] cursor-pointer"
                     style={{ color: 'var(--muted)' }}
                   >
                     {door.title}
@@ -114,7 +154,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => scrollToSection('journey')}
-                  className="transition-colors cursor-pointer"
+                  onMouseEnter={handleNavItemHover}
+                  onFocus={handleNavItemHover}
+                  className="relative z-10 px-3.5 py-2 rounded-full transition-colors duration-200 hover:text-[var(--fg)] cursor-pointer"
                   style={{
                     color: activeSection === 'journey' ? 'var(--fg)' : 'var(--muted)',
                   }}
@@ -124,7 +166,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => scrollToSection('contact')}
-                  className="transition-colors cursor-pointer"
+                  onMouseEnter={handleNavItemHover}
+                  onFocus={handleNavItemHover}
+                  className="relative z-10 px-3.5 py-2 rounded-full transition-colors duration-200 hover:text-[var(--fg)] cursor-pointer"
                   style={{
                     color: activeSection === 'contact' ? 'var(--fg)' : 'var(--muted)',
                   }}

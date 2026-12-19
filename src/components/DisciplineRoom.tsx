@@ -246,37 +246,43 @@ export const DisciplineRoom: React.FC<DisciplineRoomProps> = ({
                     }`}
                   >
                     {isAppRoom ? (
-                      /* Mobile App Bezel */
+                      /* Mobile App Showcase Frame (16:9 widescreen cover friendly) */
                       <div
-                        className="w-full max-w-[270px] rounded-[34px] p-3 border-4 shadow-2xl transition-transform duration-500"
+                        className="w-full max-w-[640px] transition-transform duration-500 group"
                         style={{
-                          backgroundColor: '#121212',
-                          borderColor: '#2A2828',
-                          transform: isFlipped ? 'rotateY(10deg)' : 'rotateY(-10deg)',
+                          transform: isFlipped ? 'rotateY(6deg)' : 'rotateY(-6deg)',
                         }}
                       >
-                        <div className="w-20 h-4 mx-auto mb-2 rounded-full bg-black" />
-                        <div className="aspect-[9/16] w-full rounded-[22px] overflow-hidden bg-[#1A1818] flex items-center justify-center">
-                          {project.thumbnailUrl ? (
-                            <img
-                              src={project.thumbnailUrl}
-                              alt={project.thumbnailAlt || project.name}
-                              className="w-full h-full object-cover"
-                              loading="lazy"
-                            />
-                          ) : (
-                            <div className="p-6 text-center space-y-2 text-[#E8E4E0]">
-                              <ImageIcon className="w-6 h-6 mx-auto opacity-60" />
-                              <p className="text-xs font-medium">{project.name}</p>
-                              <p className="text-[11px] opacity-60">Android UI Screenshot Pending</p>
-                            </div>
-                          )}
+                        <div
+                          className="rounded-2xl p-2.5 sm:p-3 border shadow-2xl"
+                          style={{
+                            backgroundColor: '#121212',
+                            borderColor: '#2A2828',
+                          }}
+                        >
+                          <div className="aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#1A1818] flex items-center justify-center">
+                            {project.thumbnailUrl ? (
+                              <img
+                                src={project.thumbnailUrl}
+                                alt={project.thumbnailAlt || project.name}
+                                className="w-full h-full object-cover object-center transition-transform duration-500 ease-out md:group-hover:scale-[1.03]"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            ) : (
+                              <div className="p-6 text-center space-y-2 text-[#E8E4E0]">
+                                <ImageIcon className="w-6 h-6 mx-auto opacity-60" />
+                                <p className="text-xs font-medium">{project.name}</p>
+                                <p className="text-[11px] opacity-60">Android UI Screenshot Pending</p>
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </div>
                     ) : (
                       /* Desktop Monitor Bezel */
                       <div
-                        className="w-full max-w-[680px] transition-transform duration-500"
+                        className="w-full max-w-[680px] transition-transform duration-500 group"
                         style={{
                           transform: isFlipped ? 'rotateY(8deg)' : 'rotateY(-8deg)',
                         }}
@@ -288,13 +294,14 @@ export const DisciplineRoom: React.FC<DisciplineRoomProps> = ({
                             borderColor: '#2F2C2C',
                           }}
                         >
-                          <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#1E1C1C] flex items-center justify-center">
+                          <div className="aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#1E1C1C] flex items-center justify-center">
                             {project.thumbnailUrl ? (
                               <img
                                 src={project.thumbnailUrl}
                                 alt={project.thumbnailAlt || project.name}
-                                className="w-full h-full object-cover object-top"
+                                className="w-full h-full object-cover object-center transition-transform duration-500 ease-out md:group-hover:scale-[1.03]"
                                 loading="lazy"
+                                decoding="async"
                               />
                             ) : (
                               <div className="p-8 text-center space-y-2 text-[#E8E4E0]">

@@ -76,11 +76,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         </div>
 
         {project.thumbnailUrl && (
-          <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border" style={{ borderColor: 'var(--line)' }}>
+          <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border" style={{ borderColor: 'var(--line)' }}>
             <img
               src={project.thumbnailUrl}
               alt={project.thumbnailAlt || `${project.name} screenshot`}
-              className="w-full h-full object-cover object-top block"
+              className="w-full h-full object-cover object-center block"
             />
           </div>
         )}

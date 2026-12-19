@@ -14,7 +14,8 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { GitHubSection } from './components/GitHubSection';
 import { JourneySection } from './components/JourneySection';
 import { About } from './components/About';
-import { ResumeSection } from './components/ResumeSection';
+import { ResumePage } from './components/ResumePage';
+import { FloatingResumeButton } from './components/FloatingResumeButton';
 import { OrynexSection } from './components/OrynexSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -30,6 +31,12 @@ export default function App() {
       return document.documentElement.getAttribute('data-mode') === 'dark' ? 'dark' : 'light';
     }
     return 'light';
+  });
+  const [isResumeRoute, setIsResumeRoute] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return window.location.pathname === '/resume';
+    }
+    return false;
   });
   const [activeSection, setActiveSection] = useState('home');
   const [activeRoom, setActiveRoom] = useState<DisciplineDoor | null>(null);
@@ -49,6 +56,30 @@ export default function App() {
 
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
+  useEffect(() => {
+    const onPopState = () => {
+      setIsResumeRoute(window.location.pathname === '/resume');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const handleOpenResume = () => {
+    if (window.location.pathname !== '/resume') {
+      window.history.pushState({ page: 'resume' }, '', '/resume');
+    }
+    setIsResumeRoute(true);
+    window.scrollTo({ top: 0 });
+  };
+
+  const handleCloseResume = () => {
+    if (window.location.pathname === '/resume') {
+      window.history.pushState({ page: 'home' }, '', '/');
+    }
+    setIsResumeRoute(false);
+    window.scrollTo({ top: 0 });
   };
 
   const handleEnterDoor = (door: DisciplineDoor) => {
@@ -73,8 +104,8 @@ export default function App() {
 
   // Track active section via IntersectionObserver (zero scroll layout thrashing)
   useEffect(() => {
-    if (activeRoom) return;
-    const sections = ['home', 'disciplines', 'projects', 'journey', 'about', 'resume', 'orynex', 'contact'];
+    if (activeRoom || isResumeRoute) return;
+    const sections = ['home', 'disciplines', 'projects', 'journey', 'about', 'orynex', 'contact'];
 
     const sectionObserver = new IntersectionObserver(
       (entries) => {
@@ -120,7 +151,20 @@ export default function App() {
     revealElements.forEach((el) => revealObserver.observe(el));
 
     return () => revealObserver.disconnect();
-  }, [activeRoom]);
+  }, [activeRoom, isResumeRoute]);
+
+  if (isResumeRoute) {
+    return (
+      <>
+        <CustomLiquidCursor />
+        <ResumePage
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+          onBack={handleCloseResume}
+        />
+      </>
+    );
+  }
 
   return (
     <div className="relative min-h-screen bg-[var(--bg)] text-[var(--fg)] transition-colors duration-300">
@@ -161,7 +205,6 @@ export default function App() {
             <GitHubSection />
             <JourneySection />
             <About />
-            <ResumeSection />
             <OrynexSection onStartEnquiry={(scope) => handleStartEnquiry(scope)} />
             <ContactSection onStartEnquiry={() => handleStartEnquiry()} />
           </>
@@ -171,8 +214,9 @@ export default function App() {
       {/* Footer */}
       <Footer />
 
-      {/* Floating Back to Top */}
+      {/* Floating Back to Top & Glassmorphic Resume Shortcut */}
       <BackToTop />
+      <FloatingResumeButton onClick={handleOpenResume} />
 
       {/* Modals */}
       <ProjectModal

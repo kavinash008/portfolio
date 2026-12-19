@@ -192,7 +192,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                     }`}
                   >
                     <div
-                      className="aspect-[16/10] w-full rounded-2xl overflow-hidden border"
+                      className="aspect-[16/9] w-full rounded-2xl overflow-hidden border group"
                       style={{
                         backgroundColor: 'var(--surface)',
                         borderColor: 'var(--line)',
@@ -204,7 +204,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                           alt={project.thumbnailAlt || `${project.name} preview`}
                           loading="lazy"
                           decoding="async"
-                          className="w-full h-full object-cover object-top block transition-transform duration-500 ease-out md:group-hover:scale-[1.03]"
+                          className="w-full h-full object-cover object-center block transition-transform duration-500 ease-out md:group-hover:scale-[1.03]"
                         />
                       ) : (
                         <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center gap-2">

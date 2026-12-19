@@ -118,10 +118,113 @@ html[data-mode="dark"] {
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 3px, rgba(0, 0, 0, 0.08) 3px, rgba(0, 0, 0, 0.08) 6px);
 }
 
-/* Brushed brass nameplate */
+/* Brushed brass nameplate & hardware */
 .brass-plate {
-  background: linear-gradient(135deg, #E5CC8A 0%, #C6A15B 50%, #9E7B3B 100%);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  background: linear-gradient(135deg, #EED89E 0%, #C8A158 48%, #967231 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.brass-hardware {
+  background: linear-gradient(180deg, #F1DC9E 0%, #C9A255 52%, #8A6728 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Architectural hallway wall & subtle lighting */
+.door-hallway-wall {
+  background-color: var(--wall);
+  background-image:
+    radial-gradient(65% 45% at 50% 0%, rgba(255, 248, 234, 0.22) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 45%, rgba(0, 0, 0, 0.09) 100%);
+}
+
+html[data-mode="dark"] .door-hallway-wall {
+  background-image:
+    radial-gradient(65% 45% at 50% 0%, rgba(235, 214, 178, 0.09) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 45%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+/* Deep molded door casing */
+.door-casing-frame {
+  background-color: var(--casing);
+  box-shadow:
+    0 18px 36px -14px rgba(0, 0, 0, 0.32),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.14);
+}
+
+html[data-mode="dark"] .door-casing-frame {
+  box-shadow:
+    0 22px 42px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 2px rgba(255, 255, 255, 0.09),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Swinging door leaf 3D physics */
+.door-leaf-3d {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 0.9, 0.28, 1), box-shadow 0.45s ease;
+  will-change: transform;
+}
+
+.door-handle-lever {
+  transform-origin: right center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.door-latch-bolt {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+}
+
+/* macOS-style sliding glass nav capsule */
+.nav-glass-pill {
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(26, 24, 24, 0.12);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    0 6px 20px -6px rgba(26, 24, 24, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+html[data-mode="dark"] .nav-glass-pill {
+  background: rgba(232, 228, 224, 0.11);
+  border: 1px solid rgba(232, 228, 224, 0.18);
+  box-shadow:
+    0 8px 24px -8px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Compact floating glassmorphic pill */
+.glass-floating-pill {
+  background: rgba(240, 236, 233, 0.72);
+  border: 1px solid rgba(26, 24, 24, 0.14);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    0 10px 28px -8px rgba(26, 24, 24, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+html[data-mode="dark"] .glass-floating-pill {
+  background: rgba(34, 31, 31, 0.72);
+  border: 1px solid rgba(232, 228, 224, 0.18);
+  box-shadow:
+    0 12px 32px -8px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door-leaf-3d,
+  .door-handle-lever,
+  .door-latch-bolt,
+  .nav-glass-pill {
+    transition: none !important;
+  }
 }
 
 /* Reusable horizontal scrollbar hiding */
